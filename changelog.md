@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.9.21] - 2026-11-23
+
+Merge pull request #228 from JRufer/fix/release-woff2-msvc
+Release: fix linux-vulkan AppImage guard and Windows MSVC link failures
+
+---
+
 ## [v0.9.20] - 2026-11-17
 
 Merge pull request #223 from JRufer/fix/rc1-hardening-0.9.20
