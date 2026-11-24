@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.9.22] - 2026-11-24
+
+Merge pull request #229 from JRufer/fix/rc1-loop-guards-and-stream-retry
+Stop repetition loops, fix truncated server dictations, unblock --locked builds (0.9.22)
+
+---
+
 ## [v0.9.21] - 2026-11-23
 
 Merge pull request #228 from JRufer/fix/release-woff2-msvc
