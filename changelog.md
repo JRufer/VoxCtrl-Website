@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.9.23] - 2026-11-24
+
+Merge pull request #231 from JRufer/fix/long-dictation-timeout-and-recording-limit
+Long dictations to a server, a recording limit, and a pipeline that survives a failure (0.9.23)
+
+---
+
 ## [v0.9.22] - 2026-11-24
 
 Merge pull request #229 from JRufer/fix/rc1-loop-guards-and-stream-retry
