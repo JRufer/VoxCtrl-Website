@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.9.24] - 2026-11-26
+
+Merge pull request #238 from JRufer/feat/bundle-audiocpp-server
+Bundle your own audiocpp_server in a local AppImage (Reverb with no setting)
+
+---
+
 ## [v0.9.23] - 2026-11-24
 
 Merge pull request #231 from JRufer/fix/long-dictation-timeout-and-recording-limit
