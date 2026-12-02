@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.9.26] - 2026-12-02
+
+Merge pull request #242 from JRufer/fix/voice-isolation-speed
+Voice isolation: faster on CPU-only servers (0.9.26)
+
+---
+
 ## [v0.9.25] - 2026-12-02
 
 Merge pull request #241 from JRufer/feature/voice-isolation
