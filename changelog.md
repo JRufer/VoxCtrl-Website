@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.9.25] - 2026-12-02
+
+Merge pull request #241 from JRufer/feature/voice-isolation
+Voice isolation: transcribe only your voice (0.9.25)
+
+---
+
 ## [v0.9.24] - 2026-11-26
 
 Merge pull request #238 from JRufer/feat/bundle-audiocpp-server
