@@ -195,9 +195,9 @@ const onboardingSteps = [
     step: '06',
     eyebrow: '// 06 · TEXT TO SPEECH · OPTIONAL',
     title: 'Should VoxCtrl talk back?',
-    blurb: 'Optional, and easy to skip. Six engines compared on quality, speed and download size, each with a sample you can play before committing — including the new VoxCPM2 neural voice. Breeze-TTS-2 and Pocket TTS are gated HuggingFace downloads, so the token field is right there with links to accept the licences; VoxCPM2 downloads without one.',
+    blurb: 'Optional, and easy to skip. Seven engines compared on quality, speed and download size, with a sample you can play before committing — from the multilingual Kitten TTS 2 and the VoxCPM2 neural voice down to eSpeak-NG, which needs no download at all. A HuggingFace token is optional here; it only speeds up downloads if you have one.',
     features: [
-      'VoxCPM2, Breeze-TTS-2, Pocket TTS, Piper, Inflect Micro, eSpeak-NG',
+      'VoxCPM2, Breeze-TTS-2, Kitten TTS 2, Pocket TTS, Piper, Inflect Micro, eSpeak-NG',
       'Play a sample before you choose',
       '“Skip for now” — TTS can be enabled later in Settings → TTS'
     ]
@@ -780,12 +780,24 @@ function initCommandLab() {
    ========================================================================== */
 const SETTINGS_SHOTS = [
   {
-    title: 'General',
-    text: 'Re-run the first-launch wizard whenever you like, hold the single HuggingFace access token every gated voice model shares (Pocket-TTS, Breeze-TTS-2, VoxCPM2), check GitHub for a newer release when you ask, and switch the local MCP JSON-RPC server on or off. The socket path is spelled out for both platforms: <code>$XDG_RUNTIME_DIR/voxctrl-mcp.sock</code> on Linux (also reachable as <code>/tmp/voxctrl-mcp.sock</code>), <code>\\\\.\\pipe\\voxctrl-mcp</code> on Windows.'
+    title: 'Engine',
+    text: 'Pick a backend from four cards — whisper.cpp, Moonshine, Parakeet TDT, or a <strong>Remote Speech Engine</strong> such as your own VoxCtrl server, set up with a pairing code and backed by a local fallback engine. Each engine has its own <strong>GPU acceleration</strong> switch and a chip showing the device in use, a <strong>Speed test</strong> times every engine on your CPU and GPU, and <strong>Clean up models…</strong> removes downloads you no longer use.'
+  },
+  {
+    title: 'Audio Input',
+    text: 'Microphone, a live level meter, VAD, input gain, RNNoise suppression and a <strong>Longest recording</strong> limit (10 minutes unless you change it). <strong>Voice Isolation</strong> lives here too: record a 20-second sample once and VoxCtrl transcribes only your voice, dropping a TV or someone talking nearby. The switch stays off until the sample is good.'
+  },
+  {
+    title: 'Hotkeys',
+    text: 'Each binding shows its keys as keycaps, its gesture — hold, toggle, double-tap or double-tap-hold — and the Output Command it sends to. A banner says which mechanism is delivering shortcuts; on the portal path, your desktop decides the final keys and the tab shows what it actually bound.'
   },
   {
     title: 'Output Commands',
-    text: 'Every destination your speech can reach, listed with its delivery type. The panel explains the spoken form in the app itself — say <em>“VoxCtrl”</em>, the command name, then the text — and the <strong>Command</strong> entry at the bottom is the router that makes it work.'
+    text: 'Every destination your speech can reach, listed with its delivery type, plus the paste settings and early command recognition. The panel explains the spoken form in the app itself — say <em>“Hey Vox”</em>, the command name, then the text.'
+  },
+  {
+    title: 'General',
+    text: 'Re-run the first-launch wizard whenever you like, check GitHub for a newer release when you ask or, if you turn it on, once a day, and switch the local MCP JSON-RPC server on or off. The socket path is spelled out for both platforms: <code>$XDG_RUNTIME_DIR/voxctrl-mcp.sock</code> on Linux (also reachable as <code>/tmp/voxctrl-mcp.sock</code>), <code>\\\\.\\pipe\\voxctrl-mcp</code> on Windows.'
   }
 ];
 
@@ -1009,9 +1021,10 @@ paru -S voxctrl-server
 sudo systemctl enable --now voxctrl-server
 sudo -u voxctrl -H voxctrl-server --pairing-code
 
-# Anywhere with Docker (builds the image from source on first start):
-git clone https://github.com/JRufer/VoxCtrl.git && cd VoxCtrl/packaging/docker
-cp .env.example .env && docker compose up -d --build
+# Anywhere with Docker: a prebuilt image, nothing to clone or compile.
+curl -LO https://github.com/JRufer/VoxCtrl/releases/latest/download/docker-compose.yml
+docker compose up -d
+docker exec voxctrl-server voxctrl-server --pairing-code
 
 # Then, on each computer you dictate from:
 # Settings > Engine > Backend: Remote Speech Engine > paste the code > Pair`,

@@ -1478,7 +1478,7 @@ section {
 .wizard-stack {
   position: relative;
   width: 100%;
-  aspect-ratio: 1340 / 1107;
+  aspect-ratio: 1280 / 1056;
   overflow: hidden;
   border-radius: var(--radius-lg);
   touch-action: pan-y;
@@ -2237,8 +2237,7 @@ section {
 .settings-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 874 / 1024;
-  max-height: 720px;
+  aspect-ratio: 1000 / 760;
   background: #05070a;
 }
 
