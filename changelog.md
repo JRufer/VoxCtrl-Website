@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.0] - 2026-12-03
+
+Merge pull request #243 from JRufer/feat/vx-ui-framework
+VoxCtrl 1.0.0: full UI redesign
+
+---
+
 ## [v0.9.26] - 2026-12-02
 
 Merge pull request #242 from JRufer/fix/voice-isolation-speed
