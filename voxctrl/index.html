@@ -7,7 +7,7 @@
   <!-- Primary SEO Meta Tags -->
   <title>VoxCtrl — Programmable Voice Dictation &amp; Command Broker for Linux &amp; Windows</title>
   <meta name="title" content="VoxCtrl — Programmable Voice Dictation &amp; Command Broker for Linux &amp; Windows">
-  <meta name="description" content="VoxCtrl v0.9.18 — private, 100% on-device voice dictation and a spoken Output Command router. whisper.cpp, Moonshine and Parakeet TDT handle transcription on your computer or on a VoxCtrl server of your own, which the AppImage itself can run with --server, a seven-step setup wizard configures everything on first launch, Arch users can install it from the AUR, and a Windows build is now in early beta.">
+  <meta name="description" content="VoxCtrl v1.0.0 — private, 100% on-device voice dictation and a spoken Output Command router, redesigned from the ground up. whisper.cpp, Moonshine and Parakeet TDT transcribe on your computer or on an encrypted VoxCtrl server of your own, voice isolation transcribes only your voice, eight offline voice engines speak back, a seven-step setup wizard configures everything on first launch, Arch users can install it from the AUR, and a Windows build is in early beta.">
   <meta name="keywords" content="linux voice dictation, windows voice dictation, speech to text, whisper linux, moonshine onnx, parakeet tdt, voice commands linux, wayland speech to text, rust tauri dictation, mcp server, xdg global shortcuts">
   <meta name="author" content="JRufer">
   <meta name="theme-color" content="#07090e">
@@ -41,7 +41,7 @@
       <a href="#" class="nav-brand" id="navBrand">
         <img src="assets/app_icon.png" alt="VoxCtrl Logo" class="nav-logo-icon">
         <span>VoxCtrl</span>
-        <span class="nav-version-badge">v0.9.18</span>
+        <span class="nav-version-badge">v1.0.0</span>
       </a>
 
       <nav>
@@ -114,7 +114,7 @@
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span>Download v0.9.18</span>
+            <span>Download v1.0.0</span>
           </a>
 
           <div class="hero-terminal-pill" id="heroQuickSnippet">
@@ -247,9 +247,10 @@
           </div>
           <h3 class="feature-card-title">Local Neural TTS Feedback</h3>
           <p class="feature-card-desc">
-            Hear synthesized replies aloud without cloud APIs. Choose from <strong>Kitten TTS 2</strong> (multilingual, with voice cloning and expression tags), Breeze-TTS-2, VoxCPM2, Pocket-TTS voice cloning, Piper, Inflect Micro (38MB ONNX), or lightweight eSpeak-NG, or let your VoxCtrl server do the speaking.
+            Hear synthesized replies aloud without cloud APIs. Choose from <strong>Reverb-TTS</strong> (fast voice cloning in seven languages), <strong>Kitten TTS 2</strong> (multilingual, with voice cloning and expression tags), Breeze-TTS-2, VoxCPM2, Pocket-TTS voice cloning, Piper, Inflect Micro (38MB ONNX), or lightweight eSpeak-NG, or let your VoxCtrl server do the speaking.
           </p>
           <div class="feature-tag-list">
+            <span class="feature-tag">Reverb-TTS</span>
             <span class="feature-tag">Kitten TTS 2</span>
             <span class="feature-tag">Pocket-TTS Clone</span>
             <span class="feature-tag">Breeze-TTS-2</span>
@@ -285,12 +286,12 @@
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
           </div>
-          <h3 class="feature-card-title">Low-Latency Capture Loop</h3>
+          <h3 class="feature-card-title">Only your voice is transcribed</h3>
           <p class="feature-card-desc">
-            Built on CPAL to keep capture latency down. Voice Activity Detection stops the recording when you stop talking, and optional RNNoise suppression filters fans and keyboards off the capture path.
+            Record a 20-second sample once and <strong>voice isolation</strong> removes every other voice before the speech model hears it — a TV, a colleague on a call, someone talking nearby. A recording where only someone else spoke comes back empty. It runs on the GPU where it can, on your computer or your VoxCtrl server, and is off until you turn it on. Underneath, CPAL capture, Voice Activity Detection and optional RNNoise suppression filter fans and keyboards off the capture path.
           </p>
           <div class="feature-tag-list">
-            <span class="feature-tag">CPAL</span>
+            <span class="feature-tag">Voice isolation</span>
             <span class="feature-tag">RNNoise</span>
             <span class="feature-tag">16 kHz mono VAD</span>
           </div>
@@ -350,7 +351,7 @@
           </div>
           <h3 class="feature-card-title">Your own speech server</h3>
           <p class="feature-card-desc">
-            <code>voxctrl-server</code> runs the models on a desktop or home server so a laptop doesn't have to: speech recognition with whisper.cpp, Moonshine or Parakeet, and, if you turn them on, S1-mini dictation cleanup and text-to-speech, for as many computers as you like. Hotkeys, the microphone, the overlay and typing stay on each computer. It can also pass AI processing on to one language model service, so its address and key live on the server. Start it from the AppImage you already have with <code>--server</code>, install <code>voxctrl-server</code> from the AUR, or run it in Docker. Encryption is optional, and a <strong>pairing code</strong> sets up the app in one paste. If the server can't be reached, a local <strong>fallback engine</strong> takes the dictation. <a href="#server">How it works</a> · <a href="docs/server.html">Server guide</a>.
+            <code>voxctrl-server</code> runs the models on a desktop or home server so a laptop doesn't have to: speech recognition with whisper.cpp, Moonshine or Parakeet, and, if you turn them on, S1-mini dictation cleanup and text-to-speech, for as many computers as you like. Hotkeys, the microphone, the overlay and typing stay on each computer. It can also pass AI processing on to one language model service, so its address and key live on the server. Start it from the AppImage you already have with <code>--server</code>, install <code>voxctrl-server</code> from the AUR, or run the prebuilt Docker image. A new server encrypts every connection, and a <strong>pairing code</strong> sets up the app in one paste. If the server can't be reached, a local <strong>fallback engine</strong> takes the dictation. <a href="#server">How it works</a> · <a href="docs/server.html">Server guide</a>.
           </p>
           <div class="feature-tag-list">
             <span class="feature-tag">AppImage, AUR or Docker</span>
@@ -861,9 +862,10 @@ strip_newlines = false</code></pre>
         <div class="mono-tag">THE SETTINGS PANEL</div>
         <h2 class="section-title">Nothing the wizard chose is locked in.</h2>
         <p class="section-desc">
-          Eleven tabs hold every option the wizard offered plus the ones it skipped. A v0.4.0 settings audit went
-          through this window control by control and either implemented or removed anything that did nothing —
-          so what you see here is what the app actually does.
+          Eleven tabs, grouped in a sidebar by what you are doing — <strong>Speech</strong>, <strong>Control &amp; UI</strong>,
+          <strong>Voice &amp; AI</strong> and <strong>System</strong> — hold every option the wizard offered plus the ones it skipped.
+          VoxCtrl 1.0 redesigned the whole window on one shared design system: a darker slate theme with cyan and gold
+          accents, text colours that meet WCAG AA contrast, and the same top bar, dialogs, icons and keycaps in every window.
         </p>
       </div>
 
@@ -871,17 +873,38 @@ strip_newlines = false</code></pre>
         <!-- Tab rail (mirrors the app sidebar) -->
         <div class="settings-rail" id="settingsRail">
           <button class="set-tab is-active" data-shot="0" type="button">
-            <span class="set-tab-glyph">⚙</span>
+            <span class="set-tab-glyph">◈</span>
             <span class="set-tab-body">
-              <strong>General</strong>
-              <span>Setup wizard · signed updates · MCP server</span>
+              <strong>Engine</strong>
+              <span>Backends · GPU switch · Speed test</span>
             </span>
           </button>
           <button class="set-tab" data-shot="1" type="button">
+            <span class="set-tab-glyph">◉</span>
+            <span class="set-tab-body">
+              <strong>Audio Input</strong>
+              <span>Microphone · voice isolation</span>
+            </span>
+          </button>
+          <button class="set-tab" data-shot="2" type="button">
+            <span class="set-tab-glyph">⊞</span>
+            <span class="set-tab-body">
+              <strong>Hotkeys</strong>
+              <span>Bindings, gestures and targets</span>
+            </span>
+          </button>
+          <button class="set-tab" data-shot="3" type="button">
             <span class="set-tab-glyph">⊳</span>
             <span class="set-tab-body">
               <strong>Output Commands</strong>
               <span>Where transcribed text goes</span>
+            </span>
+          </button>
+          <button class="set-tab" data-shot="4" type="button">
+            <span class="set-tab-glyph">⚙</span>
+            <span class="set-tab-body">
+              <strong>General</strong>
+              <span>Setup wizard · updates · MCP server</span>
             </span>
           </button>
         </div>
@@ -889,36 +912,42 @@ strip_newlines = false</code></pre>
         <!-- Screenshot stage -->
         <div class="settings-stage">
           <div class="settings-frame">
-            <img class="settings-shot is-active" src="images/screenshots/settings/Settings-00.png"
-                 alt="VoxCtrl Settings — General tab, showing the setup wizard, update check and MCP server controls"
-                 width="874" height="1024" loading="lazy">
-            <img class="settings-shot" src="images/screenshots/settings/Settings-01.png"
-                 alt="VoxCtrl Settings — Output Commands tab, listing the Notes, Personal Notes, Say and Command targets"
-                 width="874" height="1024" loading="lazy">
+            <img class="settings-shot is-active" src="images/screenshots/settings/Settings-00.webp"
+                 alt="VoxCtrl 1.0 Settings — Engine tab: whisper.cpp, Moonshine, Parakeet TDT and Remote Speech Engine as cards, whisper.cpp ready on Vulkan"
+                 width="2000" height="1520" loading="lazy">
+            <img class="settings-shot" src="images/screenshots/settings/Settings-01.webp"
+                 alt="VoxCtrl 1.0 Settings — Audio Input tab: signal processing and the Voice Isolation card asking for a voice sample"
+                 width="2000" height="1520" loading="lazy">
+            <img class="settings-shot" src="images/screenshots/settings/Settings-02.webp"
+                 alt="VoxCtrl 1.0 Settings — Hotkeys tab: three bindings shown as keycaps with their gesture and target"
+                 width="2000" height="1520" loading="lazy">
+            <img class="settings-shot" src="images/screenshots/settings/Settings-03.webp"
+                 alt="VoxCtrl 1.0 Settings — Output Commands tab: paste settings, the spoken-command explainer and the command list"
+                 width="2000" height="1520" loading="lazy">
+            <img class="settings-shot" src="images/screenshots/settings/Settings-04.webp"
+                 alt="VoxCtrl 1.0 Settings — General tab: setup wizard, update check and MCP server controls"
+                 width="2000" height="1520" loading="lazy">
           </div>
 
           <div class="settings-caption" id="settingsCaption">
-            <h4 id="settingsCaptionTitle">General</h4>
+            <h4 id="settingsCaptionTitle">Engine</h4>
             <p id="settingsCaptionText">
-              Re-run the first-launch wizard whenever you like, hold the single HuggingFace access token every
-              gated voice model shares (Pocket-TTS, Breeze-TTS-2, VoxCPM2), check GitHub for a newer release when you ask or, if you turn it on, once a day, and switch the local MCP JSON-RPC server on or off. The socket path is
-              spelled out for both platforms: <code>$XDG_RUNTIME_DIR/voxctrl-mcp.sock</code> on Linux (also reachable as <code>/tmp/voxctrl-mcp.sock</code>),
-              <code>\\.\pipe\voxctrl-mcp</code> on Windows.
+              Pick a backend from four cards — whisper.cpp, Moonshine, Parakeet TDT, or a <strong>Remote Speech Engine</strong>
+              such as your own VoxCtrl server, set up with a pairing code and backed by a local fallback engine. Each engine has
+              its own <strong>GPU acceleration</strong> switch and a chip showing the device in use, a <strong>Speed test</strong>
+              times every engine on your CPU and GPU, and <strong>Clean up models…</strong> removes downloads you no longer use.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- The other nine tabs -->
+      <!-- The other six tabs -->
       <div class="settings-index">
-        <div class="set-idx"><b>Engine</b><span>Backend (whisper.cpp, Moonshine, Parakeet TDT, or a Remote Speech Engine such as your VoxCtrl server, set up with a pairing code and backed by a local fallback engine), model size and download, a GPU acceleration switch per engine, a Speed test, and Clean up models</span></div>
         <div class="set-idx"><b>Post-Processing</b><span>S1-mini dictation cleanup with styling per app, basic text cleanup (filler words, punctuation, list formatting), custom vocabulary, and snippets</span></div>
-        <div class="set-idx"><b>Hotkeys</b><span>Gestures, bindings, and a per-keybind S1-mini override</span></div>
-        <div class="set-idx"><b>Visual</b><span>Overlay style, position, live transcript, and the command trigger overlay</span></div>
-        <div class="set-idx"><b>Audio</b><span>Input device, VAD, RNNoise suppression</span></div>
-        <div class="set-idx"><b>TTS</b><span>Engine (or the VoxCtrl server's engine and voice), voice downloads, global stop key, and Model Memory</span></div>
+        <div class="set-idx"><b>Visual Feedback</b><span>Overlay style, position, live transcript, and the command trigger overlay</span></div>
+        <div class="set-idx"><b>Text-to-Speech</b><span>Engine (or the VoxCtrl server's engine and voice), voice downloads, the HuggingFace token, global stop key, and Model Memory</span></div>
         <div class="set-idx"><b>OpenAI API</b><span>Any OpenAI-compatible endpoint for LLM rewriting, or <strong>Use the VoxCtrl server</strong> to send it through your server's language model</span></div>
-        <div class="set-idx set-idx-new"><b>Bug Report</b><span>Added in v0.5.1, after these screenshots were taken</span></div>
+        <div class="set-idx"><b>Bug Report</b><span>Review a report with your log and settings, then open it as a GitHub issue — nothing is sent until you do</span></div>
         <div class="set-idx"><b>About</b><span>Version, build, and what this build can put on the GPU</span></div>
       </div>
     </div>
@@ -963,16 +992,16 @@ strip_newlines = false</code></pre>
               <h4>On a headless box: AUR or Docker</h4>
               <p>On Arch, <code>paru -S voxctrl-server</code> installs it as a system service with its own
                 <code>voxctrl</code> user and no desktop dependencies, next to the app if you like. Elsewhere,
-                <code>docker compose up -d --build</code> in <code>packaging/docker</code>, or build it as a
-                systemd service. Both of those build from source.</p>
+                download <code>docker-compose.yml</code> from the release and run <code>docker compose up -d</code>: the
+                image is pulled from <code>ghcr.io/jrufer/voxctrl-server</code>, so nothing is compiled.</p>
             </div>
             <div class="win-card">
               <span class="win-card-num">03</span>
               <h4>Pair the app in one paste</h4>
               <p>The server prints a <strong>pairing code</strong> (<code>--pairing-code</code> shows it again).
                 In the app, set <em>Settings → Engine → Backend</em> to <strong>Remote Speech Engine</strong>,
-                paste the code and press <strong>Pair</strong>: address, API key and, with encryption on, the
-                server's certificate are filled in and tested.</p>
+                paste the code and press <strong>Pair</strong>: address, API key and the server's certificate are
+                filled in and tested.</p>
             </div>
             <div class="win-card win-card-accent">
               <span class="win-card-num">04</span>
@@ -997,6 +1026,7 @@ strip_newlines = false</code></pre>
                   <li>S1-mini dictation cleanup, when turned on at both ends</li>
                   <li>Text-to-speech from the engines you offer there; each client picks its engine and voice, cloned voices included</li>
                   <li>AI processing, passed on to an OpenAI-compatible service whose address and key stay on the server</li>
+                  <li>Voice isolation, when turned on there, using the voice sample each app sends</li>
                 </ul>
               </div>
               <div class="win-col win-col-no">
@@ -1010,10 +1040,11 @@ strip_newlines = false</code></pre>
               </div>
             </div>
             <p class="win-report-foot">
-              Clients connect on one port, <strong>8787</strong> by default. The connection is plain HTTP with an
-              API key unless you turn encryption on: then the server makes its own certificate, the pairing code
-              carries its fingerprint, and a paired app talks only to that server. Keep the port on a network you
-              trust, not the internet. Moving to a server? <em>Settings → Engine → Clean up models…</em> removes the
+              Clients connect on one port, <strong>8787</strong> by default. A server set up from 0.9.19 on is
+              encrypted: it makes its own certificate, the pairing code carries its fingerprint, and a paired app
+              talks only to that server. (An older server keeps plain HTTP until you turn encryption on.) Finished
+              dictations go ahead of live text, and a full queue hands the dictation to your fallback engine. Keep
+              the port on a network you trust, not the internet. Moving to a server? <em>Settings → Engine → Clean up models…</em> removes the
               local models you no longer need and keeps your fallback and custom voices.
             </p>
           </div>
@@ -1026,7 +1057,7 @@ strip_newlines = false</code></pre>
               <span>Full server guide on GitHub</span>
             </a>
             <span class="win-cta-note">
-              A Linux x86-64 server · encryption needs 0.9.15 or newer at both ends, AI processing through the server 0.9.16
+              A Linux x86-64 server · encryption needs 0.9.15 or newer at both ends, AI processing through the server 0.9.16, voice isolation 0.9.25
             </span>
           </div>
         </div>
@@ -1150,11 +1181,46 @@ strip_newlines = false</code></pre>
         <div class="mono-tag">RELEASE TIMELINE</div>
         <h2 class="section-title">Everything that landed since v0.3.6.</h2>
         <p class="section-desc">
-          Fifty-three releases since v0.3.6, from the Breeze-TTS-2 engine to a Windows beta, a Remote Speech Engine, on-device dictation cleanup, clipboard-safe pasting, GPU acceleration for every engine, a private dictation history, packages on the AUR, and now a speech server of VoxCtrl's own that can also clean up, speak and pass on AI processing, started from the AppImage or installed from the AUR.
+          Sixty-two releases since v0.3.6, from the Breeze-TTS-2 engine to a Windows beta, a Remote Speech Engine, on-device dictation cleanup, clipboard-safe pasting, GPU acceleration for every engine, a private dictation history, packages on the AUR, a speech server of VoxCtrl's own, voice isolation, and now VoxCtrl 1.0 with every window redesigned.
         </p>
       </div>
 
       <ol class="rel-timeline" id="relTimeline">
+        <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.0</b><span class="rel-date">3 Dec 2026</span><span class="rel-tag">VoxCtrl 1.0 · redesign</span></div>
+            <p>Every window except the recording overlay has a new look built on one shared design system: Settings, the setup wizard, Dictation History, the update dialog and the diagnostics screen. <strong>Settings has a sidebar grouped by task</strong> — Speech, Control &amp; UI, Voice &amp; AI and System — with its own icon for each tab, a darker slate theme with cyan and gold accents, text colours that meet WCAG AA contrast, and the same top bar, dialogs, icons and hotkey keycaps everywhere. Recording overlays, built-in and custom, are unchanged, and no settings need migrating.</p>
+          </div>
+        </li>
+        <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.26 · v0.9.25</b><span class="rel-date">2 Dec 2026</span><span class="rel-tag">Voice isolation</span></div>
+            <p><strong>Only your voice is transcribed.</strong> Record a 20-second sample under <strong>Settings → Audio Input → Voice Isolation</strong> and VoxCtrl removes every other voice before transcribing — a TV, a colleague on a call, someone talking in the background — and a recording where only someone else spoke comes back empty. On a VoxCtrl server the server does the isolating (<code>voxctrl-server --voice-isolation on</code>), using the sample the app sends. It runs on the GPU through the same providers as Parakeet and Moonshine, and 0.9.26 makes it faster on servers without one. Off by default.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.24</b><span class="rel-date">25 Nov 2026</span><span class="rel-tag">Reverb-TTS</span></div>
+            <p>A new voice engine: Software Mansion's <strong>Reverb-TTS</strong>, a small, quick voice-cloning model for English, German, French, Spanish, Italian, Polish and Portuguese, with 16 built-in voices and a language picker. Its weights are non-commercial (CC BY-NC 4.0), and for now it needs an audio.cpp build that includes it, set in the new <strong>audio.cpp server</strong> field, which can also point the other audio.cpp engines at a build of your own.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.21 – v0.9.23</b><span class="rel-date">24 Nov 2026</span><span class="rel-tag">Prebuilt Docker image</span></div>
+            <p>The server comes as a <strong>ready-made Docker image</strong>: download <code>docker-compose.yml</code> from the release and run <code>docker compose up -d</code>, with nothing to clone or compile. A word repeated over and over (“the the the the…”) is cut back to one, in the app and on the server, whichever engine wrote it. Dictations longer than the server timeout work, one missed check no longer marks the server offline, a forgotten recording stops itself after 10 minutes, and a crash inside the speech engine no longer stops dictation until a restart. The AppImage starts again on Arch and other rolling distributions.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.20 · v0.9.19</b><span class="rel-date">16 Nov 2026</span><span class="rel-tag">Encrypted by default</span></div>
+            <p>A review of the whole codebase ahead of 1.0. <strong>New servers are encrypted</strong>: one set up from scratch serves HTTPS only and connects through its pairing code, while an existing server keeps working as it was. The app and the server check each other's versions, finished dictations go ahead of live text on the server, a full server hands the dictation to your fallback engine instead of keeping you waiting, and stalled connections are closed. Dictated words no longer reach the log from voice commands or Exec targets.</p>
+          </div>
+        </li>
         <li class="rel-item rel-item-major">
           <span class="rel-dot"></span>
           <div class="rel-body">
@@ -1445,7 +1511,7 @@ strip_newlines = false</code></pre>
           registers its own desktop entry and icon. No <code>libfuse2</code>, no udev rule, no permissions to grant.
           On Arch and Arch-based distros, <code>paru -S voxctrl-bin</code> installs it from the AUR instead and
           pacman keeps it updated. To run a <a href="#server">VoxCtrl server</a>, start either AppImage with
-          <code>--server</code>, or on a headless Arch box install <code>voxctrl-server</code>.
+          <code>--server</code>, on a headless Arch box install <code>voxctrl-server</code>, or run the prebuilt Docker image anywhere else.
         </p>
       </div>
 
@@ -1576,7 +1642,7 @@ chmod +x VoxCtrl-linux-x86_64-vulkan.AppImage
 
       <div class="footer-bottom">
         <div>© 2026 VoxCtrl Project. Created by JRufer. MIT licensed, free and open source.</div>
-        <div>v0.9.18 · Zero Telemetry · 100% On-Device · Linux First, Windows in beta</div>
+        <div>v1.0.0 · Zero Telemetry · 100% On-Device · Linux First, Windows in beta</div>
       </div>
     </div>
   </footer>

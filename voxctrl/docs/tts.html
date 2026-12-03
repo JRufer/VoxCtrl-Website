@@ -32,7 +32,7 @@
     <a class="nav-brand" href="/voxctrl/">
       <img src="/voxctrl/assets/voxctrl.gif" alt="voxctrl" />
       <span>vox<span class="v">ctr</span></span>
-      <span class="nav-version">v0.9.18</span>
+      <span class="nav-version">v1.0.0</span>
     </a>
     <div class="nav-links">
       <a class="nav-link" href="/voxctrl/">Overview</a>
@@ -85,10 +85,11 @@
     <main class="docs-content" id="docsContent">
       <div class="crumbs">AI &amp; VOICE <span>/</span> VOICE OUTPUT</div>
       <h1>Voice output (TTS)</h1>
-      <p class="lede">On-device TTS with seven engines: Piper, Pocket-TTS, Breeze-TTS-2, VoxCPM2, Kitten TTS 2,
-        Inflect-Micro-v2 and espeak-ng. Or set the engine to <strong>VoxCtrl server</strong> and let your server do the
-        speaking. Pocket-TTS, Breeze-TTS-2, VoxCPM2 and Kitten TTS 2 run through
-        <a href="https://github.com/0xShug0/audio.cpp">audio.cpp</a>, which VoxCtrl downloads for you.</p>
+      <p class="lede">On-device TTS with eight engines: Piper, Pocket-TTS, Breeze-TTS-2, VoxCPM2, Kitten TTS 2,
+        Reverb-TTS, Inflect-Micro-v2 and espeak-ng. Or set the engine to <strong>VoxCtrl server</strong> and let your
+        server do the speaking. Pocket-TTS, Breeze-TTS-2, VoxCPM2, Kitten TTS 2 and Reverb-TTS run through
+        <a href="https://github.com/0xShug0/audio.cpp">audio.cpp</a>, which VoxCtrl downloads for you (Reverb-TTS needs
+        a build that includes it, for now; see below).</p>
 
       <h2>Engines</h2>
       <ul>
@@ -111,6 +112,16 @@
           are under the Stellon Labs Community License, not VoxCtrl's MIT license, which Settings shows before you
           download. Powered by Stellon Labs.
         </li>
+        <li><strong>Reverb-TTS</strong> — Software Mansion's 297M-parameter voice-cloning model for English, German,
+          French, Spanish, Italian, Polish and Portuguese: 16 built-in voices listed by language, a language picker
+          (any voice can speak all seven), or a clone of any clip in your voices folder with a matching
+          <code>.txt</code> transcript. An 875 MB download; its weights are CC BY-NC 4.0, non-commercial use only,
+          which Settings shows before you download. Support is in review upstream and not in an audio.cpp release
+          yet, so for now build <code>audiocpp_server</code> from the <code>reverb-tts</code> branch of
+          <a href="https://github.com/JRufer/audio.cpp">JRufer/audio.cpp</a> and enter its path in the
+          <strong>audio.cpp server</strong> field (<code>tts.audiocpp_server</code>), which can also point the other
+          audio.cpp engines at a build of your own.
+        </li>
         <li><strong>VoxCtrl server</strong> — your <a href="https://github.com/JRufer/VoxCtrl/blob/master/docs/server.md">VoxCtrl
           server</a> synthesizes and this computer only plays the audio, so it loads no TTS model. Pick among the
           engines the server offers and its voices, or your own cloned voices, which are stored for your computer
@@ -124,7 +135,7 @@
       <h2>GPU acceleration</h2>
       <p><strong>Piper</strong> can use CUDA: VoxCtrl appends a <code>--cuda</code> flag to the spawned Piper
         subprocess (the app must be built with the <code>cuda</code> feature). <strong>Pocket-TTS</strong>,
-        <strong>Breeze-TTS-2</strong>, <strong>VoxCPM2</strong> and <strong>Kitten TTS 2</strong> each have their own GPU
+        <strong>Breeze-TTS-2</strong>, <strong>VoxCPM2</strong>, <strong>Kitten TTS 2</strong> and <strong>Reverb-TTS</strong> each have their own GPU
         setting, which runs audio.cpp on Vulkan; if no Vulkan device can be opened you get an error rather than a
         silent fallback, and turning the setting off runs it on the CPU. Inflect-Micro-v2 runs on the CPU.</p>
 
@@ -310,7 +321,7 @@
       <div class="foot-bottom">
         <div class="left">
           <img src="/voxctrl/assets/favicon.png" alt="" />
-          <span>voxctrl &middot; v0.9.18 &middot; linux &amp; windows</span>
+          <span>voxctrl &middot; v1.0.0 &middot; linux &amp; windows</span>
         </div>
         <div>&#x2C6C; wayland-native &nbsp;&middot;&nbsp; &#x25EF; x11-compat &nbsp;&middot;&nbsp; &lowast; on-device
           only</div>

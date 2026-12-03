@@ -32,7 +32,7 @@
     <a class="nav-brand" href="/voxctrl/">
       <img src="/voxctrl/assets/voxctrl.gif" alt="voxctrl" />
       <span>vox<span class="v">ctr</span></span>
-      <span class="nav-version">v0.9.18</span>
+      <span class="nav-version">v1.0.0</span>
     </a>
     <div class="nav-links">
       <a class="nav-link" href="/voxctrl/">Overview</a>
@@ -211,13 +211,16 @@ sudo -u voxctrl -H voxctrl-server --pairing-code</pre>
         <code>sudo systemctl restart voxctrl-server</code>.</p>
 
       <h3 id="docker">Docker</h3>
-      <p>There is no published image yet, so the image is built from source on your machine. That can take from
-        several minutes to half an hour, and only happens on the first start and after an upgrade.</p>
-      <pre class="code-inline">git clone https://github.com/JRufer/VoxCtrl.git
-cd VoxCtrl/packaging/docker
-cp .env.example .env      # pick the engine, model and port here
-docker compose up -d --build
+      <p>Each release publishes the server as a ready-made image, <code>ghcr.io/jrufer/voxctrl-server</code>, so
+        nothing is cloned or compiled. The Compose file from the release is all you need:</p>
+      <pre class="code-inline">curl -LO https://github.com/JRufer/VoxCtrl/releases/latest/download/docker-compose.yml
+curl -L -o .env https://github.com/JRufer/VoxCtrl/releases/latest/download/voxctrl-server.env   # optional: pick the engine, model and port
+docker compose up -d
 docker compose logs -f    # first start: model download, then the API key</pre>
+      <p>Upgrade with <code>docker compose pull &amp;&amp; docker compose up -d</code>. <code>latest</code> is the newest
+        release; a version number such as <code>0.9.22</code> stays on one, and <code>latest-vulkan</code> puts
+        whisper.cpp and dictation cleanup on a Vulkan GPU. The images are for 64-bit x86. To build the image from your
+        own checkout instead, use <code>docker-compose.build.yml</code> from <code>packaging/docker</code>.</p>
       <p>The Docker setup defaults to <code>parakeet</code> / <code>tdt-0.6b-v3</code>. Everything the server writes
         lives in the <code>voxctrl-data</code> volume, which survives <code>docker compose down</code> and upgrades.
         To print the pairing code: <code>docker exec voxctrl-server voxctrl-server --pairing-code</code>. A container
@@ -273,7 +276,8 @@ docker compose logs -f    # first start: model download, then the API key</pre>
             Engine</strong>.</li>
         <li>Paste the server's <strong>pairing code</strong> (it starts with <code>vxpair_</code> and holds the API key,
           so treat it like one) and click <strong>Pair</strong>. The endpoint, the API key and, with encryption on, the
-          server's certificate are filled in and the connection is tested.</li>
+          server's certificate are filled in and the connection is tested. A server set up from 0.9.19 on is encrypted,
+          so this is the way to connect to one.</li>
         <li>Or set it up by hand: type just the machine's name or IP (<code>192.168.1.50</code> becomes
           <code>http://192.168.1.50:8787/v1</code>), enter the API key, and click <strong>Test Connection</strong>,
           which says what the server offers. This doesn't work with encryption on.</li>
@@ -335,12 +339,13 @@ model = "llama3.2:1b"</pre>
       <h2>Security</h2>
       <ul>
         <li><strong>Keep the API key on.</strong> Every request must carry it.</li>
-        <li><strong>By default the connection is plain HTTP</strong>, so audio and the key cross the network in the clear.
-          On your own LAN that is usually acceptable; anywhere else, turn on encryption.</li>
-        <li><strong>Encryption</strong>: <code>VOXCTRL_SERVER_TLS=true</code> or <code>[tls] enabled = true</code>. The
-          server makes its own certificate, the pairing code carries its fingerprint, and a paired app accepts that one
-          certificate and never falls back to plain HTTP. Clients set up before have to be paired again. Needs 0.9.15 or
-          newer at both ends.</li>
+        <li><strong>A new server is encrypted.</strong> One set up from 0.9.19 on serves HTTPS only: it makes its own
+          certificate, the pairing code carries its fingerprint, and a paired app accepts that one certificate and never
+          falls back to plain HTTP. Needs 0.9.15 or newer at both ends.</li>
+        <li><strong>An older server stays on plain HTTP</strong> after the upgrade, so audio and the key cross the network
+          in the clear, and no app is disconnected. To encrypt it, set <code>VOXCTRL_SERVER_TLS=true</code> or
+          <code>[tls] enabled = true</code> and pair each app again. A server running without encryption says so in its
+          log when it starts.</li>
         <li><strong>Don't forward the port from the internet</strong>, with or without encryption. For access from outside,
           use a VPN such as WireGuard or Tailscale, or a reverse proxy that adds HTTPS.</li>
         <li><strong>The server keeps neither your audio nor your text.</strong> Audio is held in memory for one request,
@@ -431,7 +436,7 @@ model = "llama3.2:1b"</pre>
       <div class="foot-bottom">
         <div class="left">
           <img src="/voxctrl/assets/favicon.png" alt="" />
-          <span>voxctrl &middot; v0.9.18 &middot; linux &amp; windows</span>
+          <span>voxctrl &middot; v1.0.0 &middot; linux &amp; windows</span>
         </div>
         <div>&#x2C6C; wayland-native &nbsp;&middot;&nbsp; &#x25EF; x11-compat &nbsp;&middot;&nbsp; &lowast; on-device
           only</div>
