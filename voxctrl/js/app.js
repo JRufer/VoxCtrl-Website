@@ -195,9 +195,9 @@ const onboardingSteps = [
     step: '06',
     eyebrow: '// 06 · TEXT TO SPEECH · OPTIONAL',
     title: 'Should VoxCtrl talk back?',
-    blurb: 'Optional, and easy to skip. Six engines compared on quality, speed and download size, each with a sample you can play before committing — including the new VoxCPM2 neural voice. Breeze-TTS-2 and Pocket TTS are gated HuggingFace downloads, so the token field is right there with links to accept the licences; VoxCPM2 downloads without one.',
+    blurb: 'Optional, and easy to skip. Seven engines compared on quality, speed and download size, with a sample you can play before committing — from the multilingual Kitten TTS 2 and the VoxCPM2 neural voice down to eSpeak-NG, which needs no download at all. A HuggingFace token is optional here; it only speeds up downloads if you have one.',
     features: [
-      'VoxCPM2, Breeze-TTS-2, Pocket TTS, Piper, Inflect Micro, eSpeak-NG',
+      'VoxCPM2, Breeze-TTS-2, Kitten TTS 2, Pocket TTS, Piper, Inflect Micro, eSpeak-NG',
       'Play a sample before you choose',
       '“Skip for now” — TTS can be enabled later in Settings → TTS'
     ]
