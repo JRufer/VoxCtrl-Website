@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.1] - 2026-12-04
+
+Merge pull request #248 from JRufer/feat/agent-voice-conversations
+Voice conversations with an AI agent (Hermes first)
+
+---
+
 ## [v1.0.0] - 2026-12-03
 
 Merge pull request #243 from JRufer/feat/vx-ui-framework
