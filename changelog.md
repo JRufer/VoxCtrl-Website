@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.2] - 2026-12-05
+
+Merge pull request #249 from JRufer/feat/remote-model-dropdown
+Remote Speech Engine: pick the model from a grouped dropdown (1.0.2)
+
+---
+
 ## [v1.0.1] - 2026-12-04
 
 Merge pull request #248 from JRufer/feat/agent-voice-conversations
