@@ -46,7 +46,8 @@
 11. **VoxCtrl Keys** — an Android voice keyboard (Android 10+) that is a thin client for a VoxCtrl server
    (0.9.0+): dictation at the cursor, a full keyboard with swipe typing, and agent chat with any compatible
    agent harness connected to the server (double-tap the mic to switch between typing and agent chat,
-   replies spoken back); https://github.com/JRufer/voxctrl-keys
+   replies spoken back; from server 1.0.4 / Keys 0.7.1 the agent can write into the message at the cursor
+   and rewrite the field's text after a spoken yes); https://github.com/JRufer/voxctrl-keys
 
 ## MCP Integration
 
