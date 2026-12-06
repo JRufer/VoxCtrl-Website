@@ -30,6 +30,7 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/design-system.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/keys.css">
 </head>
 <body>
 
@@ -52,6 +53,7 @@
           <li><a href="#onboarding" class="nav-link">Setup</a></li>
           <li><a href="#settings" class="nav-link">Settings</a></li>
           <li><a href="#server" class="nav-link">Server</a></li>
+          <li><a href="#keys" class="nav-link">Keys</a></li>
           <li><a href="#windows" class="nav-link">Windows <span class="nav-beta">beta</span></a></li>
           <li><a href="#privacy" class="nav-link">Privacy</a></li>
           <li><a href="#install" class="nav-link">Install</a></li>
@@ -1066,6 +1068,159 @@ strip_newlines = false</code></pre>
   </section>
 
   <!-- ========================================================================
+       VoxCtrl Keys — the Android voice keyboard for a VoxCtrl server
+       ======================================================================== -->
+  <section class="windows-section keys-section" id="keys">
+    <div class="container">
+      <div class="win-banner">
+        <div class="win-banner-glow" aria-hidden="true"></div>
+
+        <div class="win-banner-body">
+          <div class="win-badge-row">
+            <span class="win-badge">VOXCTRL KEYS</span>
+            <span class="win-badge win-badge-ghost">Android 10+ · voice keyboard · open source</span>
+          </div>
+
+          <h2 class="section-title win-title">Dictate from your phone. Double-tap the mic to ask your agent.</h2>
+
+          <p class="win-lead">
+            <strong>VoxCtrl Keys</strong> is a privacy-first voice keyboard for Android and a thin client for your
+            <a href="#server">VoxCtrl server</a>: the phone records, your server transcribes, and the words are typed
+            into whatever app you are using. It talks to nothing but the server you pair it with. If that server has
+            an AI agent connected (any compatible agent harness; Hermes in the demo below), a
+            <strong>double-tap on the mic</strong> switches between <strong>typing</strong> and
+            <strong>agent chat</strong>, and the agent's answer is spoken back to you.
+          </p>
+
+        <div class="vk-stage">
+          <div class="vk-phone">
+            <div class="vk-screen" id="vkScreen">
+              <div class="vk-sb"><span id="vkClock">8:05</span><span>▴ ◢ 70%</span></div>
+              <div class="vk-app"><span>←</span><span>☰</span><span>ⓘ</span><span>⋮</span></div>
+              <div class="vk-doc"><span id="vkText"></span><span class="vk-caret" id="vkCaret"></span>
+                <div class="vk-panel" id="vkPanel">
+                  <div class="vk-ph"><i></i><span id="vkPLabel">HERMES</span><b id="vkPBtn">Stop</b></div>
+                  <div class="vk-tool" id="vkTool"></div>
+                  <div class="vk-pt" id="vkPText"></div>
+                  <div class="vk-pf">Your reply goes to Hermes<div class="vk-drain" id="vkDrain"></div></div>
+                </div>
+              </div>
+              <div class="vk-tag">Add tag…</div>
+              <div class="vk-bar">
+                <div class="vk-callout" id="vkCall"></div>
+                <div class="vk-key" id="vkKbBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h1M11 10h1M15 10h1M8 14h8"/></svg></div>
+                <div class="vk-pill" id="vkPill">
+                  <div class="vk-ic" id="vkIc"></div>
+                  <span class="vk-lbl" id="vkLbl">Tap to speak</span>
+                  <div class="vk-wave" id="vkWave" hidden></div>
+                  <span class="vk-time" id="vkTime" hidden></span>
+                  <span class="vk-stop" id="vkStopTxt" hidden>Stop</span>
+                  <span class="vk-dot" id="vkDot"></span>
+                </div>
+                <div class="vk-key vk-enter" id="vkEnter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 6v6H6m0 0 4-4m-4 4 4 4"/></svg></div>
+                <div class="vk-key" id="vkBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11v12H9l-6-6z"/><path d="m12 10 4 4m0-4-4 4"/></svg></div>
+              </div>
+              <div class="vk-kb" id="vkKb">
+                <div class="vk-sug" id="vkSug"><span></span><span></span><span></span></div>
+                <div class="vk-row"><span data-k="q">q</span><span data-k="w">w</span><span data-k="e">e</span><span data-k="r">r</span><span data-k="t">t</span><span data-k="y">y</span><span data-k="u">u</span><span data-k="i">i</span><span data-k="o">o</span><span data-k="p">p</span></div>
+                <div class="vk-row" style="padding-inline:18px"><span data-k="a">a</span><span data-k="s">s</span><span data-k="d">d</span><span data-k="f">f</span><span data-k="g">g</span><span data-k="h">h</span><span data-k="j">j</span><span data-k="k">k</span><span data-k="l">l</span></div>
+                <div class="vk-row"><span class="w">⇧</span><span data-k="z">z</span><span data-k="x">x</span><span data-k="c">c</span><span data-k="v">v</span><span data-k="b">b</span><span data-k="n">n</span><span data-k="m">m</span><span class="w">⌫</span></div>
+                <div class="vk-row"><span class="w">?123</span><span>,</span><span class="sp">English</span><span data-k=".">.</span><span class="w en">↵</span></div>
+                <svg class="vk-trail" id="vkTrail"><defs><linearGradient id="vkg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="0"><stop offset="0" stop-color="#0f766e" stop-opacity=".3"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><path id="vkPath" fill="none" stroke="url(#vkg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="vk-nav"><span>⌨</span><span>⌄</span></div>
+              <div class="vk-home"></div>
+              <div class="vk-sub" id="vkSub"></div>
+              <div class="vk-tap" id="vkTap"></div><div class="vk-tap" id="vkTap2"></div><div class="vk-tap" id="vkTap3"></div>
+              <button class="vk-play" id="vkPlay" aria-label="Play the demo with sound"><span><b><svg width="30" height="30" viewBox="0 0 24 24" fill="#05070a"><path d="M8 5v14l11-7z"/></svg></b>Play with sound · 0:37</span></button>
+            </div>
+          </div>
+
+          <div class="vk-side">
+            <ol class="vk-ch" id="vkCh">
+              <li><button data-t="0"><span class="n">1</span><h3>Dictate into any app</h3><p>Tap the mic and talk. Words appear at the cursor as you say them, transcribed by your own VoxCtrl server.</p></button></li>
+              <li><button data-t="8.4" data-g><span class="n">2</span><h3>Double-tap for agent chat</h3><p>Need a fact? Double-tapping the mic switches from <strong>typing</strong> to <strong>agent chat</strong>. It turns green and reads "Talk to" plus your agent's name; nothing you say is typed.</p></button></li>
+              <li><button data-t="11.2" data-g><span class="n">3</span><h3>Ask, and hear the answer</h3><p>Your agent, reached through the VoxCtrl server, looks it up with its own tools and answers out loud in your server's voice.</p></button></li>
+              <li><button data-t="23.4"><span class="n">4</span><h3>Double-tap back and finish the sentence</h3><p>The same double-tap returns the mic to dictation, with the cursor right where you left it.</p></button></li>
+              <li><button data-t="30.8"><span class="n">5</span><h3>Or swipe-type</h3><p>The keyboard button opens a full QWERTY keyboard under the bar, with swipe typing and next-word suggestions, for the bits you'd rather not say aloud.</p></button></li>
+            </ol>
+            <div class="vk-ctl">
+              <button id="vkPP" aria-label="Play or pause"><svg id="vkPPi" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+              <div class="vk-prog" id="vkProg" role="slider" aria-label="Seek" tabindex="0"><i id="vkBarFill"></i></div>
+              <span id="vkClockTxt">0:00 / 0:37</span>
+            </div>
+          </div>
+        </div>
+          <audio id="vkAudio" src="assets/keys/keys-demo.mp3" preload="metadata"></audio>
+          <p class="vk-note">Re-enacted from a real session on a Galaxy Z Fold, with generated voices.</p>
+
+          <div class="win-grid">
+            <div class="win-card">
+              <span class="win-card-num">01</span>
+              <h4>Dictation at the cursor</h4>
+              <p>The keyboard opens as one short bar. Tap the mic, speak, tap again: words appear in the text field
+                as you say them and are replaced by the final transcript when you stop. With <strong>voice
+                isolation</strong> on the server, only your voice is typed.</p>
+            </div>
+            <div class="win-card">
+              <span class="win-card-num">02</span>
+              <h4>Double-tap: typing ↔ agent chat</h4>
+              <p>Double-tap the mic and it turns green with a speech bubble: everything you say goes to the agent
+                and nothing is typed. Double-tap again to go back to dictation. Without the mode, start with
+                <em>"Hey Vox, send this to Hermes …"</em> using your agent's name.</p>
+            </div>
+            <div class="win-card">
+              <span class="win-card-num">03</span>
+              <h4>Answers you can hear and reply to</h4>
+              <p>The reply shows above the bar and is spoken on the phone through your server's text-to-speech,
+                in the voice picked in the desktop app. A short reply window lets you answer straight away, and
+                any command the agent wants to run waits for your spoken <strong>yes</strong> or <strong>no</strong>.</p>
+            </div>
+            <div class="win-card win-card-accent">
+              <span class="win-card-num">04</span>
+              <h4>A real keyboard when you need one</h4>
+              <p>The button on the left opens a full QWERTY keyboard under the bar, with <strong>swipe
+                typing</strong> and next-word suggestions. On a wide screen, such as an unfolded phone, it sits
+                under your right or left thumb.</p>
+            </div>
+          </div>
+
+          <div class="win-report">
+            <div class="win-report-head">
+              <span class="win-report-glyph">⇄</span>
+              <h4>Set it up in four steps</h4>
+            </div>
+            <ol class="vk-steps">
+              <li>Install the APK from the <a href="https://github.com/JRufer/voxctrl-keys/releases" target="_blank" rel="noopener noreferrer">latest release</a>.</li>
+              <li>Open <strong>VoxCtrl Keys</strong>, turn the keyboard on in Android's keyboard list and allow the microphone.</li>
+              <li>On the server, run <code>voxctrl-server --pairing-code</code>, paste the code into the app and tap <strong>Pair</strong>.</li>
+              <li>In any app, switch to the VoxCtrl keyboard and tap the mic.</li>
+            </ol>
+            <p class="win-report-foot">
+              Needs a VoxCtrl server, version 0.9.0 or newer, that the phone can reach. The recommended way is
+              <a href="https://tailscale.com" target="_blank" rel="noopener noreferrer">Tailscale</a> on both, so the
+              server is never exposed to the internet. Agent chat uses the agent set up on the server: its address
+              and key stay there, never on the phone.
+            </p>
+          </div>
+
+          <div class="win-cta-row">
+            <a class="btn-primary" href="https://github.com/JRufer/voxctrl-keys" target="_blank" rel="noopener noreferrer">
+              <span>VoxCtrl Keys on GitHub</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/JRufer/voxctrl-keys/blob/main/docs/agent.md" target="_blank" rel="noopener noreferrer">
+              <span>Talking to your agent</span>
+            </a>
+            <span class="win-cta-note">
+              Android 10 or newer · VoxCtrl server 0.9.0 or newer · MIT licensed
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        Windows early beta — call for testers
        ======================================================================== -->
   <section class="windows-section" id="windows">
@@ -1650,5 +1805,6 @@ chmod +x VoxCtrl-linux-x86_64-vulkan.AppImage
   <!-- Scripts -->
   <script src="js/reveal.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/keys-demo.js"></script>
 </body>
 </html>

@@ -43,6 +43,10 @@
    pairing codes, and a local fallback engine when it can't be reached
 10. **Voice isolation** — after a 20-second voice sample, removes every other voice before transcribing,
    in the app or on a VoxCtrl server; off by default
+11. **VoxCtrl Keys** — an Android voice keyboard (Android 10+) that is a thin client for a VoxCtrl server
+   (0.9.0+): dictation at the cursor, a full keyboard with swipe typing, and agent chat with any compatible
+   agent harness connected to the server (double-tap the mic to switch between typing and agent chat,
+   replies spoken back); https://github.com/JRufer/voxctrl-keys
 
 ## MCP Integration
 
