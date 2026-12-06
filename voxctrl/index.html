@@ -30,7 +30,7 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/design-system.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/keys.css">
+  <link rel="stylesheet" href="css/keys.css?v=85ad9f11">
 </head>
 <body>
 
@@ -1153,7 +1153,9 @@ strip_newlines = false</code></pre>
             </div>
           </div>
         </div>
-          <audio id="vkAudio" src="assets/keys/keys-demo.mp3" preload="metadata"></audio>
+          <!-- The ?v= values are the first 8 characters of each file's md5sum: change them whenever the
+               demo's audio, script or styles change, or a cached copy will play the old soundtrack. -->
+          <audio id="vkAudio" src="assets/keys/keys-demo.mp3?v=8c5a2589" preload="metadata"></audio>
           <p class="vk-note">Re-enacted from a real session on a Galaxy Z Fold, with generated voices.</p>
 
           <div class="win-grid">
@@ -1809,6 +1811,6 @@ chmod +x VoxCtrl-linux-x86_64-vulkan.AppImage
   <!-- Scripts -->
   <script src="js/reveal.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/keys-demo.js"></script>
+  <script src="js/keys-demo.js?v=cde06aae"></script>
 </body>
 </html>
