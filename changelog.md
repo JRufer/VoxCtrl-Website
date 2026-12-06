@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.3] - 2026-12-06
+
+Merge pull request #251 from JRufer/feat/type-agent-answers
+Type the agent's answer at the cursor; type and rewrite turns on the server (1.0.3)
+
+---
+
 ## [v1.0.2] - 2026-12-05
 
 Merge pull request #249 from JRufer/feat/remote-model-dropdown
