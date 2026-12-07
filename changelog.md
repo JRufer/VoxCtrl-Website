@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.6] - 2026-12-07
+
+Merge pull request #254 from JRufer/feat/builtin-dark-pill-future
+Built-in Dark Pill and Future overlays; recapture all overlay previews (1.0.6)
+
+---
+
 ## [v1.0.5] - 2026-12-07
 
 Merge pull request #253 from JRufer/feat/tts-volume
