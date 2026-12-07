@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.5] - 2026-12-07
+
+Merge pull request #253 from JRufer/feat/tts-volume
+Add a volume control for TTS output (1.0.5)
+
+---
+
 ## [v1.0.3] - 2026-12-06
 
 Merge pull request #251 from JRufer/feat/type-agent-answers
