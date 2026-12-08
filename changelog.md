@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.8] - 2026-12-08
+
+Merge pull request #256 from JRufer/fix/long-hold-paste
+Fix long dictations not pasting: holds no longer cut off at 2 minutes (1.0.8)
+
+---
+
 ## [v1.0.7] - 2026-12-08
 
 Merge pull request #255 from JRufer/feat/cohere-transcribe
