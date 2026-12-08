@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.7] - 2026-12-08
+
+Merge pull request #255 from JRufer/feat/cohere-transcribe
+Add Cohere Transcribe 2 / Nano speech engine (v1.0.7)
+
+---
+
 ## [v1.0.6] - 2026-12-07
 
 Merge pull request #254 from JRufer/feat/builtin-dark-pill-future
