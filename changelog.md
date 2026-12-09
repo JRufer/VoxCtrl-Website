@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.9] - 2026-12-09
+
+Merge pull request #257 from JRufer/claude/project-thread-s9lw5d
+Connect to the hosted VoxCtrl agent: local actions, usage, plan limits (1.0.9)
+
+---
+
 ## [v1.0.8] - 2026-12-08
 
 Merge pull request #256 from JRufer/fix/long-hold-paste
