@@ -1,0 +1,28 @@
+{
+  "name": "VoxCtrl",
+  "short_name": "VoxCtrl",
+  "description": "Private, on-device voice dictation and spoken commands for Linux and Windows.",
+  "start_url": "/voxctrl/",
+  "scope": "/voxctrl/",
+  "display": "browser",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "icons": [
+    {
+      "src": "/voxctrl/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/voxctrl/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/voxctrl/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

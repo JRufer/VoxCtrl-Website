@@ -16,8 +16,8 @@
   --line-2: rgba(255, 255, 255, 0.14);
   --txt-0: #f1f5f9;
   --txt-1: #94a3b8;
-  --txt-2: #64748b;
-  --txt-3: #475467;
+  --txt-2: #8391a6;
+  --txt-3: #7c8aa0;
   --cyan-0: #22d3ee;
   --cyan-1: #7ae8f8;
   --cyan-2: #38bdf8;
@@ -557,6 +557,7 @@ body.nav-open .nav-backdrop {
   gap: 32px;
 }
 
+.foot h2,
 .foot h6 {
   font-family: var(--mono);
   font-size: 10.5px;
@@ -604,4 +605,31 @@ body.nav-open .nav-backdrop {
   width: 18px;
   height: 18px;
   border-radius: 4px;
+}
+/* ─────────── accessibility: skip link ─────────── */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--bg-2);
+  color: var(--txt-0);
+  border: 2px solid var(--cyan-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--cyan-1);
+  outline-offset: 2px;
+}
+
+#docsContent:focus {
+  outline: none;
 }

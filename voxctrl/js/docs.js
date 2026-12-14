@@ -55,9 +55,18 @@ if (content && toc) {
   if (heads.length > 0) {
     toc.innerHTML = '<div class="h">On this page</div>' +
       [...heads].map((h, i) => {
-        h.id = 'h-' + i;
-        return `<a class="toc-item" href="#h-${i}">${h.textContent}</a>`;
+        // Readable, stable anchors (#install, #download-a-model) so sections
+        // can be deep-linked and cited; fall back to the index on a clash.
+        if (!h.id) {
+          const slug = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+          h.id = slug && !document.getElementById(slug) ? slug : 'h-' + i;
+        }
+        return `<a class="toc-item" href="#${h.id}">${h.textContent}</a>`;
       }).join('');
+    // Honour a deep link that arrived before the ids existed.
+    if (location.hash.length > 1) {
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    }
   }
 }
 

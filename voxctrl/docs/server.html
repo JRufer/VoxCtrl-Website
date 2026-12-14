@@ -4,10 +4,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>VoxCtrl server — voxctrl Docs</title>
-  <meta name="description"
-    content="Run VoxCtrl's speech models on one machine and dictate from the others: the AppImage's --server mode, the voxctrl-server AUR package, or Docker, with pairing codes, encryption and a local fallback." />
-  <link rel="icon" href="/voxctrl/assets/favicon.png" />
+  <title>VoxCtrl Server — Self-Hosted Speech Recognition Setup</title>
+  <meta name="description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode, the AUR package or Docker, with pairing codes and encryption." />
+  <link rel="canonical" href="https://jrufer.com/voxctrl/docs/server.html" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#05070a" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="VoxCtrl" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://jrufer.com/voxctrl/docs/server.html" />
+  <meta property="og:title" content="VoxCtrl Server — Self-Hosted Speech Recognition Setup" />
+  <meta property="og:description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode, the AUR package or Docker, with pairing codes and encryption." />
+  <meta property="og:image" content="https://jrufer.com/voxctrl/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="VoxCtrl — private, on-device voice dictation and spoken commands for Linux and Windows" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VoxCtrl Server — Self-Hosted Speech Recognition Setup" />
+  <meta name="twitter:description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode, the AUR package or Docker, with pairing codes and encryption." />
+  <meta name="twitter:image" content="https://jrufer.com/voxctrl/assets/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jrufer.com/voxctrl/docs/server.html#article","headline":"VoxCtrl server","description":"Run VoxCtrl's speech models on one machine and dictate from the others: AppImage --server mode, the AUR package or Docker, with pairing codes and encryption.","url":"https://jrufer.com/voxctrl/docs/server.html","inLanguage":"en","dateModified":"2026-12-03","image":"https://jrufer.com/voxctrl/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://jrufer.com/voxctrl/#website","name":"VoxCtrl","url":"https://jrufer.com/voxctrl/"},"about":{"@type":"SoftwareApplication","@id":"https://jrufer.com/voxctrl/#software","name":"VoxCtrl"},"author":{"@type":"Person","@id":"https://jrufer.com/#person","name":"Josh Rufer","url":"https://jrufer.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VoxCtrl","item":"https://jrufer.com/voxctrl/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://jrufer.com/voxctrl/docs/quickstart.html"},{"@type":"ListItem","position":3,"name":"VoxCtrl server","item":"https://jrufer.com/voxctrl/docs/server.html"}]}]}</script>
+  <link rel="icon" href="/voxctrl/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/voxctrl/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/voxctrl/assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/voxctrl/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/voxctrl/site.webmanifest" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/voxctrl/llms.txt" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,6 +42,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#docsContent">Skip to content</a>
 
   <div class="bg-stack">
     <div class="grid-bg"></div>
@@ -28,9 +51,9 @@
     <div class="bg-noise"></div>
   </div>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Site">
     <a class="nav-brand" href="/voxctrl/">
-      <img src="/voxctrl/assets/voxctrl.gif" alt="voxctrl" />
+      <img src="/voxctrl/assets/voxctrl.gif" alt="" width="32" height="32" />
       <span>vox<span class="v">ctr</span></span>
       <span class="nav-version">v1.0.0</span>
     </a>
@@ -40,49 +63,49 @@
     </div>
     <div class="nav-spacer"></div>
     <div class="nav-tools">
-      <a class="btn-pill" id="gh-star" href="https://github.com/JRufer/voxctrl" target="_blank" rel="noreferrer">
-        <span class="stars">&#9733;</span> <span id="gh-star-count">&#x2026;</span>
+      <a class="btn-pill" id="gh-star" aria-label="Star VoxCtrl on GitHub" href="https://github.com/JRufer/voxctrl" target="_blank" rel="noopener noreferrer">
+        <span class="stars" aria-hidden="true">&#9733;</span> <span id="gh-star-count">&#x2026;</span>
       </a>
     </div>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 
   <div class="docs-shell">
-    <aside class="docs-side">
+    <aside class="docs-side" aria-label="Documentation pages">
       <div class="group">
         <span class="h">Getting started</span>
-        <a class="item" href="/voxctrl/docs/quickstart.html"><span class="glyph">&#x2303;</span> Quickstart</a>
-        <a class="item" href="/voxctrl/docs/install.html"><span class="glyph">&#x229E;</span> Installation</a>
-        <a class="item is-active" href="/voxctrl/docs/server.html"><span class="glyph">&#x21C4;</span> Server</a>
-        <a class="item" href="/voxctrl/docs/concepts.html"><span class="glyph">&#x25C7;</span> Core concepts</a>
+        <a class="item" href="/voxctrl/docs/quickstart.html"><span class="glyph" aria-hidden="true">&#x2303;</span> Quickstart</a>
+        <a class="item" href="/voxctrl/docs/install.html"><span class="glyph" aria-hidden="true">&#x229E;</span> Installation</a>
+        <a class="item is-active" aria-current="page" href="/voxctrl/docs/server.html"><span class="glyph" aria-hidden="true">&#x21C4;</span> Server</a>
+        <a class="item" href="/voxctrl/docs/concepts.html"><span class="glyph" aria-hidden="true">&#x25C7;</span> Core concepts</a>
       </div>
       <div class="group">
         <span class="h">Input &amp; routing</span>
-        <a class="item" href="/voxctrl/docs/hotkeys.html"><span class="glyph">&#x2341;</span> Hotkeys</a>
-        <a class="item" href="/voxctrl/docs/routing.html"><span class="glyph">&#x22B3;</span> Routing &amp;
+        <a class="item" href="/voxctrl/docs/hotkeys.html"><span class="glyph" aria-hidden="true">&#x2341;</span> Hotkeys</a>
+        <a class="item" href="/voxctrl/docs/routing.html"><span class="glyph" aria-hidden="true">&#x22B3;</span> Routing &amp;
           targets</a>
-        <a class="item" href="/voxctrl/docs/atspi.html"><span class="glyph">&#x2237;</span> AT-SPI2</a>
-        <a class="item" href="/voxctrl/docs/codemode.html"><span class="glyph">&#x27E8;/&#x27E9;</span> Code mode</a>
+        <a class="item" href="/voxctrl/docs/atspi.html"><span class="glyph" aria-hidden="true">&#x2237;</span> AT-SPI2</a>
+        <a class="item" href="/voxctrl/docs/codemode.html"><span class="glyph" aria-hidden="true">&#x27E8;/&#x27E9;</span> Code mode</a>
       </div>
       <div class="group">
         <span class="h">AI &amp; voice</span>
-        <a class="item" href="/voxctrl/docs/ai.html"><span class="glyph">&#x2207;</span> AI processing</a>
-        <a class="item" href="/voxctrl/docs/tts.html"><span class="glyph">&#x2295;</span> Voice output</a>
-        <a class="item" href="/voxctrl/docs/overlays.html"><span class="glyph">&#x2C6C;</span> Overlays</a>
+        <a class="item" href="/voxctrl/docs/ai.html"><span class="glyph" aria-hidden="true">&#x2207;</span> AI processing</a>
+        <a class="item" href="/voxctrl/docs/tts.html"><span class="glyph" aria-hidden="true">&#x2295;</span> Voice output</a>
+        <a class="item" href="/voxctrl/docs/overlays.html"><span class="glyph" aria-hidden="true">&#x2C6C;</span> Overlays</a>
       </div>
       <div class="group">
         <span class="h">Integrations</span>
-        <a class="item" href="/voxctrl/docs/mcp.html"><span class="glyph">&#x229E;</span> MCP server</a>
-        <a class="item" href="/voxctrl/docs/dbus.html"><span class="glyph">&#x2234;</span> DBus control</a>
+        <a class="item" href="/voxctrl/docs/mcp.html"><span class="glyph" aria-hidden="true">&#x229E;</span> MCP server</a>
+        <a class="item" href="/voxctrl/docs/dbus.html"><span class="glyph" aria-hidden="true">&#x2234;</span> DBus control</a>
       </div>
       <div class="group">
         <span class="h">Reference</span>
-        <a class="item" href="/voxctrl/docs/config.html"><span class="glyph">&#x2261;</span> Configuration</a>
-        <a class="item" href="/voxctrl/docs/architecture.html"><span class="glyph">&#x25A3;</span> Architecture</a>
+        <a class="item" href="/voxctrl/docs/config.html"><span class="glyph" aria-hidden="true">&#x2261;</span> Configuration</a>
+        <a class="item" href="/voxctrl/docs/architecture.html"><span class="glyph" aria-hidden="true">&#x25A3;</span> Architecture</a>
       </div>
     </aside>
 
-    <main class="docs-content" id="docsContent">
+    <main class="docs-content" id="docsContent" tabindex="-1">
       <div class="crumbs">GETTING STARTED <span>/</span> SERVER</div>
       <h1>VoxCtrl server</h1>
       <p class="lede"><code>voxctrl-server</code> runs VoxCtrl's speech models on one machine so the app on another
@@ -99,8 +122,8 @@
       <table class="docs-table">
         <thead>
           <tr>
-            <th>What</th>
-            <th>Where it runs</th>
+            <th scope="col">What</th>
+            <th scope="col">Where it runs</th>
           </tr>
         </thead>
         <tbody>
@@ -139,8 +162,8 @@
       <table class="docs-table">
         <thead>
           <tr>
-            <th>How</th>
-            <th>Best for</th>
+            <th scope="col">How</th>
+            <th scope="col">Best for</th>
           </tr>
         </thead>
         <tbody>
@@ -241,10 +264,10 @@ docker compose logs -f    # first start: model download, then the API key</pre>
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Engine (<code>backend</code>)</th>
-            <th>Models</th>
-            <th>Approx. memory</th>
-            <th>Notes</th>
+            <th scope="col">Engine (<code>backend</code>)</th>
+            <th scope="col">Models</th>
+            <th scope="col">Approx. memory</th>
+            <th scope="col">Notes</th>
           </tr>
         </thead>
         <tbody>
@@ -356,8 +379,8 @@ model = "llama3.2:1b"</pre>
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Flag</th>
-            <th>Meaning</th>
+            <th scope="col">Flag</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
         <tbody>
@@ -395,7 +418,7 @@ model = "llama3.2:1b"</pre>
       </div>
     </main>
 
-    <aside class="docs-toc" id="docsToc"></aside>
+    <aside class="docs-toc" id="docsToc" aria-label="On this page"></aside>
   </div>
 
   <footer class="foot">
@@ -403,7 +426,7 @@ model = "llama3.2:1b"</pre>
       <div class="foot-grid">
         <div>
           <div style="display:flex;align-items:center;gap:10px;">
-            <img src="/voxctrl/assets/voxctrl.gif" alt="" style="width:32px;height:32px;border-radius:8px;" />
+            <img src="/voxctrl/assets/voxctrl.gif" alt="" width="32" height="32" loading="lazy" style="width:32px;height:32px;border-radius:8px;" />
             <span style="font-weight:700;font-size:18px;">vox<span style="color:var(--cyan-1)">ctr</span></span>
           </div>
           <p style="color: var(--txt-2); font-size: 13px; margin-top: 12px; max-width: 280px; line-height: 1.6;">
@@ -411,31 +434,31 @@ model = "llama3.2:1b"</pre>
           </p>
         </div>
         <div>
-          <h6>Product</h6>
+          <h2>Product</h2>
           <a href="/voxctrl/">Overview</a>
           <a href="/voxctrl/docs/quickstart.html">Quickstart</a>
           <a href="/voxctrl/docs/mcp.html">MCP server</a>
-          <a href="/voxctrl/#hardware">Hardware</a>
-          <a href="/voxctrl/#backends">Backends</a>
+          <a href="/voxctrl/#features">Features</a>
+          <a href="/voxctrl/#install">Download</a>
         </div>
         <div>
-          <h6>Docs</h6>
+          <h2>Docs</h2>
           <a href="/voxctrl/docs/install.html">Installation</a>
           <a href="/voxctrl/docs/routing.html">Routing</a>
           <a href="/voxctrl/docs/atspi.html">AT-SPI2</a>
           <a href="/voxctrl/docs/overlays.html">Overlays</a>
         </div>
         <div>
-          <h6>Open source</h6>
-          <a href="https://github.com/jrufer/voxctrl" target="_blank">GitHub</a>
-          <a href="https://github.com/jrufer/voxctrl/releases" target="_blank">Releases</a>
-          <a href="https://github.com/jrufer/voxctrl/issues" target="_blank">Issues</a>
-          <a href="https://github.com/jrufer/voxctrl/blob/main/LICENSE" target="_blank">MIT License</a>
+          <h2>Open source</h2>
+          <a href="https://github.com/jrufer/voxctrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/jrufer/voxctrl/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/jrufer/voxctrl/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          <a href="https://github.com/jrufer/voxctrl/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
         </div>
       </div>
       <div class="foot-bottom">
         <div class="left">
-          <img src="/voxctrl/assets/favicon.png" alt="" />
+          <img src="/voxctrl/assets/favicon-48.png" alt="" width="18" height="18" loading="lazy" />
           <span>voxctrl &middot; v1.0.0 &middot; linux &amp; windows</span>
         </div>
         <div>&#x2C6C; wayland-native &nbsp;&middot;&nbsp; &#x25EF; x11-compat &nbsp;&middot;&nbsp; &lowast; on-device

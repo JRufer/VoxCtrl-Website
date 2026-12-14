@@ -1,6 +1,4 @@
-# VoxCtrl — private, on-device voice dictation and Output Command router
-# llms.txt — structured index for AI agent discovery
-# https://llmstxt.org/
+# VoxCtrl
 
 > VoxCtrl is a voice dictation app and programmable speech gateway for Linux (Wayland and X11),
 > with a Windows build in beta. It transcribes speech on your own machine with whisper.cpp,
@@ -115,21 +113,28 @@ target_id = "default"
 
 ## Documentation
 
-- Quickstart: https://jrufer.com/voxctrl/docs/quickstart.html
-- Installation: https://jrufer.com/voxctrl/docs/install.html
-- Core Concepts: https://jrufer.com/voxctrl/docs/concepts.html
-- Hotkeys & Gestures: https://jrufer.com/voxctrl/docs/hotkeys.html
-- Routing & Targets: https://jrufer.com/voxctrl/docs/routing.html
-- AT-SPI2 Integration: https://jrufer.com/voxctrl/docs/atspi.html
-- Code Mode: https://jrufer.com/voxctrl/docs/codemode.html
-- AI Post-Processing: https://jrufer.com/voxctrl/docs/ai.html
-- Voice Output (TTS): https://jrufer.com/voxctrl/docs/tts.html
-- Recording Overlays: https://jrufer.com/voxctrl/docs/overlays.html
-- MCP Server: https://jrufer.com/voxctrl/docs/mcp.html
-- DBus Control: https://jrufer.com/voxctrl/docs/dbus.html
-- Configuration Reference: https://jrufer.com/voxctrl/docs/config.html
-- Architecture: https://jrufer.com/voxctrl/docs/architecture.html
-- Privacy: https://github.com/JRufer/VoxCtrl/blob/master/docs/privacy.md
+- [Quickstart](https://jrufer.com/voxctrl/docs/quickstart.html): first dictation in under five minutes
+- [Installation](https://jrufer.com/voxctrl/docs/install.html): AppImage, AUR, .deb and Windows installs, requirements, building from source
+- [VoxCtrl Server](https://jrufer.com/voxctrl/docs/server.html): running voxctrl-server, pairing codes, encryption, Docker and AUR
+- [Core Concepts](https://jrufer.com/voxctrl/docs/concepts.html): how voice input, routing and processing fit together
+- [Hotkeys & Gestures](https://jrufer.com/voxctrl/docs/hotkeys.html): XDG GlobalShortcuts portal, bindings.toml and gesture types
+- [Routing & Targets](https://jrufer.com/voxctrl/docs/routing.html): targets.toml and every delivery type
+- [AT-SPI2 Integration](https://jrufer.com/voxctrl/docs/atspi.html): direct text insertion and context-aware transcription
+- [Code Mode](https://jrufer.com/voxctrl/docs/codemode.html): spoken constructs converted to syntax
+- [AI Processing](https://jrufer.com/voxctrl/docs/ai.html): OpenAI-compatible LLM post-processing
+- [Voice Output (TTS)](https://jrufer.com/voxctrl/docs/tts.html): text-to-speech engines and voices
+- [Recording Overlays](https://jrufer.com/voxctrl/docs/overlays.html): built-in overlay styles and custom overlays
+- [MCP Server](https://jrufer.com/voxctrl/docs/mcp.html): tools, socket paths and client configuration
+- [DBus Control](https://jrufer.com/voxctrl/docs/dbus.html): controlling VoxCtrl from scripts, Waybar or Rofi
+- [Configuration Reference](https://jrufer.com/voxctrl/docs/config.html): every setting in config.json, targets.toml and bindings.toml
+- [Architecture](https://jrufer.com/voxctrl/docs/architecture.html): crates, data flow and concurrency model
+
+## Optional
+
+- [Privacy architecture](https://github.com/JRufer/VoxCtrl/blob/master/docs/privacy.md): what does and does not leave the machine
+- [Source code](https://github.com/JRufer/VoxCtrl): the VoxCtrl repository
+- [Releases](https://github.com/JRufer/VoxCtrl/releases): downloads and release notes
+- [VoxCtrl Keys](https://github.com/JRufer/voxctrl-keys): the Android voice keyboard
 
 ## Privacy
 

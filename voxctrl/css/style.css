@@ -45,7 +45,7 @@
   --text-white: #ffffff;
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #8391a6;
   --text-cyan: #38bdf8;
   --text-amber: #fde047;
 
@@ -752,7 +752,7 @@ section {
   overflow-x: auto;
 }
 
-.code-comment { color: #64748b; font-style: italic; }
+.code-comment { color: #8391a6; font-style: italic; }
 .code-keyword { color: #f472b6; }
 .code-table { color: #fbbf24; font-weight: 600; }
 .code-key { color: #38bdf8; }
@@ -812,7 +812,7 @@ section {
   backdrop-filter: blur(16px);
 }
 
-.target-meta h4 {
+.target-meta h3 {
   font-size: 1.5rem;
   margin-bottom: 8px;
   display: flex;
@@ -1430,7 +1430,7 @@ section {
   max-width: 320px;
 }
 
-.footer-col h5 {
+.footer-col h2 {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--text-white);
@@ -2170,7 +2170,7 @@ section {
 
 .cmd-rule:hover { border-color: var(--border-card); transform: translateY(-3px); }
 
-.cmd-rule h4 { font-size: 0.98rem; margin-bottom: 7px; color: var(--text-white); }
+.cmd-rule h3 { font-size: 0.98rem; margin-bottom: 7px; color: var(--text-white); }
 .cmd-rule p { font-size: 0.84rem; line-height: 1.65; color: var(--text-secondary); }
 
 .target-tab-btn.is-router {
@@ -2262,7 +2262,7 @@ section {
 }
 
 .settings-caption.is-swapping { opacity: 0; transform: translateY(6px); }
-.settings-caption h4 { font-size: 1.05rem; margin-bottom: 6px; }
+.settings-caption h3 { font-size: 1.05rem; margin-bottom: 6px; }
 .settings-caption p { font-size: 0.88rem; line-height: 1.7; color: var(--text-secondary); }
 
 .settings-index {
@@ -2386,7 +2386,7 @@ section {
   color: var(--text-muted);
 }
 
-.win-card h4 { font-size: 1rem; margin-bottom: 8px; padding-right: 28px; }
+.win-card h3 { font-size: 1rem; margin-bottom: 8px; padding-right: 28px; }
 .win-card p { font-size: 0.85rem; line-height: 1.66; color: var(--text-secondary); }
 
 .win-card-accent {
@@ -2404,7 +2404,7 @@ section {
 
 .win-report-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
 .win-report-glyph { color: var(--amber-400); font-size: 1.1rem; }
-.win-report-head h4 { font-size: 1.02rem; }
+.win-report-head h3 { font-size: 1.02rem; }
 
 .win-report-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
@@ -2902,4 +2902,36 @@ section {
   .cmd-waveform.is-live i { animation: none; height: 14px; }
   .win-banner-glow { animation: none; }
   .cmd-overlay-pill { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Accessibility: skip link and focus target
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -64px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 2px solid var(--cyan-400);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+main:focus {
+  outline: none;
+}
+
+textarea:focus-visible,
+[role="tabpanel"]:focus-visible,
+[role="slider"]:focus-visible {
+  outline: 2px solid var(--cyan-400);
+  outline-offset: 2px;
 }

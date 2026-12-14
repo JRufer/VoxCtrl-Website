@@ -136,6 +136,8 @@ function render(t){
   document.querySelectorAll('#vkCh button').forEach((b,i)=>{b.classList.toggle('act',i===ch);b.classList.toggle('g',i===ch&&b.hasAttribute('data-g'))});
   $('vkBarFill').style.width=(t/DUR*100)+'%';
   $('vkClockTxt').textContent=fmt(t)+' / '+DTXT;
+  const sec=Math.round(t),pr=$('vkProg');
+  if(pr.getAttribute('aria-valuenow')!=sec){pr.setAttribute('aria-valuenow',sec);pr.setAttribute('aria-valuetext',fmt(t)+' of '+DTXT)}
 }
 function loop(){render(A.currentTime);if(!A.paused)requestAnimationFrame(loop)}
 function play(){A.play().then(()=>{$('vkPlay').hidden=true;loop()}).catch(()=>{})}

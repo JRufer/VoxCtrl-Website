@@ -811,7 +811,10 @@ function initSettingsGallery() {
   const capText = document.getElementById('settingsCaptionText');
 
   function show(i) {
-    tabs.forEach((t, n) => t.classList.toggle('is-active', n === i));
+    tabs.forEach((t, n) => {
+      t.classList.toggle('is-active', n === i);
+      t.setAttribute('aria-selected', String(n === i));
+    });
     shots.forEach((s, n) => s.classList.toggle('is-active', n === i));
     const data = SETTINGS_SHOTS[i];
     if (!data || !caption) return;
@@ -1139,8 +1142,18 @@ function initMobileNav() {
   if (!toggleBtn || !navLinks) return;
 
   toggleBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('mobile-open');
-    toggleBtn.classList.toggle('open');
+    const open = navLinks.classList.toggle('mobile-open');
+    toggleBtn.classList.toggle('open', open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  // Escape closes the menu and hands focus back to the button.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !navLinks.classList.contains('mobile-open')) return;
+    navLinks.classList.remove('mobile-open');
+    toggleBtn.classList.remove('open');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.focus();
   });
 
   // Close menu when clicking a link
@@ -1148,7 +1161,27 @@ function initMobileNav() {
     link.addEventListener('click', () => {
       navLinks.classList.remove('mobile-open');
       toggleBtn.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
     });
   });
 }
 
+/* ==========================================================================
+   Keyboard: arrow keys, Home and End move between the tabs of a tablist
+   ========================================================================== */
+document.querySelectorAll('[role="tablist"]').forEach((list) => {
+  list.addEventListener('keydown', (e) => {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    const at = tabs.indexOf(document.activeElement);
+    if (at === -1) return;
+    let to = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') to = (at + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = (at - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') to = 0;
+    else if (e.key === 'End') to = tabs.length - 1;
+    if (to === -1) return;
+    e.preventDefault();
+    tabs[to].focus();
+    tabs[to].click();
+  });
+});

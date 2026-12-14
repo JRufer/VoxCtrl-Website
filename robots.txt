@@ -1,0 +1,24 @@
+# robots.txt for jrufer.com
+#
+# Crawlers only read this file at the root of the domain, so it has to be
+# served as https://jrufer.com/robots.txt. A copy under /voxctrl/ is ignored.
+# If the root site already has a robots.txt, merge the Sitemap line into it.
+
+User-agent: *
+Allow: /
+
+# AI search and assistant crawlers: named so the permission is explicit.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://jrufer.com/voxctrl/sitemap.xml
