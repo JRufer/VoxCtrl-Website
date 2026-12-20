@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VoxCtrl server: one machine for everyone's speech models</title>
-  <meta name="description" content="Run VoxCtrl's speech models on one Linux machine and dictate from all your computers and phones. Start it from the AppImage, the AUR or Docker, and pair with one code.">
+  <meta name="description" content="Run VoxCtrl's speech models on one Linux machine and dictate from all your computers and phones. Start it from the AppImage or Docker, and pair with one code.">
   <meta name="author" content="Josh Rufer">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://voxctrl.com/server.html">
@@ -19,13 +19,13 @@
   <meta property="og:site_name" content="VoxCtrl">
   <meta property="og:url" content="https://voxctrl.com/server.html">
   <meta property="og:title" content="VoxCtrl server: one machine for everyone's speech models">
-  <meta property="og:description" content="Run VoxCtrl's speech models on one Linux machine and dictate from all your computers and phones. Start it from the AppImage, the AUR or Docker, and pair with one code.">
+  <meta property="og:description" content="Run VoxCtrl's speech models on one Linux machine and dictate from all your computers and phones. Start it from the AppImage or Docker, and pair with one code.">
   <meta property="og:image" content="https://voxctrl.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VoxCtrl server: one machine for everyone's speech models">
-  <meta name="twitter:description" content="Run VoxCtrl's speech models on one Linux machine and dictate from all your computers and phones. Start it from the AppImage, the AUR or Docker, and pair with one code.">
+  <meta name="twitter:description" content="Run VoxCtrl's speech models on one Linux machine and dictate from all your computers and phones. Start it from the AppImage or Docker, and pair with one code.">
   <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,7 +95,7 @@
           <div class="feature-text">
             <h2>Set it up</h2>
             <ol class="steps">
-              <li><strong>Start the server</strong>From the AppImage you already have, from the AUR, or with Docker.</li>
+              <li><strong>Start the server</strong>From the AppImage you already have, or with Docker.</li>
               <li><strong>Copy the pairing code</strong>The server prints it when it starts.</li>
               <li><strong>Pair each computer</strong>Settings → Engine → Backend → Remote Speech Engine, paste the code, press Pair. Address, key and certificate are filled in.</li>
             </ol>
@@ -107,10 +107,6 @@
           <pre><code><span class="c"># On a desktop Linux machine: the AppImage is also the server.</span>
 ./VoxCtrl-linux-x86_64-vulkan.AppImage --server
 ./VoxCtrl-linux-x86_64-vulkan.AppImage --server --pairing-code
-<span class="c">
-# On a headless Arch box: a system service.</span>
-paru -S voxctrl-server
-sudo systemctl enable --now voxctrl-server
 <span class="c">
 # Anywhere with Docker: a prebuilt image.</span>
 curl -LO https://github.com/JRufer/VoxCtrl/releases/latest/download/docker-compose.yml

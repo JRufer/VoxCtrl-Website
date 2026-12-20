@@ -17,7 +17,7 @@
 - Website: https://voxctrl.com/
 - Downloads: VoxCtrl-linux-x86_64-vulkan.AppImage (glibc 2.35+),
   VoxCtrl-linux-x86_64-vulkan-webgpu.AppImage (glibc 2.38+, also GPU for Moonshine and Parakeet),
-  VoxCtrl-windows-x86_64-webgpu.exe; on Arch, the AUR packages voxctrl-bin, voxctrl and voxctrl-git
+  VoxCtrl-windows-x86_64-webgpu.exe
 - MCP server: Unix domain socket at $XDG_RUNTIME_DIR/voxctrl-mcp.sock, also reachable as
   /tmp/voxctrl-mcp.sock (Linux); named pipe \\.\pipe\voxctrl-mcp (Windows). JSON-RPC 2.0.
 - Config: config.json, targets.toml and bindings.toml in VoxCtrl's config directory
@@ -132,8 +132,8 @@ target_id = "default"
 ## Documentation
 
 - [Quickstart](https://voxctrl.com/docs/quickstart.html): first dictation in under five minutes
-- [Installation](https://voxctrl.com/docs/install.html): AppImage, AUR, .deb and Windows installs, requirements, building from source
-- [VoxCtrl Server](https://voxctrl.com/docs/server.html): running voxctrl-server, pairing codes, encryption, Docker and AUR
+- [Installation](https://voxctrl.com/docs/install.html): AppImage, .deb and Windows installs, requirements, building from source
+- [VoxCtrl Server](https://voxctrl.com/docs/server.html): running voxctrl-server, pairing codes, encryption and Docker
 - [Core Concepts](https://voxctrl.com/docs/concepts.html): how voice input, routing and processing fit together
 - [Hotkeys & Gestures](https://voxctrl.com/docs/hotkeys.html): XDG GlobalShortcuts portal, bindings.toml and gesture types
 - [Routing & Targets](https://voxctrl.com/docs/routing.html): targets.toml and every delivery type

@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>VoxCtrl Server — Self-Hosted Speech Recognition Setup</title>
-  <meta name="description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode, the AUR package or Docker, with pairing codes and encryption." />
+  <meta name="description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode or Docker, with pairing codes and encryption." />
   <link rel="canonical" href="https://voxctrl.com/docs/server.html" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#05070a" />
@@ -14,16 +14,16 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://voxctrl.com/docs/server.html" />
   <meta property="og:title" content="VoxCtrl Server — Self-Hosted Speech Recognition Setup" />
-  <meta property="og:description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode, the AUR package or Docker, with pairing codes and encryption." />
+  <meta property="og:description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode or Docker, with pairing codes and encryption." />
   <meta property="og:image" content="https://voxctrl.com/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="VoxCtrl — private, on-device voice dictation and spoken commands for Linux and Windows" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VoxCtrl Server — Self-Hosted Speech Recognition Setup" />
-  <meta name="twitter:description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode, the AUR package or Docker, with pairing codes and encryption." />
+  <meta name="twitter:description" content="Run VoxCtrl&#x27;s speech models on one machine and dictate from the others: AppImage --server mode or Docker, with pairing codes and encryption." />
   <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://voxctrl.com/docs/server.html#article","headline":"VoxCtrl server","description":"Run VoxCtrl's speech models on one machine and dictate from the others: AppImage --server mode, the AUR package or Docker, with pairing codes and encryption.","url":"https://voxctrl.com/docs/server.html","inLanguage":"en","dateModified":"2026-12-03","image":"https://voxctrl.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://voxctrl.com/#website","name":"VoxCtrl","url":"https://voxctrl.com/"},"about":{"@type":"SoftwareApplication","@id":"https://voxctrl.com/#software","name":"VoxCtrl"},"author":{"@type":"Person","@id":"https://jrufer.com/#person","name":"Josh Rufer","url":"https://jrufer.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VoxCtrl","item":"https://voxctrl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://voxctrl.com/docs/quickstart.html"},{"@type":"ListItem","position":3,"name":"VoxCtrl server","item":"https://voxctrl.com/docs/server.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://voxctrl.com/docs/server.html#article","headline":"VoxCtrl server","description":"Run VoxCtrl's speech models on one machine and dictate from the others: AppImage --server mode or Docker, with pairing codes and encryption.","url":"https://voxctrl.com/docs/server.html","inLanguage":"en","dateModified":"2026-12-03","image":"https://voxctrl.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://voxctrl.com/#website","name":"VoxCtrl","url":"https://voxctrl.com/"},"about":{"@type":"SoftwareApplication","@id":"https://voxctrl.com/#software","name":"VoxCtrl"},"author":{"@type":"Person","@id":"https://jrufer.com/#person","name":"Josh Rufer","url":"https://jrufer.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VoxCtrl","item":"https://voxctrl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://voxctrl.com/docs/quickstart.html"},{"@type":"ListItem","position":3,"name":"VoxCtrl server","item":"https://voxctrl.com/docs/server.html"}]}]}</script>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
@@ -172,10 +172,6 @@
             <td>A desktop or laptop that has, or can have, the VoxCtrl app. Nothing to build</td>
           </tr>
           <tr>
-            <td><a href="#arch-linux-aur">Arch Linux: <code>voxctrl-server</code> from the AUR</a></td>
-            <td>A headless Arch machine. Installs a system service, no desktop dependencies</td>
-          </tr>
-          <tr>
             <td><a href="#docker">Docker</a></td>
             <td>A home server or NAS that already runs containers</td>
           </tr>
@@ -209,7 +205,7 @@
       <div class="note"><span class="icon">ⓘ</span> In server mode the AppImage still loads the desktop libraries it
         needs as an app (GTK, GLib, GStreamer, Wayland and OpenGL client libraries). Any desktop install has them, and
         it runs fine over SSH with nobody logged in. A minimal server install usually doesn't, and the AppImage stops
-        with <code>error while loading shared libraries</code>: use the AUR package or Docker there.</div>
+        with <code>error while loading shared libraries</code>: use Docker there.</div>
       <p>To start it with the machine, run it as a systemd user service. The unit file is in the repository as
         <code>packaging/systemd/voxctrl-server-appimage.service</code>; with the AppImage in
         <code>~/Applications/</code>:</p>
@@ -218,20 +214,6 @@ systemctl --user enable --now voxctrl-server
 sudo loginctl enable-linger "$USER"     # keep it running when you are logged out</pre>
       <p>The app's built-in updater updates the file it was started from, so an AppImage used for both the app and the
         server is updated by the app; restart the service afterwards.</p>
-
-      <h3 id="arch-linux-aur">Arch Linux: the AUR</h3>
-      <p>On Arch and Arch-based systems, <code>voxctrl-server</code> (from 0.9.18) builds the server and installs the
-        systemd service, the <code>voxctrl</code> service user and <code>/var/lib/voxctrl</code>, where settings and
-        models are kept:</p>
-      <pre class="code-inline">paru -S voxctrl-server        # or: yay -S voxctrl-server
-sudo systemctl enable --now voxctrl-server
-sudo journalctl -u voxctrl-server -f      # first start: model download, then the API key
-sudo -u voxctrl -H voxctrl-server --pairing-code</pre>
-      <p>It is built from source on your machine, which takes a while (it compiles whisper.cpp and llama.cpp). It has
-        no desktop dependencies and can be installed next to the <code>voxctrl</code> app packages. whisper.cpp and
-        dictation cleanup use a GPU when a Vulkan driver is installed, and the CPU otherwise. The settings file is
-        <code>/var/lib/voxctrl/.config/voxctrl/server.toml</code>; after an upgrade,
-        <code>sudo systemctl restart voxctrl-server</code>.</p>
 
       <h3 id="docker">Docker</h3>
       <p>Each release publishes the server as a ready-made image, <code>ghcr.io/jrufer/voxctrl-server</code>, so

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download VoxCtrl 1.0.57 for Linux, Windows and Android</title>
-  <meta name="description" content="Download VoxCtrl 1.0.57: an AppImage for any Linux distribution, the AUR package, the Windows beta installer, VoxCtrl Keys for Android and the VoxCtrl server.">
+  <meta name="description" content="Download VoxCtrl 1.0.57: an AppImage for any Linux distribution, the Windows beta installer, VoxCtrl Keys for Android and the VoxCtrl server.">
   <meta name="author" content="Josh Rufer">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://voxctrl.com/download.html">
@@ -19,13 +19,13 @@
   <meta property="og:site_name" content="VoxCtrl">
   <meta property="og:url" content="https://voxctrl.com/download.html">
   <meta property="og:title" content="Download VoxCtrl 1.0.57 for Linux, Windows and Android">
-  <meta property="og:description" content="Download VoxCtrl 1.0.57: an AppImage for any Linux distribution, the AUR package, the Windows beta installer, VoxCtrl Keys for Android and the VoxCtrl server.">
+  <meta property="og:description" content="Download VoxCtrl 1.0.57: an AppImage for any Linux distribution, the Windows beta installer, VoxCtrl Keys for Android and the VoxCtrl server.">
   <meta property="og:image" content="https://voxctrl.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Download VoxCtrl 1.0.57 for Linux, Windows and Android">
-  <meta name="twitter:description" content="Download VoxCtrl 1.0.57: an AppImage for any Linux distribution, the AUR package, the Windows beta installer, VoxCtrl Keys for Android and the VoxCtrl server.">
+  <meta name="twitter:description" content="Download VoxCtrl 1.0.57: an AppImage for any Linux distribution, the Windows beta installer, VoxCtrl Keys for Android and the VoxCtrl server.">
   <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,11 +68,6 @@
             <p>Runs on Ubuntu 22.04, Mint 21, Debian 12, Fedora 36, Arch and newer. No install step.</p>
             <span class="file">VoxCtrl-linux-x86_64-vulkan.AppImage</span>
           </a>
-          <a class="platform" href="#arch">
-            <h3>Arch and CachyOS</h3>
-            <p>From the AUR. Uses the GPU for every engine and updates with pacman.</p>
-            <span class="file">paru -S voxctrl-bin</span>
-          </a>
           <a class="platform" href="#windows">
             <h3>Windows <span class="tag tag-beta">Beta</span></h3>
             <p>Windows 10 21H2 or newer, and Windows 11. Testers wanted.</p>
@@ -86,7 +81,7 @@
           <a class="platform" href="server.html">
             <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Server</h3>
             <p>Share one machine's models with every computer you dictate from.</p>
-            <span class="file">AppImage --server · AUR · Docker</span>
+            <span class="file">AppImage --server · Docker</span>
           </a>
         </div>
       </div>
@@ -142,11 +137,10 @@ chmod +x VoxCtrl-linux-x86_64-vulkan.AppImage
         <div class="code">
           <span class="code-label">Terminal</span>
           <button class="copy-btn" type="button">Copy</button>
-          <pre><code>paru -S voxctrl-bin        # or: yay -S voxctrl-bin
-<span class="c"># On X11, also:</span>
-sudo pacman -S --needed xdotool</code></pre>
+          <pre><code>sudo pacman -S --needed wtype xdotool
+chmod +x VoxCtrl-linux-x86_64-vulkan.AppImage
+./VoxCtrl-linux-x86_64-vulkan.AppImage</code></pre>
         </div>
-            <p style="margin-top:14px"><code>voxctrl</code> builds the release from source; <code>voxctrl-git</code> builds the latest code.</p>
           </div>
         </details>
       </div>
