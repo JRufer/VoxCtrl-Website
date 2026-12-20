@@ -49,7 +49,7 @@
 12. **AI agent** — wake your agent by its own name ("Hey Carl"), hands-free "send" and back-and-forth
    conversations, reminders and timers, typing, pasting and copying its answers; works with your own Hermes
    or VoxCtrl server agent without an account
-13. **Vox AI (beta, invite only)** — an optional hosted agent at https://cloud.voxctrl.com that runs in an
+13. **Vox AI (invite-only beta, opening soon; a test server only today)** — an optional hosted agent at https://cloud.voxctrl.com that runs in an
    Intel TDX confidential machine; the apps verify its quote against published server images before sending
    keys, sessions are sealed end to end, and stored data is encrypted with keys only the user's devices hold.
    Not yet: verifying the model provider's enclave per prompt, hosted dictation inside the enclave,
@@ -123,7 +123,7 @@ target_id = "default"
 
 - [Features](https://voxctrl.com/features.html): dictation engines, spoken Output Commands, the agent, overlays, voices, setup and Settings screenshots
 - [VoxCtrl Keys](https://voxctrl.com/keys.html): the Android voice keyboard
-- [Vox AI (beta)](https://voxctrl.com/vox-ai.html): the optional hosted agent, what is protected today and what is not finished yet
+- [Vox AI (beta opening soon)](https://voxctrl.com/vox-ai.html): the optional hosted agent, what is protected today and what is not finished yet
 - [VoxCtrl Server](https://voxctrl.com/server.html): sharing one machine's speech models
 - [Download](https://voxctrl.com/download.html): Linux, Arch, Windows beta, Android and server
 - [Releases](https://voxctrl.com/releases.html): what changed in each version
