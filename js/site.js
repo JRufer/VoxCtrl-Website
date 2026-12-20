@@ -57,20 +57,83 @@
     });
   });
 
+
+  /* Pause control: stops looping clips and ambient motion, and remembers the choice */
+  const root = document.documentElement;
+  const motionBtn = document.querySelector('.motion-toggle');
+  let motionOff = false;
+  try { motionOff = localStorage.getItem('voxctrl-motion') === 'off'; } catch { /* storage unavailable */ }
+  const motionListeners = [];
+  const applyMotion = () => {
+    root.classList.toggle('motion-off', motionOff);
+    if (motionBtn) {
+      motionBtn.textContent = motionOff ? 'Play motion' : 'Pause motion';
+      motionBtn.setAttribute('aria-pressed', String(motionOff));
+    }
+    motionListeners.forEach((fn) => fn(motionOff));
+  };
+  if (motionBtn) {
+    motionBtn.addEventListener('click', () => {
+      motionOff = !motionOff;
+      try { localStorage.setItem('voxctrl-motion', motionOff ? 'off' : 'on'); } catch { /* storage unavailable */ }
+      applyMotion();
+    });
+  }
+
   /* Overlay clips: load and play only while on screen; with reduced motion the poster stays */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clips = document.querySelectorAll('video[data-src]');
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(({ target: v, isIntersecting }) => {
-        if (isIntersecting) {
+        v.dataset.visible = isIntersecting ? '1' : '';
+        if (isIntersecting && !motionOff) {
           if (!v.src) { v.src = v.dataset.src; }
           const p = v.play(); if (p) p.catch(() => {});
         } else if (v.src) { v.pause(); }
       });
     }, { rootMargin: '120px 0px', threshold: 0.15 });
     clips.forEach((v) => io.observe(v));
+    motionListeners.push((off) => clips.forEach((v) => {
+      if (off) { if (v.src) v.pause(); return; }
+      if (v.dataset.visible) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p) p.catch(() => {}); }
+    }));
   }
+
+  /* Home hero: the example sentence is "dictated" word by word, then shows where it went */
+  const stage = document.getElementById('heroStage');
+  if (stage && !reduce) {
+    const typed = document.getElementById('heroTyped');
+    const route = document.getElementById('heroRoute');
+    const examples = JSON.parse(stage.dataset.examples);
+    let ex = 0, word = 0, timer = null;
+    const showRoute = (e) => {
+      route.textContent = e.how + ' ';
+      const b = document.createElement('b'); b.textContent = e.to; route.append(b);
+      route.classList.remove('is-on'); void route.offsetWidth; route.classList.add('is-on');
+    };
+    const step = () => {
+      const e = examples[ex];
+      const parts = e.say.split(' ');
+      if (word === 0) { typed.textContent = ''; route.textContent = ''; stage.classList.add('is-speaking'); }
+      if (word < parts.length) {
+        typed.textContent = parts.slice(0, ++word).join(' ');
+        timer = setTimeout(step, 170 + Math.random() * 130);
+      } else {
+        stage.classList.remove('is-speaking');
+        showRoute(e);
+        ex = (ex + 1) % examples.length; word = 0;
+        timer = setTimeout(step, 2600);
+      }
+    };
+    const start = () => { if (!timer && !motionOff) timer = setTimeout(step, 1800); };
+    const stop = () => { clearTimeout(timer); timer = null; stage.classList.remove('is-speaking'); };
+    motionListeners.push((off) => (off ? stop() : start()));
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    start();
+  }
+
+  applyMotion();
 
   /* Copy buttons on code blocks */
   document.querySelectorAll('.copy-btn').forEach((btn) => {

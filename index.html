@@ -30,9 +30,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <script src="js/transition.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://voxctrl.com/#website","url":"https://voxctrl.com/","name":"VoxCtrl","description":"Private, on-device voice dictation and spoken commands for Linux and Windows.","inLanguage":"en","publisher":{"@id":"https://jrufer.com/#person"}},{"@type":"Person","@id":"https://jrufer.com/#person","name":"Josh Rufer","alternateName":"JRufer","url":"https://jrufer.com/","sameAs":["https://github.com/JRufer"]},{"@type":"SoftwareApplication","@id":"https://voxctrl.com/#software","name":"VoxCtrl","url":"https://voxctrl.com/","description":"VoxCtrl is a free, open-source voice dictation app and programmable speech gateway. It transcribes speech on your own computer with whisper.cpp, Moonshine, NVIDIA Parakeet TDT or Cohere Transcribe and delivers the text to the focused window or to named Output Commands you trigger by voice.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Voice dictation / speech-to-text","operatingSystem":"Linux (Wayland and X11), Windows 10, Windows 11","softwareVersion":"1.0.57","datePublished":"2026-12-20","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/JRufer/VoxCtrl/releases/latest","installUrl":"https://voxctrl.com/download.html","softwareHelp":{"@type":"WebPage","url":"https://voxctrl.com/docs/quickstart.html"},"releaseNotes":"https://github.com/JRufer/VoxCtrl/releases","softwareRequirements":"Linux: glibc 2.35+, a CPU with AVX2, PipeWire or PulseAudio. Windows: 10 21H2+ or 11.","image":"https://voxctrl.com/assets/icon-512.png","screenshot":["https://voxctrl.com/images/app/settings-engine.webp","https://voxctrl.com/images/app/wizard-1-welcome.webp","https://voxctrl.com/images/app/settings-vox-ai-agent.webp"],"sameAs":["https://github.com/JRufer/VoxCtrl"],"author":{"@id":"https://jrufer.com/#person"},"featureList":["On-device speech-to-text with whisper.cpp, Moonshine, Parakeet TDT and Cohere Transcribe","GPU acceleration through Vulkan and WebGPU","Spoken Output Commands with 12 delivery types","Global hotkeys through the XDG GlobalShortcuts portal, with no keylogging","Voice isolation that transcribes only your voice","Local neural text-to-speech, including Phonon and Qwen3-TTS","Built-in MCP server for AI agents","Self-hosted VoxCtrl server with encrypted connections","Hands-free dictation and agent conversations: say send and keep talking","Wake your AI agent by its own name","VoxCtrl Keys voice keyboard for Android, with on-phone transcription","Vox AI: an optional hosted AI agent (beta) running in an Intel TDX confidential machine","No telemetry and no cloud processing"]}]}</script>
 </head>
 <body data-page="home">
+  <div class="progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -41,13 +43,13 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon-open" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>
-        <li><a href="features.html">Features</a></li>
-        <li><a href="keys.html">Keys</a></li>
-        <li><a href="vox-ai.html">Vox AI <span class="nav-note">beta</span></a></li>
-        <li><a href="server.html">Server</a></li>
-        <li><a href="releases.html">Releases</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="docs/quickstart.html">Docs</a></li>
+        <li style="--i:0"><a href="features.html">Features</a></li>
+        <li style="--i:1"><a href="keys.html">Keys</a></li>
+        <li style="--i:2"><a href="vox-ai.html">Vox AI <span class="nav-note">beta</span></a></li>
+        <li style="--i:3"><a href="server.html">Server</a></li>
+        <li style="--i:4"><a href="releases.html">Releases</a></li>
+        <li style="--i:5"><a href="privacy.html">Privacy</a></li>
+        <li style="--i:6"><a href="docs/quickstart.html">Docs</a></li>
         </ul>
       </nav>
     </div>
@@ -61,7 +63,7 @@
             <li><a href="vox-ai.html">Vox AI beta</a></li>
             <li><a href="releases.html">What's in 1.0.57</a></li>
           </ul>
-          <h1>Speak to anything on your computer.</h1>
+          <h1 class="words"><span style="--i:0">Speak</span> <span style="--i:1">to</span> <span style="--i:2">anything</span> <span style="--i:3">on</span> <span style="--i:4">your</span> <span style="--i:5">computer.</span></h1>
           <p class="lead">VoxCtrl types what you say into any app, and sends it wherever you name out loud. Speech is turned into text on your own computer, with no account and no telemetry.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="download.html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download VoxCtrl</a>
@@ -71,10 +73,16 @@
         </div>
         <div class="hero-shot">
           <figure>
-            <div class="overlay-stage">
-              <video muted loop playsinline preload="none" poster="assets/overlays/blue_wave.webp" data-src="assets/overlays/blue_wave.webm" width="480" height="360" aria-label="The Ocean Wave overlay, recorded while dictating"></video>
+            <div class="stage" id="heroStage" data-examples='[{"say":"Hey Vox, notes, remember to call the plumber.","to":"Notes","how":"Saved to"},{"say":"Hey Carl, what is on tomorrow?","to":"Carl, your agent","how":"Asked"},{"say":"Thanks, see you at nine.","to":"the window you are in","how":"Typed into"}]'>
+              <div class="stage-bar" aria-hidden="true"><i></i><i></i><i></i><span>Example</span></div>
+              <p class="stage-text"><span id="heroTyped">Hey Vox, notes, remember to call the plumber.</span><span class="caret" aria-hidden="true"></span></p>
+              <div class="wave" aria-hidden="true"><i style="--i:0;--h:0.5"></i><i style="--i:1;--h:0.8"></i><i style="--i:2;--h:0.35"></i><i style="--i:3;--h:0.95"></i><i style="--i:4;--h:0.6"></i><i style="--i:5;--h:0.75"></i><i style="--i:6;--h:0.4"></i><i style="--i:7;--h:1"></i><i style="--i:8;--h:0.55"></i><i style="--i:9;--h:0.85"></i><i style="--i:10;--h:0.3"></i><i style="--i:11;--h:0.7"></i><i style="--i:12;--h:0.9"></i><i style="--i:13;--h:0.45"></i><i style="--i:14;--h:0.65"></i><i style="--i:15;--h:1"></i><i style="--i:16;--h:0.5"></i><i style="--i:17;--h:0.8"></i><i style="--i:18;--h:0.35"></i><i style="--i:19;--h:0.6"></i><i style="--i:20;--h:0.9"></i><i style="--i:21;--h:0.4"></i><i style="--i:22;--h:0.7"></i><i style="--i:23;--h:0.55"></i><i style="--i:24;--h:0.85"></i><i style="--i:25;--h:0.3"></i><i style="--i:26;--h:0.75"></i><i style="--i:27;--h:0.95"></i><i style="--i:28;--h:0.5"></i><i style="--i:29;--h:0.65"></i><i style="--i:30;--h:0.4"></i><i style="--i:31;--h:0.8"></i></div>
+              <p class="stage-route is-on" id="heroRoute">Saved to <b>Notes</b></p>
+              <div class="overlay-stage">
+                <video muted loop playsinline preload="none" poster="assets/overlays/blue_wave.webp" data-src="assets/overlays/blue_wave.webm" width="480" height="360" aria-label="The Ocean Wave overlay, recorded while dictating"></video>
+              </div>
             </div>
-            <figcaption>The overlay shows your words as you speak. This is Ocean Wave, one of ten styles.</figcaption>
+            <figcaption>An example of what you say and where it goes. Below it, Ocean Wave, one of ten overlay styles.</figcaption>
           </figure>
         </div>
       </div>
@@ -210,6 +218,7 @@
       <div class="footer-base">
         <span>VoxCtrl 1.0.57 · VoxCtrl Keys 0.39.2</span>
         <span>Made by <a href="https://jrufer.com/" target="_blank" rel="noopener noreferrer">Josh Rufer</a></span>
+        <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
       </div>
     </div>
   </footer>

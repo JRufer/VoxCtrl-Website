@@ -29,7 +29,8 @@ releases.html          # Release summary and timeline
 privacy.html           # Privacy model
 docs/                  # Documentation pages (own stylesheets: base, components, docs, responsive)
 css/site.css           # The one stylesheet for the pages above, written mobile first
-js/site.js             # Menu drawer, screenshot viewers, overlay clips, copy buttons, old #anchor redirects
+js/site.js             # Menu drawer, screenshot viewers, overlay clips, hero example, pause control, copy buttons, old #anchor redirects
+js/transition.js       # Loaded in <head>: picks the slide direction for page-to-page transitions
 images/app/            # App screenshots, each at 1600 px and 800 px (-800.webp)
 assets/                # Icons, overlay clips and posters, Keys demo audio
 sitemap.xml, llms.txt, robots.txt, site.webmanifest

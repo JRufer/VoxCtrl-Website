@@ -452,3 +452,145 @@ details.more > .more-body > p:first-child { margin-top: 0; }
 /* backdrop-filter makes the header the containing block for fixed children: drop it while the drawer is open */
 .nav-open .site-header { backdrop-filter: none; background: var(--bg); }
 .code pre code { background: none; padding: 0; overflow-wrap: normal; }
+
+/* ==========================================================================
+   Motion. Everything here is an enhancement: with reduced motion, or in a
+   browser without these features, the page is simply shown as it is.
+   ========================================================================== */
+
+/* --- Page-to-page transitions (js/transition.js picks forward or back) --- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { z-index: 10; }
+  @media (min-width: 1024px) {
+    .site-nav a[aria-current="page"] { view-transition-name: nav-current; }
+    ::view-transition-group(nav-current) { z-index: 11; animation-duration: 0.35s; animation-timing-function: var(--ease-out); }
+  }
+
+  ::view-transition-old(root) { animation: 0.2s ease-in both vt-out-forward; }
+  ::view-transition-new(root) { animation: 0.42s var(--ease-out) 0.06s both vt-in-forward; }
+  html:active-view-transition-type(back)::view-transition-old(root) { animation-name: vt-out-back; }
+  html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-in-back; }
+}
+@keyframes vt-out-forward { to { opacity: 0; transform: translateX(-36px); } }
+@keyframes vt-in-forward { from { opacity: 0; transform: translateX(48px); } }
+@keyframes vt-out-back { to { opacity: 0; transform: translateX(36px); } }
+@keyframes vt-in-back { from { opacity: 0; transform: translateX(-48px); } }
+
+/* --- Reading progress line under the header edge --- */
+.progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 120; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .progress { animation: progress-grow auto linear both; animation-timeline: scroll(root block); }
+  }
+}
+@keyframes progress-grow { to { transform: scaleX(1); } }
+
+/* --- Things rise into place as you scroll to them --- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .section-head, .feature-text, .say, .item, .path, .split-col, .steps > li, .ov,
+    .platform, .rel-col, .rel-item, .code, .reqs li, .viewer, .cta-band .wrap > * {
+      animation: rise auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    /* Neighbours in a row start from a little further away, so a row settles left to right */
+    .grid > :nth-child(2), .paths > :nth-child(2), .overlays > :nth-child(2n), .platforms > :nth-child(2), .split > :nth-child(2), .rel-summary > :nth-child(2) { animation-name: rise-2; }
+    .grid > :nth-child(3), .paths > :nth-child(3), .overlays > :nth-child(3n), .platforms > :nth-child(3), .rel-summary > :nth-child(3) { animation-name: rise-3; }
+    .grid > :nth-child(4) { animation-name: rise-4; }
+
+    /* Screenshots come forward out of the page */
+    .feature .shot {
+      animation: shot-in auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes rise-2 { from { opacity: 0; transform: translateY(48px); } }
+@keyframes rise-3 { from { opacity: 0; transform: translateY(68px); } }
+@keyframes rise-4 { from { opacity: 0; transform: translateY(88px); } }
+@keyframes shot-in { from { opacity: 0; transform: perspective(1200px) translateY(40px) rotateX(8deg) scale(0.94); } }
+
+/* --- Page openings: the heading arrives word by word --- */
+@media (prefers-reduced-motion: no-preference) {
+  .words > span { display: inline-block; animation: word-in 0.7s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms + 120ms); }
+  .hero .lead, .hero .btn-row, .hero-meta, .hero-news, .page-intro .lead, .page-intro .btn-row, .page-intro .jump, .page-intro .hero-meta {
+    animation: fade-up 0.7s var(--ease-out) both; animation-delay: 0.45s;
+  }
+  .hero-news { animation-delay: 0.05s; }
+  .hero .btn-row, .page-intro .btn-row, .page-intro .jump { animation-delay: 0.58s; }
+  .hero-meta, .page-intro .hero-meta { animation-delay: 0.7s; }
+  .hero-shot { animation: stage-in 0.9s var(--ease-out) 0.3s both; }
+}
+@keyframes word-in { from { opacity: 0; transform: translateY(0.5em) rotate(2deg); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes stage-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+
+/* --- Home hero: slow light behind the headline, and a live dictation example --- */
+.hero { position: relative; isolation: isolate; overflow: clip; }
+.hero::before, .hero::after {
+  content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none;
+}
+.hero::before { width: 420px; height: 420px; left: -140px; top: -160px; background: rgb(47 198 220 / 0.20); }
+.hero::after { width: 380px; height: 380px; right: -120px; top: 30%; background: rgb(70 110 240 / 0.16); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before { animation: drift-a 16s ease-in-out infinite alternate; }
+  .hero::after { animation: drift-b 20s ease-in-out infinite alternate; }
+}
+@keyframes drift-a { to { transform: translate(90px, 70px) scale(1.15); } }
+@keyframes drift-b { to { transform: translate(-80px, -60px) scale(0.9); } }
+
+.stage { border: 1px solid var(--line-strong); border-radius: var(--radius); background: #07090c; overflow: hidden; box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8); }
+.stage-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 0.78rem; color: var(--ink-3); }
+.stage-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+.stage-bar span { margin-left: 6px; }
+.stage-text { min-height: 5.6em; padding: 16px 16px 8px; font: 500 1.05rem/1.5 var(--font-head); color: var(--ink); }
+.stage-text .caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: -0.18em; background: var(--accent); }
+.stage-route { min-height: 2.2em; padding: 0 16px 12px; font-size: 0.86rem; color: var(--ink-3); }
+.stage-route b { color: var(--accent); font-weight: 600; }
+.stage-route.is-on { animation: fade-up 0.35s var(--ease-out) both; }
+.stage .overlay-stage { border: 0; border-top: 1px solid var(--line); border-radius: 0; aspect-ratio: 16 / 9; }
+.wave { display: flex; align-items: center; gap: 3px; height: 28px; padding: 0 16px; margin-bottom: 12px; }
+.wave i { flex: 1; max-width: 5px; height: 100%; border-radius: 3px; background: var(--accent); transform: scaleY(0.12); transform-origin: 50% 50%; opacity: 0.85; }
+@media (prefers-reduced-motion: no-preference) {
+  .stage.is-speaking .wave i { animation: wave 0.9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.137s); }
+  .stage-text .caret { animation: blink 1s steps(2, start) infinite; }
+}
+@keyframes wave { from { transform: scaleY(0.15); } to { transform: scaleY(var(--h, 0.9)); } }
+@keyframes blink { to { visibility: hidden; } }
+
+/* --- Small responses to touch and pointer --- */
+.btn:active { transform: scale(0.97); }
+.path, .platform, .item, .ov { transition: transform 0.25s var(--ease-out), border-color 0.2s; }
+.path-pic img { transition: transform 0.6s var(--ease-out); }
+.path-more::after { content: '→'; display: inline-block; margin-left: 6px; transition: transform 0.25s var(--ease-out); }
+@media (hover: hover) {
+  .path:hover, .platform:hover { transform: translateY(-4px); }
+  .path:hover .path-pic img { transform: scale(1.04); }
+  .path:hover .path-more::after { transform: translateX(5px); }
+  .ov:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+}
+
+/* --- Menu drawer: links arrive one after another --- */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+  .nav-open .site-nav { animation: drawer-in 0.25s var(--ease-out) both; }
+  .nav-open .site-nav li { animation: fade-up 0.4s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms + 60ms); }
+}
+@keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } }
+
+/* --- Screenshot viewer: the picture you pick fades in --- */
+@media (prefers-reduced-motion: no-preference) {
+  .viewer-panel:not([hidden]) { animation: panel-in 0.4s var(--ease-out) both; }
+}
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
+
+/* --- Pause control (footer): stops looping clips and ambient motion --- */
+.motion-toggle { min-height: 40px; padding: 0 12px; background: none; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink-2); font: 500 0.85rem var(--font-body); cursor: pointer; }
+.motion-toggle:hover { color: var(--ink); }
+.motion-off .hero::before, .motion-off .hero::after, .motion-off .wave i, .motion-off .caret { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
