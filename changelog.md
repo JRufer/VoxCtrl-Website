@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.58] - 2026-12-20
+
+Merge pull request #325 from JRufer/develop
+Release 1.0.58 (develop into master)
+
+---
+
 ## [v1.0.57] - 2026-12-20
 
 Merge pull request #323 from JRufer/develop
