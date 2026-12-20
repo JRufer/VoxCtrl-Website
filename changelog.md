@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.57] - 2026-12-20
+
+Merge pull request #323 from JRufer/develop
+Release 1.0.57 (develop into master)
+
+---
+
 ## [v1.0.9] - 2026-12-09
 
 Merge pull request #257 from JRufer/claude/project-thread-s9lw5d
