@@ -6,7 +6,7 @@
   
   <!-- Primary SEO Meta Tags -->
   <title>VoxCtrl — On-Device Voice Dictation for Linux &amp; Windows</title>
-  <meta name="description" content="VoxCtrl is free, open-source voice dictation for Linux and Windows. Speech-to-text runs 100% on-device with whisper.cpp, Moonshine or Parakeet. No cloud, no telemetry.">
+  <meta name="description" content="VoxCtrl 1.0.57: free, open-source voice dictation for Linux and Windows. Speech-to-text runs on-device with whisper.cpp, Moonshine, Parakeet or Cohere Transcribe. No telemetry, no account needed. Now with VoxCtrl Keys for Android and the Vox AI beta.">
   <meta name="keywords" content="linux voice dictation, windows voice dictation, speech to text, offline speech recognition, whisper linux, moonshine onnx, parakeet tdt, voice commands linux, wayland speech to text, rust tauri dictation, mcp server, xdg global shortcuts">
   <meta name="author" content="Josh Rufer">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -39,7 +39,7 @@
   <meta name="twitter:image:alt" content="VoxCtrl — private, on-device voice dictation and spoken commands for Linux and Windows">
 
   <!-- Structured data: keep softwareVersion and datePublished in step with each release -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://voxctrl.com/#website","url":"https://voxctrl.com/","name":"VoxCtrl","description":"Private, on-device voice dictation and spoken commands for Linux and Windows.","inLanguage":"en","publisher":{"@id":"https://jrufer.com/#person"}},{"@type":"Person","@id":"https://jrufer.com/#person","name":"Josh Rufer","alternateName":"JRufer","url":"https://jrufer.com/","sameAs":["https://github.com/JRufer"]},{"@type":"SoftwareApplication","@id":"https://voxctrl.com/#software","name":"VoxCtrl","url":"https://voxctrl.com/","description":"VoxCtrl is a free, open-source voice dictation app and programmable speech gateway. It transcribes speech on your own computer with whisper.cpp, Moonshine or NVIDIA Parakeet TDT and delivers the text to the focused window or to named Output Commands you trigger by voice.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Voice dictation / speech-to-text","operatingSystem":"Linux (Wayland and X11), Windows 10, Windows 11","softwareVersion":"1.0.0","datePublished":"2026-12-03","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/JRufer/VoxCtrl/releases/latest","installUrl":"https://voxctrl.com/docs/install.html","softwareHelp":{"@type":"WebPage","url":"https://voxctrl.com/docs/quickstart.html"},"releaseNotes":"https://github.com/JRufer/VoxCtrl/releases","softwareRequirements":"Linux: glibc 2.35+, a CPU with AVX2, PipeWire or PulseAudio. Windows: 10 21H2+ or 11.","image":"https://voxctrl.com/assets/icon-512.png","screenshot":["https://voxctrl.com/images/screenshots/settings/Settings-00.webp","https://voxctrl.com/images/screenshots/onboarding/onboarding-00.webp"],"sameAs":["https://github.com/JRufer/VoxCtrl"],"author":{"@id":"https://jrufer.com/#person"},"featureList":["On-device speech-to-text with whisper.cpp, Moonshine and Parakeet TDT","GPU acceleration through Vulkan and WebGPU","Spoken Output Commands with 12 delivery types","Global hotkeys through the XDG GlobalShortcuts portal, with no keylogging","Voice isolation that transcribes only your voice","Local neural text-to-speech","Built-in MCP server for AI agents","Self-hosted VoxCtrl server with encrypted connections","VoxCtrl Keys voice keyboard for Android","No telemetry and no cloud processing"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://voxctrl.com/#website","url":"https://voxctrl.com/","name":"VoxCtrl","description":"Private, on-device voice dictation and spoken commands for Linux and Windows.","inLanguage":"en","publisher":{"@id":"https://jrufer.com/#person"}},{"@type":"Person","@id":"https://jrufer.com/#person","name":"Josh Rufer","alternateName":"JRufer","url":"https://jrufer.com/","sameAs":["https://github.com/JRufer"]},{"@type":"SoftwareApplication","@id":"https://voxctrl.com/#software","name":"VoxCtrl","url":"https://voxctrl.com/","description":"VoxCtrl is a free, open-source voice dictation app and programmable speech gateway. It transcribes speech on your own computer with whisper.cpp, Moonshine, NVIDIA Parakeet TDT or Cohere Transcribe and delivers the text to the focused window or to named Output Commands you trigger by voice.","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Voice dictation / speech-to-text","operatingSystem":"Linux (Wayland and X11), Windows 10, Windows 11","softwareVersion":"1.0.57","datePublished":"2026-12-20","isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/JRufer/VoxCtrl/releases/latest","installUrl":"https://voxctrl.com/docs/install.html","softwareHelp":{"@type":"WebPage","url":"https://voxctrl.com/docs/quickstart.html"},"releaseNotes":"https://github.com/JRufer/VoxCtrl/releases","softwareRequirements":"Linux: glibc 2.35+, a CPU with AVX2, PipeWire or PulseAudio. Windows: 10 21H2+ or 11.","image":"https://voxctrl.com/assets/icon-512.png","screenshot":["https://voxctrl.com/images/screenshots/settings/Settings-00.webp","https://voxctrl.com/images/screenshots/onboarding/onboarding-00.webp"],"sameAs":["https://github.com/JRufer/VoxCtrl"],"author":{"@id":"https://jrufer.com/#person"},"featureList":["On-device speech-to-text with whisper.cpp, Moonshine, Parakeet TDT and Cohere Transcribe","GPU acceleration through Vulkan and WebGPU","Spoken Output Commands with 12 delivery types","Global hotkeys through the XDG GlobalShortcuts portal, with no keylogging","Voice isolation that transcribes only your voice","Local neural text-to-speech, including Phonon and Qwen3-TTS","Built-in MCP server for AI agents","Self-hosted VoxCtrl server with encrypted connections","Hands-free dictation and agent conversations: say send and keep talking","Wake your AI agent by its own name","VoxCtrl Keys voice keyboard for Android, with on-phone transcription","Vox AI: an optional hosted AI agent (beta) running in an Intel TDX confidential machine","No telemetry and no cloud processing"]}]}</script>
 
   <!-- Fonts are requested from css/design-system.css; connect early -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,7 +61,7 @@
       <a href="#" class="nav-brand" id="navBrand">
         <img src="assets/app_icon-96.webp" alt="" class="nav-logo-icon" width="34" height="34">
         <span>VoxCtrl</span>
-        <span class="nav-version-badge">v1.0.0</span>
+        <span class="nav-version-badge">v1.0.57</span>
       </a>
 
       <nav aria-label="Primary">
@@ -70,9 +70,9 @@
           <li><a href="#commands" class="nav-link">Commands</a></li>
           <li><a href="#overlays" class="nav-link">Overlays</a></li>
           <li><a href="#onboarding" class="nav-link">Setup</a></li>
-          <li><a href="#settings" class="nav-link">Settings</a></li>
-          <li><a href="#server" class="nav-link">Server</a></li>
+                    <li><a href="#server" class="nav-link">Server</a></li>
           <li><a href="#keys" class="nav-link">Keys</a></li>
+          <li><a href="#vox-ai" class="nav-link">Vox AI <span class="nav-beta">beta</span></a></li>
           <li><a href="#windows" class="nav-link">Windows <span class="nav-beta">beta</span></a></li>
           <li><a href="#privacy" class="nav-link">Privacy</a></li>
           <li><a href="#install" class="nav-link">Install</a></li>
@@ -118,8 +118,17 @@
         <div class="hero-badge-row">
           <div class="hero-badge">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>ZERO TELEMETRY · 100% ON-DEVICE · ZERO CLOUD</span>
+            <span>ZERO TELEMETRY · ON-DEVICE BY DEFAULT · NO ACCOUNT NEEDED</span>
           </div>
+        </div>
+
+        <div class="hero-announce" role="note" aria-label="New in 1.0.57">
+          <span class="hero-announce-tag">New in 1.0.57</span>
+          <a href="#keys">VoxCtrl Keys for Android is out</a>
+          <span class="hero-announce-sep" aria-hidden="true">·</span>
+          <a href="#vox-ai">Vox AI, a private hosted agent, is in beta</a>
+          <span class="hero-announce-sep" aria-hidden="true">·</span>
+          <a href="#whats-new">Everything since 1.0.9</a>
         </div>
 
         <h1 class="hero-title">
@@ -127,7 +136,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          Real-time voice dictation and programmable <strong>Output Commands</strong> you trigger by name, out loud. whisper.cpp, Moonshine and Parakeet TDT run natively on your own CPU or GPU, or on a <a href="#server">VoxCtrl server</a> of your own, hotkeys arrive through the XDG GlobalShortcuts portal, and a seven-step first-run wizard has the whole thing working before you ever open Settings.
+          Real-time voice dictation and programmable <strong>Output Commands</strong> you trigger by name, out loud. whisper.cpp, Moonshine, Parakeet TDT and Cohere Transcribe run natively on your own CPU or GPU, or on a <a href="#server">VoxCtrl server</a> of your own, hotkeys arrive through the XDG GlobalShortcuts portal, and a seven-step first-run wizard has the whole thing working before you ever open Settings.
         </p>
 
         <div class="hero-cta-group">
@@ -137,7 +146,7 @@
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span>Download v1.0.0</span>
+            <span>Download v1.0.57</span>
           </a>
 
           <div class="hero-terminal-pill" id="heroQuickSnippet">
@@ -207,14 +216,15 @@
               <polyline points="2 12 12 17 22 12"></polyline>
             </svg>
           </div>
-          <h3 class="feature-card-title">Three engines, all on-device</h3>
+          <h3 class="feature-card-title">Four engines, all on-device</h3>
           <p class="feature-card-desc">
-            whisper.cpp for reference accuracy, Moonshine ONNX for noisy rooms, and NVIDIA <strong>Parakeet TDT 0.6B</strong> for ultra-fast non-autoregressive transcription — with a smaller 1.58-bit <strong>Redux</strong> variant (~420 MB instead of ~665 MB) when memory is tight, or <strong>Phonon-2</strong>, a more accurate English-only retrain (~735 MB). Every engine has its own <strong>GPU acceleration</strong> switch, and a built-in <strong>Speed test</strong> tells you which device is faster on your machine. All run on your own CPU or GPU — nothing leaves the machine.
+            whisper.cpp for reference accuracy, Moonshine ONNX for noisy rooms, and NVIDIA <strong>Parakeet TDT 0.6B</strong> for ultra-fast non-autoregressive transcription — with a smaller 1.58-bit <strong>Redux</strong> variant (~420 MB instead of ~665 MB) when memory is tight, or <strong>Phonon-2</strong>, a more accurate English-only retrain (~735 MB) — and <strong>Cohere Transcribe</strong> (Transcribe 2 and its 450M <strong>Nano</strong>, 14 languages, Apache 2.0), which leaves out the “uh”s and false starts. Every engine has its own <strong>GPU acceleration</strong> switch, and a built-in <strong>Speed test</strong> tells you which device is faster on your machine. All run on your own CPU or GPU — nothing leaves the machine.
           </p>
           <div class="feature-tag-list">
             <span class="feature-tag">whisper-rs</span>
             <span class="feature-tag">Moonshine ONNX</span>
             <span class="feature-tag">Parakeet TDT</span>
+            <span class="feature-tag">Cohere Transcribe</span>
             <span class="feature-tag">Vulkan</span>
           </div>
         </div>
@@ -270,9 +280,11 @@
           </div>
           <h3 class="feature-card-title">Local Neural TTS Feedback</h3>
           <p class="feature-card-desc">
-            Hear synthesized replies aloud without cloud APIs. Choose from <strong>Reverb-TTS</strong> (fast voice cloning in seven languages), <strong>Kitten TTS 2</strong> (multilingual, with voice cloning and expression tags), Breeze-TTS-2, VoxCPM2, Pocket-TTS voice cloning, Piper, Inflect Micro (38MB ONNX), or lightweight eSpeak-NG, or let your VoxCtrl server do the speaking.
+            Hear synthesized replies aloud without cloud APIs. <strong>Phonon 31m</strong> by Gradium (65 MB, 24 English voices) starts speaking in about a tenth of a second on the CPU, and <strong>Qwen3-TTS</strong> speaks ten languages and clones a voice from a short clip. Or choose <strong>Reverb-TTS</strong> (fast voice cloning in seven languages), <strong>Kitten TTS 2</strong> (multilingual, with voice cloning and expression tags), Breeze-TTS-2, VoxCPM2, Pocket-TTS voice cloning, Piper, Inflect Micro (38MB ONNX), or lightweight eSpeak-NG, or let your VoxCtrl server do the speaking. <strong>Add a voice</strong> copies your own clip into any cloning engine, and a volume slider sets how loud VoxCtrl talks without touching your system volume.
           </p>
           <div class="feature-tag-list">
+            <span class="feature-tag">Phonon</span>
+            <span class="feature-tag">Qwen3-TTS</span>
             <span class="feature-tag">Reverb-TTS</span>
             <span class="feature-tag">Kitten TTS 2</span>
             <span class="feature-tag">Pocket-TTS Clone</span>
@@ -380,6 +392,60 @@
             <span class="feature-tag">AppImage, AUR or Docker</span>
             <span class="feature-tag">Pairing code</span>
             <span class="feature-tag">Local fallback</span>
+          </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="feature-card emerald-card">
+          <div class="feature-icon-box">
+            <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Hands-free: say “send” and keep talking</h3>
+          <p class="feature-card-desc">
+            Turn on <strong>Keep listening after “send”</strong>, start a recording with a tap, and say “send” on its own after a sentence: what you said is delivered and the microphone stays on for the next message. “I'll send it tomorrow” is still typed. The same recording can hold a whole <strong>conversation with your agent</strong>: ask, hear the answer, answer back, with an optional pause to end your turn and PipeWire's echo canceller so you can talk over a reply. “We're done” ends it. Listening for “send” runs on your own computer.
+          </p>
+          <div class="feature-tag-list">
+            <span class="feature-tag">Keep listening</span>
+            <span class="feature-tag">End turn on pause</span>
+            <span class="feature-tag">Talk over replies</span>
+          </div>
+        </div>
+        <!-- Card 11 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Your agent answers to its own name</h3>
+          <p class="feature-card-desc">
+            Name your agent Carl and “Hey Carl, what's on tomorrow?” goes to it, while “Hey Carl, notes, buy milk” still goes to your notes. It can <strong>type, paste or copy</strong> its answer for you, “Write …” types exactly what you say, reminders and timers show up as notifications, and a <strong>Chat with LLM</strong> target can talk to any OpenAI-compatible server. Bring your own Hermes or the agent behind your VoxCtrl server, no account needed, or use <a href="#vox-ai">Vox AI</a>.
+          </p>
+          <div class="feature-tag-list">
+            <span class="feature-tag">Hey &lt;name&gt;</span>
+            <span class="feature-tag">Type · paste · copy</span>
+            <span class="feature-tag">Reminders</span>
+          </div>
+        </div>
+        <!-- Card 12 -->
+        <div class="feature-card gold-card">
+          <div class="feature-icon-box">
+            <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Your phone, in the same conversation</h3>
+          <p class="feature-card-desc">
+            <a href="#keys">VoxCtrl Keys</a> shares your agent's name, voice, memory and skills with the desktop. Signed in to the same account on both, the agent on your phone can run the PC commands you tick, as if you had asked at the desk: each one waits for your yes on the phone, and the PC shows a <strong>From your phone</strong> card when it runs.
+          </p>
+          <div class="feature-tag-list">
+            <span class="feature-tag">Android</span>
+            <span class="feature-tag">Remote agent commands</span>
+            <span class="feature-tag">Off by default</span>
           </div>
         </div>
       </div>
@@ -636,7 +702,7 @@ strip_newlines = false</code></pre>
     <div class="container">
       <div class="section-header">
         <div class="mono-tag">DYNAMIC HUD OVERLAYS</div>
-        <h2 class="section-title">Eight animated overlays. Zero visual clutter.</h2>
+        <h2 class="section-title">Ten animated overlays. Zero visual clutter.</h2>
         <p class="section-desc">
           VoxCtrl provides instant visual feedback while the microphone is live. Choose your preferred aesthetic, or run silently with tray-only notifications. Every style is also a drop-in <code>index.html</code> + <code>style.css</code> pair in the overlays folder — edit it, and the change shows up on the next dictation with no restart. Every style also shows your words as you speak them and swaps in the finished transcript before it closes; switch that off in Settings → Visual Feedback → <strong>Show live transcript in overlay</strong>.
         </p>
@@ -713,6 +779,24 @@ strip_newlines = false</code></pre>
             <span class="overlay-info">
               <span class="overlay-name">Analog VU</span>
               <span class="overlay-meta">vintage needle meter</span>
+            </span>
+            <span class="overlay-indicator"></span>
+          </button>
+
+          <button class="overlay-card-item" type="button" role="tab" aria-selected="false" aria-controls="overlayPreviewPanel" data-overlay="dark_pill">
+            <img class="overlay-thumb" src="assets/overlays/dark_pill.webp" alt="" width="480" height="360" loading="lazy" decoding="async">
+            <span class="overlay-info">
+              <span class="overlay-name">Dark Pill</span>
+              <span class="overlay-meta">new · black glass, blue glow</span>
+            </span>
+            <span class="overlay-indicator"></span>
+          </button>
+
+          <button class="overlay-card-item" type="button" role="tab" aria-selected="false" aria-controls="overlayPreviewPanel" data-overlay="future">
+            <img class="overlay-thumb" src="assets/overlays/future.webp" alt="" width="480" height="360" loading="lazy" decoding="async">
+            <span class="overlay-info">
+              <span class="overlay-name">Future</span>
+              <span class="overlay-meta">new · neon cyberpunk HUD</span>
             </span>
             <span class="overlay-indicator"></span>
           </button>
@@ -1034,6 +1118,21 @@ strip_newlines = false</code></pre>
                 badge, overlays an <strong>OFFLINE</strong> mark, and the next dictation goes back to the server
                 once it answers.</p>
             </div>
+            <div class="win-card">
+              <span class="win-card-num">05</span>
+              <h3>One server, many people</h3>
+              <p>Give each person their own <strong>API key</strong> through the admin API, with monthly limits and
+                their own voices, and take it away without touching anyone else. Several copies of the model run side
+                by side behind a <strong>fair queue</strong>, the number can change without a restart, and live text
+                costs the server a fraction of what it did.</p>
+            </div>
+            <div class="win-card">
+              <span class="win-card-num">06</span>
+              <h3>Watch it, back it up</h3>
+              <p>Open <code>/status</code> in a browser for CPU, memory, GPU and the queues, live. Errors and crashes
+                are kept for the admin API, <code>/metrics</code> speaks Prometheus, and one call backs up or restores
+                everything but the models. <code>admin_bind</code> keeps all of it off the public port.</p>
+            </div>
           </div>
 
           <div class="win-report">
@@ -1045,7 +1144,7 @@ strip_newlines = false</code></pre>
               <div class="win-col win-col-yes">
                 <span class="win-col-label">On the server</span>
                 <ul>
-                  <li>Speech recognition: whisper.cpp, Moonshine or Parakeet, one model at a time</li>
+                  <li>Speech recognition: whisper.cpp, Moonshine, Parakeet or Cohere Transcribe, with as many copies of the model as the machine can carry</li>
                   <li>S1-mini dictation cleanup, when turned on at both ends</li>
                   <li>Text-to-speech from the engines you offer there; each client picks its engine and voice, cloned voices included</li>
                   <li>AI processing, passed on to an OpenAI-compatible service whose address and key stay on the server</li>
@@ -1098,20 +1197,19 @@ strip_newlines = false</code></pre>
 
         <div class="win-banner-body">
           <div class="win-badge-row">
-            <span class="win-badge">VOXCTRL KEYS</span>
+            <span class="win-badge">VOXCTRL KEYS 0.39.2 · OUT NOW</span>
             <span class="win-badge win-badge-ghost">Android 10+ · voice keyboard · open source</span>
           </div>
 
-          <h2 class="section-title win-title">Dictate from your phone. Double-tap the mic and let your agent write with you.</h2>
+          <h2 class="section-title win-title">VoxCtrl Keys is here. Dictate from your phone, with or without a server.</h2>
 
           <p class="win-lead">
-            <strong>VoxCtrl Keys</strong> is a privacy-first voice keyboard for Android and a thin client for your
-            <a href="#server">VoxCtrl server</a>: the phone records, your server transcribes, and the words are typed
-            into whatever app you are using. It talks to nothing but the server you pair it with. If that server has
-            an AI agent connected (any compatible agent harness; Hermes in the demo below), a
-            <strong>double-tap on the mic</strong> switches between <strong>typing</strong> and
-            <strong>agent chat</strong>. The agent answers out loud, writes into your message when you ask it to,
-            and rewrites your text once you say yes.
+            <strong>VoxCtrl Keys</strong> is a privacy-first voice keyboard for Android, and it no longer needs a
+            server. Download a speech model once and the phone transcribes <strong>on its own</strong>, with nothing
+            leaving it. Or pair it with your <a href="#server">VoxCtrl server</a>, or sign in to a VoxCtrl account.
+            Tap the mic to dictate into any app; <strong>hold it to ask your agent</strong>, which answers out loud,
+            writes into your message when you ask, and rewrites your text once you say yes. Your agent's name,
+            voice, memory and skills are the same as on the desktop.
           </p>
 
           <div class="vk-stage">
@@ -1177,37 +1275,38 @@ strip_newlines = false</code></pre>
           <!-- The ?v= values are the first 8 characters of each file's md5sum: change them whenever the
                demo's audio, script or styles change, or a cached copy will play the old soundtrack. -->
           <audio id="vkAudio" src="assets/keys/keys-demo.mp3?v=8c5a2589" preload="metadata"></audio>
-          <p class="vk-note">Re-enacted from a real session on a Galaxy Z Fold, with generated voices.</p>
+          <p class="vk-note">Re-enacted from a real session on a Galaxy Z Fold, with generated voices, on an earlier version where a double-tap switched to agent chat. In Keys today you hold the mic, or start with “Hey” and your agent's name.</p>
 
           <div class="win-grid">
             <div class="win-card">
               <span class="win-card-num">01</span>
-              <h3>Dictation at the cursor</h3>
-              <p>The keyboard opens as one short bar. Tap the mic, speak, tap again: words appear in the text field
-                as you say them and are replaced by the final transcript when you stop. With <strong>voice
-                isolation</strong> on the server, only your voice is typed.</p>
+              <h3>Three ways to transcribe</h3>
+              <p><strong>On this phone</strong> with Moonshine Streaming (small or medium, English) or Cohere
+                Transcribe 2 Nano (14 languages), each downloaded once and checked against a pinned checksum. Or on
+                <strong>your VoxCtrl server</strong>, streamed while you talk, with voice isolation. Or signed in to a
+                <strong>VoxCtrl account</strong>, with nothing to set up.</p>
             </div>
             <div class="win-card">
               <span class="win-card-num">02</span>
-              <h3>Double-tap: typing ↔ agent chat</h3>
-              <p>Double-tap the mic and it turns green with a speech bubble: everything you say goes to the agent
-                and nothing is typed. Double-tap again to go back to dictation. Without the mode, start with
-                <em>"Hey Vox, send this to Hermes …"</em> using your agent's name.</p>
+              <h3>Tap to dictate, hold to ask</h3>
+              <p>A tap dictates at the cursor. Hold the mic and it says <em>Hold for Carl</em> (your agent's name):
+                talk, let go, and the question goes to the agent. “Hey Carl, …” works too. With <strong>Keep
+                listening after “send”</strong> on, one tap can hold a whole hands-free conversation.</p>
             </div>
             <div class="win-card">
               <span class="win-card-num">03</span>
-              <h3>Answers spoken, or written into your message</h3>
-              <p>Replies are spoken through your server's text-to-speech. Ask in your own words for something in
-                your message, like <em>"write that into my message"</em> or <em>"finish this for me"</em>, and the
-                agent writes it at the cursor, then the mic goes back to typing. Ask it to rewrite your text and it
-                reads the new version out first; it goes in only after your <strong>yes</strong>.</p>
+              <h3>Your phone's assistant, in your voice</h3>
+              <p>Make VoxCtrl Keys Android's <strong>digital assistant</strong> and the side button opens a small
+                sheet where everything you say goes to your agent. Replies can be spoken <strong>on the phone</strong>
+                with Phonon's 24 voices, or in a voice of your own that Pocket TTS makes on the phone from a short
+                sample that never leaves it.</p>
             </div>
             <div class="win-card win-card-accent">
               <span class="win-card-num">04</span>
               <h3>A real keyboard when you need one</h3>
-              <p>The button on the left opens a full QWERTY keyboard under the bar, with <strong>swipe
-                typing</strong> and next-word suggestions. On a wide screen, such as an unfolded phone, it sits
-                under your right or left thumb.</p>
+              <p>The button on the left opens a full QWERTY keyboard with <strong>swipe typing</strong> that still
+                finds the word when you swipe a common misspelling or draw a little off the keys, next-word
+                suggestions and a double-tap space for a full stop. On an unfolded phone it sits under your thumb.</p>
             </div>
           </div>
 
@@ -1217,17 +1316,17 @@ strip_newlines = false</code></pre>
               <h3>Set it up in four steps</h3>
             </div>
             <ol class="vk-steps">
-              <li>Install the APK from the <a href="https://github.com/JRufer/voxctrl-keys/releases" target="_blank" rel="noopener noreferrer">latest release</a>.</li>
+              <li>Install the APK from the <a href="https://github.com/JRufer/voxctrl-keys/releases" target="_blank" rel="noopener noreferrer">latest release</a>. It checks GitHub for updates itself.</li>
               <li>Open <strong>VoxCtrl Keys</strong>, turn the keyboard on in Android's keyboard list and allow the microphone.</li>
-              <li>On the server, run <code>voxctrl-server --pairing-code</code>, paste the code into the app and tap <strong>Pair</strong>.</li>
+              <li>Choose how it transcribes: <strong>Settings → On this phone</strong> to download a model, a pairing code from <code>voxctrl-server --pairing-code</code> to use your server, or <strong>Settings → Account</strong> to sign in.</li>
               <li>In any app, switch to the VoxCtrl keyboard and tap the mic.</li>
             </ol>
             <p class="win-report-foot">
-              Needs a VoxCtrl server, version 0.9.0 or newer, that the phone can reach. The recommended way is
+              On-phone transcription needs no server and no account. A VoxCtrl server needs version 0.9.0 or newer
+              (1.0.43 to isolate your voice while you talk); the recommended way to reach it is
               <a href="https://tailscale.com" target="_blank" rel="noopener noreferrer">Tailscale</a> on both, so the
-              server is never exposed to the internet. Agent chat uses the agent set up on the server: its address
-              and key stay there, never on the phone. Having the agent write into or rewrite your message needs
-              VoxCtrl server 1.0.4 and VoxCtrl Keys 0.7.1 or newer.
+              server is never exposed to the internet. Your own agent, behind your server or at an address you enter,
+              needs no account. <a href="#vox-ai">Vox AI</a> needs a beta account.
             </p>
           </div>
 
@@ -1239,7 +1338,115 @@ strip_newlines = false</code></pre>
               <span>Talking to your agent</span>
             </a>
             <span class="win-cta-note">
-              Android 10 or newer · VoxCtrl server 0.9.0 or newer · MIT licensed
+              Android 10 or newer · on-phone models, your VoxCtrl server or a VoxCtrl account · MIT licensed
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Vox AI — the hosted agent (beta)
+       ======================================================================== -->
+  <section class="windows-section voxai-section" id="vox-ai">
+    <div class="container">
+      <div class="win-banner">
+        <div class="win-banner-glow" aria-hidden="true"></div>
+
+        <div class="win-banner-body">
+          <div class="win-badge-row">
+            <span class="win-badge">VOX AI · BETA</span>
+            <span class="win-badge win-badge-ghost">Invite only · desktop and Android · optional</span>
+          </div>
+
+          <h2 class="section-title win-title">Meet Vox AI: your own assistant, in a machine that proves what it runs.</h2>
+
+          <p class="win-lead">
+            <strong>Vox AI</strong> is VoxCtrl's hosted AI agent. You talk to it by the name you give it, from the
+            desktop app or from VoxCtrl Keys, and it answers out loud, types for you, remembers what you tell it and
+            runs the commands you allow. It runs inside an <strong>Intel TDX confidential machine</strong>, and your
+            app checks that machine's hardware proof before it hands over a single key. Vox AI is optional:
+            dictation, commands, voices and your own agent all keep working with no account at all.
+          </p>
+
+          <div class="win-grid">
+            <div class="win-card">
+              <span class="win-card-num">01</span>
+              <h3>Talks, and writes for you</h3>
+              <p>“Hey Carl, what's the weather tomorrow?” is answered out loud. “Write Sam a reply saying I'm running
+                late” lands at your cursor, “copy that” puts it on your clipboard, and on the phone it can rewrite the
+                message you are typing once you say yes.</p>
+            </div>
+            <div class="win-card">
+              <span class="win-card-num">02</span>
+              <h3>Remembers you, your way</h3>
+              <p>Tell it “remember our home is Huntsville” and it keeps that in a <strong>memory</strong> file you can
+                read and edit in Settings. A <strong>soul.md</strong> sets its personality and tone, and
+                <strong>skills</strong> teach it new jobs. <strong>Export all</strong> saves everything to one file.</p>
+            </div>
+            <div class="win-card">
+              <span class="win-card-num">03</span>
+              <h3>Gets things done</h3>
+              <p>It knows your local time, sets <strong>reminders and timers</strong> that ring on your desktop and
+                phone, searches the web, gives the weather and does exact sums and unit conversions. From your phone it
+                can run the PC commands you tick, each after your yes.</p>
+            </div>
+            <div class="win-card win-card-accent">
+              <span class="win-card-num">04</span>
+              <h3>One conversation, hands-free</h3>
+              <p>Start a recording, ask, hear the answer and simply answer back: everything in that recording goes to
+                Vox AI until you say “we're done”. Replies are spoken <strong>on your own device</strong> with Phonon,
+                in the voice kept with your account.</p>
+            </div>
+          </div>
+
+          <div class="win-report">
+            <div class="win-report-head">
+              <span class="win-report-glyph" aria-hidden="true">⛨</span>
+              <h3>How your data is protected, and what is not finished yet</h3>
+            </div>
+            <div class="win-report-cols">
+              <div class="win-col win-col-yes">
+                <span class="win-col-label">Built in today</span>
+                <ul>
+                  <li>The service runs in an Intel TDX confidential machine on Phala Cloud, whose memory the host cannot read</li>
+                  <li>Before anything is sent, VoxCtrl and VoxCtrl Keys check the machine's quote up to Intel's root and compare it with a published list of server images, down to the exact compose file</li>
+                  <li>Requests and replies are sealed end to end between your device and the inside of that machine, and HTTPS for cloud.voxctrl.com ends inside it too</li>
+                  <li>Your history, memory and skills are stored encrypted with a key only your devices hold; a new device gets it only from a recovery code or your approval on a device that has it</li>
+                  <li>Reply audio is made on your device, not sent over the network</li>
+                  <li>No analytics, and the admin tools see usage counts, not what you said</li>
+                </ul>
+              </div>
+              <div class="win-col win-col-no">
+                <span class="win-col-label">Not yet, during the beta</span>
+                <ul>
+                  <li>The language model (Gemma 4 26B) runs at Chutes on a TEE-hosted endpoint; Vox AI does not yet verify that enclave itself before each prompt</li>
+                  <li>Dictation in hosted mode goes to a VoxCtrl speech server that is not inside the confidential machine; on-device engines are always available instead</li>
+                  <li>Web searches go to Brave or Perplexity, without your account details</li>
+                  <li>The server image is not yet bit-for-bit reproducible, and the service's own keys are not yet released only to verified code</li>
+                </ul>
+              </div>
+            </div>
+            <p class="win-report-foot">
+              Vox AI is invite only while it is in beta. Ask for access at
+              <a href="https://cloud.voxctrl.com/account" target="_blank" rel="noopener noreferrer">cloud.voxctrl.com/account</a>;
+              once approved, open the link you are sent, pick a username and password, and sign in under
+              <strong>Settings → Account</strong> in VoxCtrl 1.0.57 or VoxCtrl Keys 0.39.2. Turn on
+              <strong>Use the VoxCtrl service</strong> and give your agent a name. Your password is sent once over
+              HTTPS and never stored on your device.
+            </p>
+          </div>
+
+          <div class="win-cta-row">
+            <a class="btn-primary" href="https://cloud.voxctrl.com/account" target="_blank" rel="noopener noreferrer">
+              <span>Ask to join the beta</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/JRufer/VoxCtrl/blob/master/docs/account.md" target="_blank" rel="noopener noreferrer">
+              <span>How accounts and Vox AI work</span>
+            </a>
+            <span class="win-cta-note">
+              Beta · invite only · VoxCtrl 1.0.57 or VoxCtrl Keys 0.39.2 · everything else needs no account
             </span>
           </div>
         </div>
@@ -1363,11 +1570,139 @@ strip_newlines = false</code></pre>
         <div class="mono-tag">RELEASE TIMELINE</div>
         <h2 class="section-title">Everything that landed since v0.3.6.</h2>
         <p class="section-desc">
-          Sixty-two releases since v0.3.6, from the Breeze-TTS-2 engine to a Windows beta, a Remote Speech Engine, on-device dictation cleanup, clipboard-safe pasting, GPU acceleration for every engine, a private dictation history, packages on the AUR, a speech server of VoxCtrl's own, voice isolation, and now VoxCtrl 1.0 with every window redesigned.
+          More than a hundred releases since v0.3.6, from the Breeze-TTS-2 engine to a Windows beta, a Remote Speech Engine, on-device dictation cleanup, clipboard-safe pasting, GPU acceleration for every engine, a private dictation history, packages on the AUR, a speech server of VoxCtrl's own, voice isolation, VoxCtrl 1.0 with every window redesigned, and now hands-free conversations, the Vox AI beta and VoxCtrl Keys.
         </p>
       </div>
 
+      <div class="rel-summary" id="whats-new">
+        <div class="rel-summary-head">
+          <h3>VoxCtrl 1.0.57: everything since 1.0.9</h3>
+          <p>48 versions, 9 to 20 December 2026, rolled into one release.</p>
+        </div>
+        <div class="rel-summary-cols">
+          <div class="rel-col rel-col-major">
+            <span class="rel-col-label">Major features</span>
+            <ul>
+              <li><a href="#vox-ai">Vox AI beta</a>: accounts, hosted mode and an agent in an Intel TDX machine, checked by the app</li>
+              <li>Wake your agent by its own name: “Hey Carl, …”</li>
+              <li>Hands-free “send” and back-and-forth agent conversations</li>
+              <li>The agent's soul.md, memory and skills, editable in Settings</li>
+              <li>Reminders, timers, local time and weather from the agent</li>
+              <li>The agent types, pastes and copies; “Write …” types word for word</li>
+              <li>Remote agent commands from your phone, with your yes</li>
+              <li>Phonon and Qwen3-TTS voice engines</li>
+              <li>A speech server for many people: per-user keys, worker pools, live status, backups</li>
+              <li>Voice isolation while you talk, so text appears as soon as you let go</li>
+            </ul>
+          </div>
+          <div class="rel-col rel-col-minor">
+            <span class="rel-col-label">Minor features</span>
+            <ul>
+              <li><strong>Add a voice</strong> for every cloning engine, and send your voices to your server</li>
+              <li>Overlay says when your microphone sends only silence</li>
+              <li>Speed test covers Cohere Transcribe</li>
+              <li>Cleanup styling explains itself; Semi-formal is the default</li>
+              <li>Pick your own TTS engine or speech server while signed in</li>
+              <li><strong>Chat with LLM</strong> targets can talk to Vox AI</li>
+              <li>Export all and Import of the agent</li>
+              <li>Devices card: recovery code and device approval</li>
+              <li>Server: GPU-idle warning, worker advice, crash log, <code>admin_bind</code></li>
+            </ul>
+          </div>
+          <div class="rel-col rel-col-fix">
+            <span class="rel-col-label">Bug fixes</span>
+            <ul>
+              <li>Cohere Transcribe crashed on CPUs without AVX-512</li>
+              <li>Live text lagged behind a remote speech server</li>
+              <li>The warning log could grow until the disk was full</li>
+              <li>The stop key silenced only one sentence of a reply</li>
+              <li>Hands-free live text lost the words before a pause</li>
+              <li>Bug reports quoted server addresses and names in their logs</li>
+              <li>Enable TTS and the MCP server needed a restart</li>
+              <li>Your own agent needed an account; only Vox AI does now</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <ol class="rel-timeline" id="relTimeline">
+        <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.57</b><span class="rel-date">20 Dec 2026</span><span class="rel-tag">Vox AI beta · Keys 0.39.2</span></div>
+            <p>The release that brings everything since 1.0.9 to everyone, alongside <a href="#keys">VoxCtrl Keys 0.39.2</a> and the start of the <a href="#vox-ai">Vox AI beta</a>. Hands-free live text now keeps the words you said before a pause on the overlay instead of replacing them; what was typed was always the whole dictation.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.55 · v1.0.56</b><span class="rel-date">19–20 Dec 2026</span><span class="rel-tag">Hardware attestation</span></div>
+            <p>VoxCtrl checks the Intel TDX quote a Vox AI server sends, up to Intel's root, against a published list of server images, and on Phala Cloud the event log naming its exact compose file. A <strong>Devices</strong> card under Settings → Account makes a recovery code and approves a new device. Vox AI tokens last a day and renew themselves, the speech server's admin routes can move off the public port with <code>admin_bind</code>, and Vox Services move to <code>cloud.voxctrl.com</code>.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.50 – v1.0.54</b><span class="rel-date">19 Dec 2026</span></div>
+            <p><strong>Chat with LLM</strong> replaces “Chat with a Local LLM”, with Vox AI as one of its choices, and “Write …” types exactly what you say. A tap binding aimed at a Vox AI chat holds a hands-free conversation. Enable TTS and the MCP server now take effect without a restart, and your own Hermes or VoxCtrl server agent works without an account again.</p>
+          </div>
+        </li>
+        <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.42 – v1.0.49</b><span class="rel-date">18 Dec 2026</span><span class="rel-tag">Agent conversations</span></div>
+            <p><strong>Talk back and forth with your agent without touching a key</strong>: one hands-free recording holds the whole conversation, a pause can end your turn, and PipeWire's echo canceller lets you talk over a reply. Voice isolation now runs while you talk, so a 19-second dictation went from 12 seconds of isolation after release to 69 ms in testing. Also: Cohere Transcribe works again on CPUs without AVX-512, live text keeps up with a speech server, bug-report logs are scrubbed of addresses and names, the log can no longer fill the disk, and the stop key silences a whole reply.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.34 – v1.0.41</b><span class="rel-date">15–18 Dec 2026</span><span class="rel-tag">Hands-free “send”</span></div>
+            <p>Say <strong>“send”</strong> on its own and what you said is delivered while the microphone stays on. Your phone's agent can run the PC targets you allow (<strong>Remote agent commands</strong>). The agent gets a <strong>memory</strong> file and <strong>Export all / Import</strong>, every cloning engine gets <strong>Add a voice</strong>, the overlay tells you when the microphone is silent, and you can dictate on your own VoxCtrl server while signed in.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.26 – v1.0.33</b><span class="rel-date">12–15 Dec 2026</span><span class="rel-tag">Qwen3-TTS</span></div>
+            <p><strong>Qwen3-TTS</strong> speaks ten languages and clones a voice from a short clip. The agent sets reminders and timers, gives the weather and does exact sums, has an editable list of <strong>skills</strong>, and can paste or copy its answer. S1-mini's cleanup styling now says what each option does, and you can pick your own TTS engine while signed in.</p>
+          </div>
+        </li>
+        <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.21 – v1.0.25</b><span class="rel-date">11–12 Dec 2026</span><span class="rel-tag">Hey &lt;your agent&gt; · Phonon</span></div>
+            <p>Name your agent and <strong>“Hey Carl”</strong> wakes it, with the same rules as VoxCtrl Keys. <strong>Phonon</strong>, a 65 MB English voice engine by Gradium, starts speaking in about a tenth of a second on the CPU. The agent gets a <strong>soul.md</strong> for its personality and knows your local time, and the speech server can be backed up and restored.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.17 – v1.0.20</b><span class="rel-date">10–11 Dec 2026</span></div>
+            <p>The speech server keeps a log of errors and crashes, reports where each transcription's time went, changes its number of model workers without a restart and warns when the machine can't carry them. Live text now costs the server at most about ten seconds of audio per pass however long you talk, and a lone dictation gets the idle cores.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.15 · v1.0.16</b><span class="rel-date">10 Dec 2026</span><span class="rel-tag">Accounts</span></div>
+            <p>A new <strong>Settings → Account</strong> tab signs in to a VoxCtrl account. <strong>Hosted mode</strong> runs dictation, voices and the agent on the service with nothing to set up, and turning it off puts your own settings back exactly as they were. On a shared server, each key can set its own reply voice.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.10 – v1.0.14</b><span class="rel-date">9–10 Dec 2026</span><span class="rel-tag">A server for many</span></div>
+            <p>End-to-end encrypted sessions with the hosted agent. The speech server serves many people: <strong>per-user keys</strong> with usage and limits, several copies of each model behind a <strong>fair queue</strong>, Prometheus metrics, and a live <code>/status</code> page with CPU, memory and GPU.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.1 – v1.0.9</b><span class="rel-date">4–9 Dec 2026</span><span class="rel-tag">Cohere Transcribe</span></div>
+            <p>A new speech engine, <strong>Cohere Transcribe</strong>, with a 390 MB Nano model in 14 languages. Two new built-in overlays, <strong>Dark Pill</strong> and <strong>Future</strong>. The agent can type its answer for you, a volume slider sets how loud VoxCtrl talks, the remote model is picked from a list, the Remote Speech Engine can stream over WebSocket, and long dictations are pasted again.</p>
+          </div>
+        </li>
         <li class="rel-item rel-item-major">
           <span class="rel-dot"></span>
           <div class="rel-body">
@@ -1642,7 +1977,11 @@ strip_newlines = false</code></pre>
             </li>
             <li>
               <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span><strong>Air-Gapped Operation:</strong> After downloading models, VoxCtrl operates 100% offline. Ambient audio never touches the wire.</span>
+              <span><strong>Air-Gapped Operation:</strong> After downloading models, VoxCtrl's on-device engines operate 100% offline. Ambient audio never touches the wire.</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>No Account Needed:</strong> Everything here works signed out. <a href="#vox-ai">Vox AI</a> is an optional beta; turn it on and your requests go to a confidential machine your app checks first. Bug reports are scrubbed of addresses, names and folders before you send them.</span>
             </li>
             <li>
               <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -1830,7 +2169,7 @@ chmod +x VoxCtrl-linux-x86_64-vulkan.AppImage
 
       <div class="footer-bottom">
         <div>© 2026 VoxCtrl Project. Created by JRufer. MIT licensed, free and open source.</div>
-        <div>v1.0.0 · Zero Telemetry · 100% On-Device · Linux First, Windows in beta</div>
+        <div>v1.0.57 · Zero Telemetry · On-Device by Default · Linux First, Windows in beta</div>
       </div>
     </div>
   </footer>

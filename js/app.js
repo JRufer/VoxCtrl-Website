@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. Interactive 8-Overlays Gallery
+   1. Interactive 10-Overlays Gallery
    ==========================================================================
    Keyed by the overlay's *config id* — the value written to `ui.overlay_style`
    — which is also the filename of its clip, so nothing has to be mapped.
@@ -57,6 +57,14 @@ const overlayData = {
   vinyl: {
     title: 'Analog VU',
     desc: 'A warm cream-panel needle meter with weighted, physical ballistics — the needle overshoots and settles the way a real one does.'
+  },
+  dark_pill: {
+    title: 'Dark Pill',
+    desc: 'A translucent black glass card with a breathing blue glow, a state-coloured audio bubble, a nine-bar waveform and your words as you say them.'
+  },
+  future: {
+    title: 'Future',
+    desc: 'A wide neon-yellow cyberpunk HUD over a shimmering circuit board, with a 64-bar waveform, a live-text stream and a TARGET … >> DICTATE command line.'
   }
 };
 
@@ -173,7 +181,7 @@ const onboardingSteps = [
     step: '04',
     eyebrow: '// 04 · ON-SCREEN OVERLAY',
     title: 'Show a signal while listening?',
-    blurb: 'Eight built-in overlay styles, previewed live, plus the position they appear in — or no overlay at all for a silent setup. The overlay is how you know VoxCtrl is hearing you and where the words are going, before you say a word.',
+    blurb: 'Ten built-in overlay styles, previewed live, plus the position they appear in — or no overlay at all for a silent setup. The overlay is how you know VoxCtrl is hearing you and where the words are going, before you say a word.',
     features: [
       'Ocean Wave, Voice Card, Waveform, Pulse Ring, Mono Bars, Neon Spectrum, Retro Terminal, Analog VU',
       'Top, centre or bottom, shown against a mock desktop',

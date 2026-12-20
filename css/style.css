@@ -2935,3 +2935,70 @@ textarea:focus-visible,
   outline: 2px solid var(--cyan-400);
   outline-offset: 2px;
 }
+
+/* ==========================================================================
+   1.0.57: hero announcement, Vox AI section, "everything since" summary
+   ========================================================================== */
+
+.hero-announce {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  margin: -8px auto 26px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-gold);
+  background: rgba(251, 191, 36, 0.07);
+  font-size: 0.88rem;
+}
+.hero-announce-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #05070a;
+  background: var(--amber-400);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.hero-announce a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid rgba(251, 191, 36, 0.4); }
+.hero-announce a:hover { color: var(--amber-400); }
+.hero-announce-sep { color: var(--text-muted); }
+
+.voxai-section .win-banner { border-color: rgba(52, 211, 153, 0.32); }
+.voxai-section .win-banner-glow { background: radial-gradient(ellipse at 30% 0%, rgba(52, 211, 153, 0.2), transparent 65%); }
+.voxai-section .win-badge { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.45); color: var(--emerald-400); }
+.voxai-section .win-badge-ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--border-subtle); color: var(--text-secondary); }
+.voxai-section .win-report-glyph { color: var(--emerald-400); }
+.voxai-section .win-col-no { border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.05); }
+.voxai-section .win-col-no .win-col-label { color: var(--amber-400); }
+.voxai-section .win-col-no li::before { content: '…'; color: var(--amber-400); }
+
+.rel-summary {
+  margin: 0 0 40px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: rgba(8, 12, 20, 0.6);
+  scroll-margin-top: 90px;
+}
+.rel-summary-head h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.rel-summary-head p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; }
+.rel-summary-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rel-col { padding: 16px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+.rel-col-major { border-color: rgba(34, 211, 238, 0.32); background: rgba(34, 211, 238, 0.05); }
+.rel-col-minor { border-color: rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.05); }
+.rel-col-fix   { border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.05); }
+.rel-col-label { display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.rel-col-major .rel-col-label { color: var(--cyan-400); }
+.rel-col-minor .rel-col-label { color: var(--emerald-400); }
+.rel-col-fix .rel-col-label { color: var(--amber-400); }
+.rel-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; padding: 0; margin: 0; }
+.rel-col li { position: relative; padding-left: 16px; font-size: 0.85rem; line-height: 1.55; color: var(--text-secondary); }
+.rel-col li::before { content: '›'; position: absolute; left: 0; top: 0; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .rel-summary-cols { grid-template-columns: 1fr; }
+}
