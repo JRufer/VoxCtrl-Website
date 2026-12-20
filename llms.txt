@@ -14,7 +14,7 @@
 - Platform: Linux (Wayland and X11); Windows 10 21H2+ / Windows 11 in beta
 - Built with: Rust, Tauri, Svelte
 - Repository: https://github.com/JRufer/VoxCtrl
-- Website: https://jrufer.com/voxctrl/
+- Website: https://voxctrl.com/
 - Downloads: VoxCtrl-linux-x86_64-vulkan.AppImage (glibc 2.35+),
   VoxCtrl-linux-x86_64-vulkan-webgpu.AppImage (glibc 2.38+, also GPU for Moonshine and Parakeet),
   VoxCtrl-windows-x86_64-webgpu.exe; on Arch, the AUR packages voxctrl-bin, voxctrl and voxctrl-git
@@ -113,21 +113,21 @@ target_id = "default"
 
 ## Documentation
 
-- [Quickstart](https://jrufer.com/voxctrl/docs/quickstart.html): first dictation in under five minutes
-- [Installation](https://jrufer.com/voxctrl/docs/install.html): AppImage, AUR, .deb and Windows installs, requirements, building from source
-- [VoxCtrl Server](https://jrufer.com/voxctrl/docs/server.html): running voxctrl-server, pairing codes, encryption, Docker and AUR
-- [Core Concepts](https://jrufer.com/voxctrl/docs/concepts.html): how voice input, routing and processing fit together
-- [Hotkeys & Gestures](https://jrufer.com/voxctrl/docs/hotkeys.html): XDG GlobalShortcuts portal, bindings.toml and gesture types
-- [Routing & Targets](https://jrufer.com/voxctrl/docs/routing.html): targets.toml and every delivery type
-- [AT-SPI2 Integration](https://jrufer.com/voxctrl/docs/atspi.html): direct text insertion and context-aware transcription
-- [Code Mode](https://jrufer.com/voxctrl/docs/codemode.html): spoken constructs converted to syntax
-- [AI Processing](https://jrufer.com/voxctrl/docs/ai.html): OpenAI-compatible LLM post-processing
-- [Voice Output (TTS)](https://jrufer.com/voxctrl/docs/tts.html): text-to-speech engines and voices
-- [Recording Overlays](https://jrufer.com/voxctrl/docs/overlays.html): built-in overlay styles and custom overlays
-- [MCP Server](https://jrufer.com/voxctrl/docs/mcp.html): tools, socket paths and client configuration
-- [DBus Control](https://jrufer.com/voxctrl/docs/dbus.html): controlling VoxCtrl from scripts, Waybar or Rofi
-- [Configuration Reference](https://jrufer.com/voxctrl/docs/config.html): every setting in config.json, targets.toml and bindings.toml
-- [Architecture](https://jrufer.com/voxctrl/docs/architecture.html): crates, data flow and concurrency model
+- [Quickstart](https://voxctrl.com/docs/quickstart.html): first dictation in under five minutes
+- [Installation](https://voxctrl.com/docs/install.html): AppImage, AUR, .deb and Windows installs, requirements, building from source
+- [VoxCtrl Server](https://voxctrl.com/docs/server.html): running voxctrl-server, pairing codes, encryption, Docker and AUR
+- [Core Concepts](https://voxctrl.com/docs/concepts.html): how voice input, routing and processing fit together
+- [Hotkeys & Gestures](https://voxctrl.com/docs/hotkeys.html): XDG GlobalShortcuts portal, bindings.toml and gesture types
+- [Routing & Targets](https://voxctrl.com/docs/routing.html): targets.toml and every delivery type
+- [AT-SPI2 Integration](https://voxctrl.com/docs/atspi.html): direct text insertion and context-aware transcription
+- [Code Mode](https://voxctrl.com/docs/codemode.html): spoken constructs converted to syntax
+- [AI Processing](https://voxctrl.com/docs/ai.html): OpenAI-compatible LLM post-processing
+- [Voice Output (TTS)](https://voxctrl.com/docs/tts.html): text-to-speech engines and voices
+- [Recording Overlays](https://voxctrl.com/docs/overlays.html): built-in overlay styles and custom overlays
+- [MCP Server](https://voxctrl.com/docs/mcp.html): tools, socket paths and client configuration
+- [DBus Control](https://voxctrl.com/docs/dbus.html): controlling VoxCtrl from scripts, Waybar or Rofi
+- [Configuration Reference](https://voxctrl.com/docs/config.html): every setting in config.json, targets.toml and bindings.toml
+- [Architecture](https://voxctrl.com/docs/architecture.html): crates, data flow and concurrency model
 
 ## Optional
 

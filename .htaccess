@@ -1,0 +1,13 @@
+# Served by Hostinger (Apache/LiteSpeed) at https://voxctrl.com/.
+
+RewriteEngine On
+
+# Old addresses from when the site lived at jrufer.com/voxctrl/.
+RewriteRule ^voxctrl/?(.*)$ /$1 [R=301,L]
+
+# Repository files that are not part of the site.
+RewriteRule ^(README\.md|changelog\.md|CLAUDE\.md)$ - [R=404,L]
+
+# The deploy is a Git checkout: keep its metadata off the web.
+RewriteRule (^|/)\.git(/|$) - [R=404,L]
+RewriteRule ^\.gitignore$ - [R=404,L]

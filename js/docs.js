@@ -15,7 +15,7 @@ document.body.classList.add('is-docs');
     g.className = 'group mobile-site-nav';
     g.innerHTML =
       '<span class="h">voxctrl</span>' +
-      '<a class="item" href="/voxctrl/"><span class="glyph">⌂</span> Overview</a>' +
+      '<a class="item" href="/"><span class="glyph">⌂</span> Overview</a>' +
       '<a class="item" href="https://github.com/JRufer/voxctrl" target="_blank" rel="noreferrer"><span class="glyph">★</span> GitHub</a>';
     side.insertBefore(g, side.firstChild);
   }

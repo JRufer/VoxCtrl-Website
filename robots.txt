@@ -1,8 +1,4 @@
-# robots.txt for jrufer.com
-#
-# Crawlers only read this file at the root of the domain, so it has to be
-# served as https://jrufer.com/robots.txt. A copy under /voxctrl/ is ignored.
-# If the root site already has a robots.txt, merge the Sitemap line into it.
+# robots.txt for voxctrl.com
 
 User-agent: *
 Allow: /
@@ -21,4 +17,4 @@ User-agent: Applebot-Extended
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://jrufer.com/voxctrl/sitemap.xml
+Sitemap: https://voxctrl.com/sitemap.xml
