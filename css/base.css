@@ -4,7 +4,7 @@
    ═══════════════════════════════════════════════════════ */
 
 /* ───────── Design tokens ─────────
-   Aliased to the main site's palette (css/design-system.css) so the docs
+   Aliased to the main site's palette (css/site.css) so the docs
    section reads as one product, not a separate skin. */
 :root {
   --bg-0: #05070a;

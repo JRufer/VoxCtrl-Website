@@ -22,7 +22,7 @@ const SAY=[[10.7,14.0,'You → Hermes','Hermes, which speech engines can VoxCtrl
 const TAPS=[[1.0,'p'],[7.2,'p'],[9.0,'p'],[9.16,'p2'],[10.4,'p'],[14.3,'p'],[23.2,'p'],[25.4,'p'],[30.6,'p'],[32.8,'p'],[34.6,'p'],[34.76,'p2'],[36.0,'p'],[38.6,'p'],[55.2,'p'],[56.4,'p'],[57.8,'kb'],[61.1,'dot']];
 const CALL=[[7.6,10.4,'Double-tap the mic → agent chat'],[27.8,30.4,'Typed for you. Keep talking'],[33.2,36.0,'Double-tap again to ask for a change'],[51.8,55.0,'Say yes to put it in your text'],[57.0,58.5,'Or open the keyboard and swipe']];
 const TOOL='terminal: grep -ri "engine" voxctrl/README.md';
-const ICON='<img src="assets/app_icon.png" alt="">';
+const ICON='<img src="assets/app_icon-96.webp" alt="">';
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="#0b1a10" stroke-width="2.2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const BUB='<svg viewBox="0 0 24 24" fill="none" stroke="#0b1a10" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
 const STOPI='<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="#0b1015"/></svg>';

@@ -2,14 +2,14 @@
 
 > VoxCtrl is a voice dictation app and programmable speech gateway for Linux (Wayland and X11),
 > with a Windows build in beta. It transcribes speech on your own machine with whisper.cpp,
-> Moonshine or NVIDIA Parakeet TDT (or an optional OpenAI-compatible remote speech engine you
+> Moonshine, NVIDIA Parakeet TDT or Cohere Transcribe (or an optional OpenAI-compatible remote speech engine you
 > point it at), can clean the text up with the on-device S1-mini model, and delivers it to the
 > focused window or to named output targets. It also runs a local MCP server so MCP-capable
 > agents can use the microphone and text-to-speech as tools.
 
 ## Quick Facts
 
-- Version: 1.0.0 (3 Dec 2026)
+- Version: 1.0.57 (20 Dec 2026)
 - License: MIT
 - Platform: Linux (Wayland and X11); Windows 10 21H2+ / Windows 11 in beta
 - Built with: Rust, Tauri, Svelte
@@ -17,23 +17,23 @@
 - Website: https://voxctrl.com/
 - Downloads: VoxCtrl-linux-x86_64-vulkan.AppImage (glibc 2.35+),
   VoxCtrl-linux-x86_64-vulkan-webgpu.AppImage (glibc 2.38+, also GPU for Moonshine and Parakeet),
-  VoxCtrl-windows-x86_64-webgpu.exe; on Arch, the AUR packages voxctrl-bin, voxctrl and voxctrl-git
+  VoxCtrl-windows-x86_64-webgpu.exe
 - MCP server: Unix domain socket at $XDG_RUNTIME_DIR/voxctrl-mcp.sock, also reachable as
   /tmp/voxctrl-mcp.sock (Linux); named pipe \\.\pipe\voxctrl-mcp (Windows). JSON-RPC 2.0.
 - Config: config.json, targets.toml and bindings.toml in VoxCtrl's config directory
 
 ## Key Capabilities
 
-1. **On-device transcription** — whisper.cpp, Moonshine and Parakeet TDT (including the Redux and
-   English-only Phonon-2 models), each with its own GPU acceleration switch and a built-in Speed test
+1. **On-device transcription** — whisper.cpp, Moonshine, Parakeet TDT (including the Redux and
+   English-only Phonon-2 models) and Cohere Transcribe (Transcribe 2 and Nano, 14 languages), each with its own GPU acceleration switch and a built-in Speed test
 2. **Output Commands** — 12 delivery types (inject, clipboard, exec, pipe, socket, file, dbus, http,
    webhook, mcp, speak, chat) plus a spoken command router
 3. **Dictation cleanup** — S1-mini (Qwen3-0.6B via llama.cpp) on-device, with a different style per app
 4. **Dictation history** — kept in memory only by default; optional encrypted persistence via the desktop keyring
 5. **MCP server** — transcribe_voice, speak_text, get_status, set_target, get_recent_transcripts (opt-in)
 6. **Global hotkeys** — through the XDG GlobalShortcuts portal, so VoxCtrl never reads your keyboard
-7. **Local text-to-speech** — Reverb-TTS, Kitten TTS 2, Breeze-TTS-2, VoxCPM2, Pocket-TTS, Piper, Inflect and eSpeak-NG
-8. **Overlays** — eight built-in styles that show live text while you speak; each is an editable
+7. **Local text-to-speech** — Phonon (Gradium), Qwen3-TTS, Reverb-TTS, Kitten TTS 2, Breeze-TTS-2, VoxCPM2, Pocket-TTS, Piper, Inflect and eSpeak-NG
+8. **Overlays** — ten built-in styles that show live text while you speak; each is an editable
    index.html + style.css pair
 9. **VoxCtrl Server** — voxctrl-server runs speech recognition, and optionally S1-mini cleanup and
    text-to-speech, on another machine for several VoxCtrl apps; the AppImage's --server mode, a prebuilt
@@ -41,11 +41,19 @@
    pairing codes, and a local fallback engine when it can't be reached
 10. **Voice isolation** — after a 20-second voice sample, removes every other voice before transcribing,
    in the app or on a VoxCtrl server; off by default
-11. **VoxCtrl Keys** — an Android voice keyboard (Android 10+) that is a thin client for a VoxCtrl server
-   (0.9.0+): dictation at the cursor, a full keyboard with swipe typing, and agent chat with any compatible
-   agent harness connected to the server (double-tap the mic to switch between typing and agent chat,
-   replies spoken back; from server 1.0.4 / Keys 0.7.1 the agent can write into the message at the cursor
-   and rewrite the field's text after a spoken yes); https://github.com/JRufer/voxctrl-keys
+11. **VoxCtrl Keys** — an Android voice keyboard (Android 10+, current release 0.39.2) that transcribes on
+   the phone (Moonshine Streaming or Cohere Transcribe 2 Nano), through a VoxCtrl server (0.9.0+), or with a
+   VoxCtrl account: dictation at the cursor, a full keyboard with swipe typing, hold the mic to ask your agent,
+   the phone-assistant sheet, replies spoken on the phone, and hands-free conversations;
+   https://github.com/JRufer/voxctrl-keys
+12. **AI agent** — wake your agent by its own name ("Hey Carl"), hands-free "send" and back-and-forth
+   conversations, reminders and timers, typing, pasting and copying its answers; works with your own Hermes
+   or VoxCtrl server agent without an account
+13. **Vox AI (invite-only beta, opening soon; a test server only today)** — an optional hosted agent at https://cloud.voxctrl.com that runs in an
+   Intel TDX confidential machine; the apps verify its quote against published server images before sending
+   keys, sessions are sealed end to end, and stored data is encrypted with keys only the user's devices hold.
+   Not yet: verifying the model provider's enclave per prompt, hosted dictation inside the enclave,
+   reproducible images. Everything else in VoxCtrl needs no account
 
 ## MCP Integration
 
@@ -111,11 +119,21 @@ gesture   = "hold"
 target_id = "default"
 ```
 
+## Site pages
+
+- [Features](https://voxctrl.com/features.html): dictation engines, spoken Output Commands, the agent, overlays, voices, setup and Settings screenshots
+- [VoxCtrl Keys](https://voxctrl.com/keys.html): the Android voice keyboard
+- [Vox AI (beta opening soon)](https://voxctrl.com/vox-ai.html): the optional hosted agent, what is protected today and what is not finished yet
+- [VoxCtrl Server](https://voxctrl.com/server.html): sharing one machine's speech models
+- [Download](https://voxctrl.com/download.html): Linux, Arch, Windows beta, Android and server
+- [Releases](https://voxctrl.com/releases.html): what changed in each version
+- [Privacy](https://voxctrl.com/privacy.html): what stays on your computer and what can leave it
+
 ## Documentation
 
 - [Quickstart](https://voxctrl.com/docs/quickstart.html): first dictation in under five minutes
-- [Installation](https://voxctrl.com/docs/install.html): AppImage, AUR, .deb and Windows installs, requirements, building from source
-- [VoxCtrl Server](https://voxctrl.com/docs/server.html): running voxctrl-server, pairing codes, encryption, Docker and AUR
+- [Installation](https://voxctrl.com/docs/install.html): AppImage, .deb and Windows installs, requirements, building from source
+- [VoxCtrl Server](https://voxctrl.com/docs/server.html): running voxctrl-server, pairing codes, encryption and Docker
 - [Core Concepts](https://voxctrl.com/docs/concepts.html): how voice input, routing and processing fit together
 - [Hotkeys & Gestures](https://voxctrl.com/docs/hotkeys.html): XDG GlobalShortcuts portal, bindings.toml and gesture types
 - [Routing & Targets](https://voxctrl.com/docs/routing.html): targets.toml and every delivery type

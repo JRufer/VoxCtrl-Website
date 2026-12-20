@@ -238,25 +238,10 @@
           <pre class="code-inline">./VoxCtrl-linux-x86_64-vulkan.AppImage --install</pre>
         </li>
       </ul>
-      <h3>Arch Linux: the AUR</h3>
-      <p>On Arch and Arch-based systems (Manjaro, EndeavourOS, CachyOS, Garuda) you can install from the AUR instead
-        of using the AppImage:</p>
-      <pre class="code-inline">paru -S voxctrl-bin      # or: yay -S voxctrl-bin
-
-# X11 only: xdotool is an optional dependency pacman lists but doesn't install
-sudo pacman -S --needed xdotool</pre>
-      <p><code>voxctrl-bin</code> repackages the release's WebGPU <code>.deb</code>, so Moonshine, Parakeet and
-        whisper.cpp can all use the GPU, and it installs <code>wtype</code> for Wayland. <code>voxctrl</code> builds the
-        same release from source and <code>voxctrl-git</code> builds the latest <code>master</code>; they replace one
-        another. Updates come with <code>paru -Syu</code>: VoxCtrl sees that pacman owns the install, so it neither
-        self-updates nor checks for updates on its own, and the setup window shows the one command to add a missing
-        typing helper instead of offering to install it.</p>
-
       <h3>Running a VoxCtrl server</h3>
       <p>To run the models on another machine and dictate through it, the same AppImage is also the server:
         <code>./VoxCtrl-linux-x86_64-vulkan.AppImage --server</code> (or <code>voxctrl --server</code> from the
-        <code>.deb</code>). On a headless Arch machine, <code>paru -S voxctrl-server</code> installs it as a system
-        service with no desktop dependencies, beside the app packages if you like. Docker works too. See
+        <code>.deb</code>). Docker works too. See
         <a href="/docs/server.html">VoxCtrl server</a>.</p>
 
       <h2>Option B: Windows</h2>
@@ -400,8 +385,8 @@ sudo pacman -S xdotool</pre>
           <a href="/">Overview</a>
           <a href="/docs/quickstart.html">Quickstart</a>
           <a href="/docs/mcp.html">MCP server</a>
-          <a href="/#features">Features</a>
-          <a href="/#install">Download</a>
+          <a href="/features.html">Features</a>
+          <a href="/download.html">Download</a>
         </div>
         <div>
           <h2>Docs</h2>

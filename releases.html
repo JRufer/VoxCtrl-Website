@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Releases · VoxCtrl 1.0.57</title>
+  <meta name="description" content="What changed in VoxCtrl 1.0.57: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
+  <meta name="author" content="Josh Rufer">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://voxctrl.com/releases.html">
+  <meta name="theme-color" content="#0a0c0f">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoxCtrl">
+  <meta property="og:url" content="https://voxctrl.com/releases.html">
+  <meta property="og:title" content="Releases · VoxCtrl 1.0.57">
+  <meta property="og:description" content="What changed in VoxCtrl 1.0.57: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
+  <meta property="og:image" content="https://voxctrl.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Releases · VoxCtrl 1.0.57">
+  <meta name="twitter:description" content="What changed in VoxCtrl 1.0.57: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
+  <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/transition.js"></script>
+</head>
+<body data-page="releases">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30"><span>VoxCtrl</span><span class="brand-version">v1.0.57</span></a>
+      <a class="btn btn-primary btn-small header-cta" href="download.html">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon-open" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+        <li style="--i:0"><a href="features.html">Features</a></li>
+        <li style="--i:1"><a href="keys.html">Keys</a></li>
+        <li style="--i:2"><a href="vox-ai.html">Vox AI <span class="nav-note">beta</span></a></li>
+        <li style="--i:3"><a href="server.html">Server</a></li>
+        <li style="--i:4"><a href="releases.html" aria-current="page">Releases</a></li>
+        <li style="--i:5"><a href="privacy.html">Privacy</a></li>
+        <li style="--i:6"><a href="docs/quickstart.html">Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap page-intro">
+      <h1 class="words"><span style="--i:0">Releases</span></h1>
+      <p class="lead">VoxCtrl 1.0.57 brings together 48 versions made between 9 and 20 December 2026. Here is what changed.</p>
+    </div>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <h2 class="visually-hidden">Summary of 1.0.57</h2>
+        <div class="rel-summary">
+          <div class="rel-col rel-col-major">
+            <h3>Major features</h3>
+            <ul>
+              <li><a href="vox-ai.html">Vox AI</a> (beta opening soon): accounts, hosted mode and an agent in an Intel TDX machine, checked by the app</li>
+              <li>Wake your agent by its own name: “Hey Carl, …”</li>
+              <li>Hands-free “send” and back-and-forth agent conversations</li>
+              <li>The agent's soul.md, memory and skills, editable in Settings</li>
+              <li>Reminders, timers, local time and weather from the agent</li>
+              <li>The agent types, pastes and copies; “Write …” types word for word</li>
+              <li>Remote agent commands from your phone, with your yes</li>
+              <li>Phonon and Qwen3-TTS voice engines</li>
+              <li>A speech server for many people: per-user keys, worker pools, live status, backups</li>
+              <li>Voice isolation while you talk, so text appears as soon as you let go</li>
+            </ul>
+          </div>
+          <div class="rel-col rel-col-minor">
+            <h3>Minor features</h3>
+            <ul>
+              <li><strong>Add a voice</strong> for every cloning engine, and send your voices to your server</li>
+              <li>Overlay says when your microphone sends only silence</li>
+              <li>Speed test covers Cohere Transcribe</li>
+              <li>Cleanup styling explains itself; Semi-formal is the default</li>
+              <li>Pick your own TTS engine or speech server while signed in</li>
+              <li><strong>Chat with LLM</strong> targets can talk to Vox AI</li>
+              <li>Export all and Import of the agent</li>
+              <li>Devices card: recovery code and device approval</li>
+              <li>Server: GPU-idle warning, worker advice, crash log, <code>admin_bind</code></li>
+            </ul>
+          </div>
+          <div class="rel-col rel-col-fix">
+            <h3>Bug fixes</h3>
+            <ul>
+              <li>Cohere Transcribe crashed on CPUs without AVX-512</li>
+              <li>Live text lagged behind a remote speech server</li>
+              <li>The warning log could grow until the disk was full</li>
+              <li>The stop key silenced only one sentence of a reply</li>
+              <li>Hands-free live text lost the words before a pause</li>
+              <li>Bug reports quoted server addresses and names in their logs</li>
+              <li>Enable TTS and the MCP server needed a restart</li>
+              <li>Your own agent needed an account; only Vox AI does now</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow">
+        <div class="section-head"><h2>Timeline</h2></div>
+        <ol class="rel-timeline">
+        <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.57</b><span class="rel-date">20 Dec 2026</span><span class="rel-tag">Keys 0.39.2</span></div>
+            <p>The release that brings everything since 1.0.9 to everyone, alongside <a href="keys.html">VoxCtrl Keys 0.39.2</a> and the groundwork for the <a href="vox-ai.html">Vox AI beta</a>, which opens soon. Hands-free live text now keeps the words you said before a pause on the overlay instead of replacing them; what was typed was always the whole dictation.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.55 · v1.0.56</b><span class="rel-date">19–20 Dec 2026</span><span class="rel-tag">Hardware attestation</span></div>
+            <p>VoxCtrl checks the Intel TDX quote a Vox AI server sends, up to Intel's root, against a published list of server images, and on Phala Cloud the event log naming its exact compose file. A <strong>Devices</strong> card under Settings → Account makes a recovery code and approves a new device. Vox AI tokens last a day and renew themselves, the speech server's admin routes can move off the public port with <code>admin_bind</code>, and Vox Services move to <code>cloud.voxctrl.com</code>.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.50 – v1.0.54</b><span class="rel-date">19 Dec 2026</span></div>
+            <p><strong>Chat with LLM</strong> replaces “Chat with a Local LLM”, with Vox AI as one of its choices, and “Write …” types exactly what you say. A tap binding aimed at a Vox AI chat holds a hands-free conversation. Enable TTS and the MCP server now take effect without a restart, and your own Hermes or VoxCtrl server agent works without an account again.</p>
+          </div>
+        </li>
+        <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.42 – v1.0.49</b><span class="rel-date">18 Dec 2026</span><span class="rel-tag">Agent conversations</span></div>
+            <p><strong>Talk back and forth with your agent without touching a key</strong>: one hands-free recording holds the whole conversation, a pause can end your turn, and PipeWire's echo canceller lets you talk over a reply. Voice isolation now runs while you talk, so a 19-second dictation went from 12 seconds of isolation after release to 69 ms in testing. Also: Cohere Transcribe works again on CPUs without AVX-512, live text keeps up with a speech server, bug-report logs are scrubbed of addresses and names, the log can no longer fill the disk, and the stop key silences a whole reply.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.34 – v1.0.41</b><span class="rel-date">15–18 Dec 2026</span><span class="rel-tag">Hands-free “send”</span></div>
+            <p>Say <strong>“send”</strong> on its own and what you said is delivered while the microphone stays on. Your phone's agent can run the PC targets you allow (<strong>Remote agent commands</strong>). The agent gets a <strong>memory</strong> file and <strong>Export all / Import</strong>, every cloning engine gets <strong>Add a voice</strong>, the overlay tells you when the microphone is silent, and you can dictate on your own VoxCtrl server while signed in.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.26 – v1.0.33</b><span class="rel-date">12–15 Dec 2026</span><span class="rel-tag">Qwen3-TTS</span></div>
+            <p><strong>Qwen3-TTS</strong> speaks ten languages and clones a voice from a short clip. The agent sets reminders and timers, gives the weather and does exact sums, has an editable list of <strong>skills</strong>, and can paste or copy its answer. S1-mini's cleanup styling now says what each option does, and you can pick your own TTS engine while signed in.</p>
+          </div>
+        </li>
+        <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.21 – v1.0.25</b><span class="rel-date">11–12 Dec 2026</span><span class="rel-tag">Hey &lt;your agent&gt; · Phonon</span></div>
+            <p>Name your agent and <strong>“Hey Carl”</strong> wakes it, with the same rules as VoxCtrl Keys. <strong>Phonon</strong>, a 65 MB English voice engine by Gradium, starts speaking in about a tenth of a second on the CPU. The agent gets a <strong>soul.md</strong> for its personality and knows your local time, and the speech server can be backed up and restored.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.17 – v1.0.20</b><span class="rel-date">10–11 Dec 2026</span></div>
+            <p>The speech server keeps a log of errors and crashes, reports where each transcription's time went, changes its number of model workers without a restart and warns when the machine can't carry them. Live text now costs the server at most about ten seconds of audio per pass however long you talk, and a lone dictation gets the idle cores.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.15 · v1.0.16</b><span class="rel-date">10 Dec 2026</span><span class="rel-tag">Accounts</span></div>
+            <p>A new <strong>Settings → Account</strong> tab signs in to a VoxCtrl account. <strong>Hosted mode</strong> runs dictation, voices and the agent on the service with nothing to set up, and turning it off puts your own settings back exactly as they were. On a shared server, each key can set its own reply voice.</p>
+          </div>
+        </li>
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.10 – v1.0.14</b><span class="rel-date">9–10 Dec 2026</span><span class="rel-tag">A server for many</span></div>
+            <p>End-to-end encrypted sessions with the hosted agent. The speech server serves many people: <strong>per-user keys</strong> with usage and limits, several copies of each model behind a <strong>fair queue</strong>, Prometheus metrics, and a live <code>/status</code> page with CPU, memory and GPU.</p>
+          </div>
+        </li>
+        </ol>
+        <details class="more older">
+          <summary>Older releases (v0.3.7 to v1.0.9)</summary>
+          <div class="more-body">
+            <ol class="rel-timeline">
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.1 – v1.0.9</b><span class="rel-date">4–9 Dec 2026</span><span class="rel-tag">Cohere Transcribe</span></div>
+            <p>A new speech engine, <strong>Cohere Transcribe</strong>, with a 390 MB Nano model in 14 languages. Two new built-in overlays, <strong>Dark Pill</strong> and <strong>Future</strong>. The agent can type its answer for you, a volume slider sets how loud VoxCtrl talks, the remote model is picked from a list, the Remote Speech Engine can stream over WebSocket, and long dictations are pasted again.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.0</b><span class="rel-date">3 Dec 2026</span><span class="rel-tag">VoxCtrl 1.0 · redesign</span></div>
+            <p>Every window except the recording overlay has a new look built on one shared design system: Settings, the setup wizard, Dictation History, the update dialog and the diagnostics screen. <strong>Settings has a sidebar grouped by task</strong> — Speech, Control &amp; UI, Voice &amp; AI and System — with its own icon for each tab, a darker slate theme with cyan and gold accents, text colours that meet WCAG AA contrast, and the same top bar, dialogs, icons and hotkey keycaps everywhere. Recording overlays, built-in and custom, are unchanged, and no settings need migrating.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.26 · v0.9.25</b><span class="rel-date">2 Dec 2026</span><span class="rel-tag">Voice isolation</span></div>
+            <p><strong>Only your voice is transcribed.</strong> Record a 20-second sample under <strong>Settings → Audio Input → Voice Isolation</strong> and VoxCtrl removes every other voice before transcribing — a TV, a colleague on a call, someone talking in the background — and a recording where only someone else spoke comes back empty. On a VoxCtrl server the server does the isolating (<code>voxctrl-server --voice-isolation on</code>), using the sample the app sends. It runs on the GPU through the same providers as Parakeet and Moonshine, and 0.9.26 makes it faster on servers without one. Off by default.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.24</b><span class="rel-date">25 Nov 2026</span><span class="rel-tag">Reverb-TTS</span></div>
+            <p>A new voice engine: Software Mansion's <strong>Reverb-TTS</strong>, a small, quick voice-cloning model for English, German, French, Spanish, Italian, Polish and Portuguese, with 16 built-in voices and a language picker. Its weights are non-commercial (CC BY-NC 4.0), and for now it needs an audio.cpp build that includes it, set in the new <strong>audio.cpp server</strong> field, which can also point the other audio.cpp engines at a build of your own.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.21 – v0.9.23</b><span class="rel-date">24 Nov 2026</span><span class="rel-tag">Prebuilt Docker image</span></div>
+            <p>The server comes as a <strong>ready-made Docker image</strong>: download <code>docker-compose.yml</code> from the release and run <code>docker compose up -d</code>, with nothing to clone or compile. A word repeated over and over (“the the the the…”) is cut back to one, in the app and on the server, whichever engine wrote it. Dictations longer than the server timeout work, one missed check no longer marks the server offline, a forgotten recording stops itself after 10 minutes, and a crash inside the speech engine no longer stops dictation until a restart. The AppImage starts again on Arch and other rolling distributions.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.20 · v0.9.19</b><span class="rel-date">16 Nov 2026</span><span class="rel-tag">Encrypted by default</span></div>
+            <p>A review of the whole codebase ahead of 1.0. <strong>New servers are encrypted</strong>: one set up from scratch serves HTTPS only and connects through its pairing code, while an existing server keeps working as it was. The app and the server check each other's versions, finished dictations go ahead of live text on the server, a full server hands the dictation to your fallback engine instead of keeping you waiting, and stalled connections are closed. Dictated words no longer reach the log from voice commands or Exec targets.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.18 · v0.9.17 · v0.9.16</b><span class="rel-date">15 Nov 2026</span><span class="rel-tag">Server from the AppImage</span></div>
+            <p>The AppImage is also the server: <code>./VoxCtrl-linux-x86_64-vulkan.AppImage --server</code> runs it with no window, reuses the models the app downloaded, and prints the pairing code, so one download covers both ends; the <code>.deb</code> does the same with <code>voxctrl --server</code>. AI processing can now go through the server too: turn on <strong>Use the VoxCtrl server</strong> under <strong>Settings → OpenAI API</strong> and your prompts stay yours while the server's language model, and its key, do the rewriting.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.15 · v0.9.14</b><span class="rel-date">14 Nov 2026</span><span class="rel-tag">Encrypted server</span></div>
+            <p>A VoxCtrl server can encrypt every connection with a certificate it makes for itself, and <code>voxctrl-server --pairing-code</code> prints one code holding its address, API key and fingerprint. Paste it under <strong>Settings → Engine → Remote Speech Engine</strong> and everything is filled in and tested; a paired app talks only to that certificate. Server setup now lives in that one place: type just the machine's name or IP, <strong>Test Connection</strong> says what the server offers, and <strong>Use the server for text-to-speech</strong> sits beside the cleanup and fallback options. Encryption is off by default and needs both ends on 0.9.15.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.11 – v0.9.13</b><span class="rel-date">14 Nov 2026</span></div>
+            <p>Pick the server's speech engine and voice from the app, and speak with your own cloned voices through it, kept for your computer only. The Docker image moves to Ubuntu 26.04 so the neural voices start there. Stopping a spoken response now cancels it on the server too, and transcription takes priority over speech, so back-to-back responses no longer freeze the overlay or delay the next dictation.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.6 – v0.9.10</b><span class="rel-date">14 Nov 2026</span><span class="rel-tag">Speech from the server</span></div>
+            <p>A VoxCtrl server can do the speaking: set the TTS engine to <strong>VoxCtrl server</strong> and the app only plays the audio. Kitten TTS 2, VoxCPM2, Breeze-TTS-2 and Pocket-TTS work again on CPUs without AVX-512, restart by themselves if their helper process stops, and say why when it does.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.5 · v0.9.4</b><span class="rel-date">14 Nov 2026</span><span class="rel-tag">Kitten TTS 2</span></div>
+            <p><strong>Kitten TTS 2</strong> arrives: a 1.7B-parameter voice model with 38 English voices plus Arabic, Chinese, French, German, Hindi, Italian, Portuguese, Russian and Spanish, voice cloning from a short clip, a <strong>Delivery</strong> setting, and tags like <code>[excited]</code> or <code>&lt;laugh&gt;</code>. It is a 3.3 GB download under the Stellon Labs Community License, which Settings shows before you download. A VoxCtrl server can now run S1-mini dictation cleanup for its clients. Large voice models stream to disk instead of failing on slow connections. 0.9.4 was folded into 0.9.5 and never published on its own.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.3</b><span class="rel-date">14 Nov 2026</span></div>
+            <p><strong>Clean up models…</strong> in Settings → Engine lists every speech, cleanup and voice model you have downloaded, with its size, and removes the ones you pick. Anything in use is kept and says why, custom voices are never touched, and a removed model downloads again when you select it.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.2</b><span class="rel-date">14 Nov 2026</span></div>
+            <p>Overlays show your words as you speak with a remote speech engine too, from any OpenAI-compatible server, and early command detection works over a server. While the server is unreachable every built-in overlay carries a small amber <strong>OFFLINE</strong> mark, custom overlays get <code>--voxctrl-offline</code>, and per-app cleanup styles now apply to remote transcripts. There is no 0.9.1.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.9.0</b><span class="rel-date">14 Nov 2026</span><span class="rel-tag">VoxCtrl Server</span></div>
+            <p><code>voxctrl-server</code> runs whisper.cpp, Moonshine or Parakeet on a desktop or home server, headless, in Docker or as a systemd service, and several computers dictate through it with the Remote Speech Engine they already have; hotkeys, microphone, overlay and typing stay on your computer. It is built from source, and at first spoke plain HTTP with an API key. A <strong>Fallback engine</strong> takes over when the server can't be reached, and the tray shows an amber offline badge. Hotkeys no longer stay switched off after leaving the wizard's shortcut recorder mid-recording.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.11 · v0.8.10</b><span class="rel-date">10 Nov 2026</span></div>
+            <p>Hold-to-talk recordings no longer stop part-way through while the key is still down: a two-minute safety timeout left behind by an earlier dictation could cut off the current one, more often the more you dictated. On KDE, starting the next dictation before the last one appears no longer cuts it short; the finished text waits until you let go. <strong>Snippets</strong> now expand the same on every engine, even where it punctuates between a trigger's words, and the longer of two overlapping triggers always wins. Piper voices you add to the voices folder show up in the picker as <em>(Custom)</em> and play at their own pitch.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.9</b><span class="rel-date">9 Nov 2026</span></div>
+            <p>A misheard wake word now works behind a lead-in: <em>“Okay, hey Fox, notes…”</em> runs the command instead of typing it out, which was why commands seemed to work on one engine and not another. The voice-command pill shows again on desktops without compositing.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.8</b><span class="rel-date">8 Nov 2026</span></div>
+            <p>History search now matches every word in any order, takes quoted phrases, highlights matches, filters by target and time, and groups entries by day. <strong>Check for updates automatically</strong> is back as an opt-in: once a day, one notification and a tray item. Every release now ships a <code>SHA256SUMS</code> file.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.7</b><span class="rel-date">7 Nov 2026</span></div>
+            <p>No more black rectangle on desktops without compositing, such as Xfce with compositing turned off: the overlay is shown only while it has something to display.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.6</b><span class="rel-date">6 Nov 2026</span></div>
+            <p>Less wait between letting go of the key and the text appearing. Releasing now stops any live-text pass at once, the Wayland clipboard backup reads every format together, KDE and GNOME skip a paste attempt that could never work there, and the S1-mini cleanup model loads while you speak. Each dictation logs how long every stage took: timings only, never your words. Linux AppImages build again.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.5</b><span class="rel-date">27 Oct 2026</span><span class="rel-tag">Dictation history</span></div>
+            <p>A new <strong>History</strong> window, opened from the tray, lists recent dictations to search, copy, type again, read aloud or send to any output target. It lives in memory only by default. <strong>Keep history between restarts</strong> saves it encrypted with your desktop keyring and refuses to save without one, and any target can opt out with <strong>Don't keep in history</strong>. S1-mini cleanup can use a different <strong>style per app</strong>, casual in Slack and formal in email. MCP gains <code>set_target</code> and <code>get_recent_transcripts</code> (off until you allow it), and its socket moved to <code>$XDG_RUNTIME_DIR</code> with the old <code>/tmp</code> path kept as a link. Transcripts are no longer written to the log, and bug reports go to GitHub only.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.4</b><span class="rel-date">27 Oct 2026</span></div>
+            <p>All eight built-in overlays now show your words as you speak them, each in its own look, with words the engine may still correct drawn dimmer until they settle. Live text no longer freezes after about ten seconds, and overlays draw correctly again on WebKitGTK 2.54 and newer (Arch, CachyOS, Fedora 44).</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.3</b><span class="rel-date">17 Oct 2026</span></div>
+            <p><strong>Phonon-2</strong> arrives as a Parakeet model: English only, about 735 MB, and more accurate than Redux. Recordings longer than 35 seconds are split at the pauses between words so memory stays flat, and model downloads stream to disk and throw away a file that ends short.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.8.0 – v0.8.2</b><span class="rel-date">7 Oct 2026</span><span class="rel-tag">GPU for every engine</span></div>
+            <p>Moonshine and Parakeet can run on the GPU too, and every engine now has one <strong>GPU acceleration</strong> switch, with a chip that says which device it is really using. A <strong>Speed test</strong> in Settings → Engine times each engine on the CPU and the GPU and applies the faster one. Linux gains a second build, <code>-linux-x86_64-vulkan-webgpu.AppImage</code>, for distros with glibc 2.38 or newer, and the Windows installer accelerates Parakeet as well as Moonshine. S1-mini now really runs on the GPU in packaged builds. 0.8.1 and 0.8.2 fixed launch crashes in the WebGPU AppImage, and Linux builds now need a CPU with AVX2.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.7.0 – v0.7.4</b><span class="rel-date">23 Sep – 4 Oct 2026</span><span class="rel-tag">Paste, “Hey Vox”, signed updates</span></div>
+            <p>Dictation is now <strong>pasted</strong> rather than typed: VoxCtrl backs up every format on your clipboard, pastes with the right shortcut for the focused window, and restores it — falling back to typing, and always typing on Linux Mint. On Wayland the shortcut can go through the RemoteDesktop portal. <strong>“Hey Vox”</strong> now opens a voice command, trigger matching is stricter so ordinary dictation isn't mistaken for one, and commands are spotted while you are still speaking. Overlays can show a live transcript. Updates are <strong>signed</strong> and verified before they install, the update check is a single button with a change log across versions, and stereo-only microphones now open. Parakeet gained a smaller <strong>Redux</strong> (1.58-bit) download.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.6.1 – v0.6.5</b><span class="rel-date">17–19 Sep 2026</span><span class="rel-tag">Stability + one Windows build</span></div>
+            <p>Fixed a WebKitGTK bug that left a blurry smear on screen as the overlay closed on released Linux AppImages, and two silent Windows failure modes — global hotkeys blocked by an elevated foreground window, and a microphone that opens successfully but delivers only silence. Mitigated a Hyprland WebKit crash and a stuck hold-to-talk gesture, and kept the D-Bus service reliably on the session bus. The separate Windows CPU-only installer is gone — the single <code>-windows-x86_64-webgpu.exe</code> build now covers both, accelerating Moonshine on any Direct3D 12 GPU and falling back to the CPU when there isn't one. VoxCtrl also added a proper MIT <code>LICENSE</code> file.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.5.3 – v0.5.9</b><span class="rel-date">9–16 Sep 2026</span><span class="rel-tag">Remote Speech Engine + S1-mini</span></div>
+            <p>Bring your own speech engine: any OpenAI-compatible <code>/v1/audio/transcriptions</code> server can now handle transcription instead. <strong>S1-mini</strong> arrives as an on-device dictation cleanup pass — a Qwen3-0.6B model, run through llama.cpp in an isolated sidecar process, that smooths hesitations and self-corrections into clean prose — alongside <strong>VoxCPM2</strong> as a sixth TTS voice. Settings gained a dedicated <strong>Post-Processing</strong> tab for S1-mini and text cleanup, and overlay styles became drop-in customizable via an <code>index.html</code> + <code>style.css</code> pair.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.5.2</b><span class="rel-date">8 Sep 2026</span></div>
+            <p>One Linux AppImage instead of separate CPU and Vulkan builds. The Vulkan build accelerates any
+              GPU through the host driver and runs on the CPU when there is none, so the same file is right
+              either way — and people on the old CPU AppImage still get updates.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.5.1</b><span class="rel-date">7 Sep 2026</span></div>
+            <p>Settings → <strong>Bug Report</strong>: file a report without a GitHub account, after reading the
+              whole thing. Plus the Windows GPU build, which puts Moonshine on any Direct3D 12 GPU.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.5.0</b><span class="rel-date">6 Sep 2026</span><span class="rel-tag">first Windows build</span></div>
+            <p>VoxCtrl's first Windows release. Settings → Engine now states plainly which engine <em>this</em>
+              build can put on the GPU, rather than implying all of them can. And one unreadable value in the
+              config no longer takes the rest of your settings down with it.</p>
+          </div>
+        </li>
+          <li class="rel-item rel-item-major">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.4.0</b><span class="rel-date">4 Sep 2026</span><span class="rel-tag">setup wizard</span></div>
+            <p>The seven-step first-run wizard, self-updating from GitHub releases with checksum verification,
+              <strong>Output Targets renamed to Output Commands</strong> with the spoken form explained in the app
+              itself, and a settings audit that either implemented or removed every control that did nothing.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.3.10 · v0.3.9</b><span class="rel-date">3 Sep 2026</span></div>
+            <p>X11 fixes: the event selection had to be split or the server refused every key, and the backend now
+              requires XInput 2.1.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.3.8</b><span class="rel-date">2 Sep 2026</span></div>
+            <p>The AppImage starts on stock Linux Mint 21 and Ubuntu 22.04 desktops — no <code>libfuse2</code>, no
+              preparation.</p>
+          </div>
+        </li>
+          <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v0.3.7</b><span class="rel-date">1 Sep 2026</span></div>
+            <p>The <strong>Breeze-TTS-2</strong> engine, and a drastic speed-up for Piper.</p>
+          </div>
+        </li>
+            </ol>
+          </div>
+        </details>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="https://github.com/JRufer/VoxCtrl/releases" target="_blank" rel="noopener noreferrer">Full release notes on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30" loading="lazy"><span>VoxCtrl</span></a>
+          <p>Free, open-source voice dictation for Linux and Windows, and a voice keyboard for Android. MIT licensed.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="keys.html">VoxCtrl Keys</a></li>
+            <li><a href="vox-ai.html">Vox AI beta</a></li>
+            <li><a href="server.html">Server</a></li>
+            <li><a href="download.html">Download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="docs/quickstart.html">Quickstart</a></li>
+            <li><a href="docs/index.html">Documentation</a></li>
+            <li><a href="releases.html">Releases</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/JRufer/VoxCtrl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/JRufer/VoxCtrl/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/JRufer/VoxCtrl/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+            <li><a href="llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>VoxCtrl 1.0.57 · VoxCtrl Keys 0.39.2</span>
+        <span>Made by <a href="https://jrufer.com/" target="_blank" rel="noopener noreferrer">Josh Rufer</a></span>
+        <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
