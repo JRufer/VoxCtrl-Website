@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features · VoxCtrl</title>
+  <meta name="description" content="What VoxCtrl does: on-device dictation with four engines, spoken Output Commands, an agent you call by name, ten overlays, local voices and a seven-step setup.">
+  <meta name="author" content="Josh Rufer">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://voxctrl.com/features.html">
+  <meta name="theme-color" content="#0a0c0f">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoxCtrl">
+  <meta property="og:url" content="https://voxctrl.com/features.html">
+  <meta property="og:title" content="Features · VoxCtrl">
+  <meta property="og:description" content="What VoxCtrl does: on-device dictation with four engines, spoken Output Commands, an agent you call by name, ten overlays, local voices and a seven-step setup.">
+  <meta property="og:image" content="https://voxctrl.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Features · VoxCtrl">
+  <meta name="twitter:description" content="What VoxCtrl does: on-device dictation with four engines, spoken Output Commands, an agent you call by name, ten overlays, local voices and a seven-step setup.">
+  <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="features">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30"><span>VoxCtrl</span><span class="brand-version">v1.0.57</span></a>
+      <a class="btn btn-primary btn-small header-cta" href="download.html">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon-open" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="features.html" aria-current="page">Features</a></li>
+        <li><a href="keys.html">Keys</a></li>
+        <li><a href="vox-ai.html">Vox AI <span class="nav-note">beta</span></a></li>
+        <li><a href="server.html">Server</a></li>
+        <li><a href="releases.html">Releases</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="docs/quickstart.html">Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap page-intro">
+      <h1>Features</h1>
+      <p class="lead">Dictation that runs on your computer, spoken commands that send text where you say, and an agent you can talk to.</p>
+      <ul class="jump" aria-label="On this page">
+        <li><a href="#dictation">Dictation</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#agent">Agent</a></li>
+        <li><a href="#overlays">Overlays</a></li>
+        <li><a href="#voices">Voices</a></li>
+        <li><a href="#setup">Setup and Settings</a></li>
+        <li><a href="#tinker">For tinkerers</a></li>
+      </ul>
+    </div>
+
+    <section class="section" id="dictation">
+      <div class="wrap">
+        <div class="feature">
+          <div class="feature-text">
+            <h2>Dictation on your own computer</h2>
+            <p>Hold your hotkey, talk, and let go. The text is typed into whatever window has focus.</p>
+            <ul>
+              <li><strong>Four engines:</strong> whisper.cpp, Moonshine, NVIDIA Parakeet and Cohere Transcribe (14 languages, leaves out the “uh”s).</li>
+              <li><strong>GPU when you have one:</strong> Vulkan or WebGPU, with a speed test that tells you which is faster on your machine.</li>
+              <li><strong>Only your voice:</strong> record a 20-second sample and voice isolation ignores the TV and the person next to you.</li>
+              <li><strong>Clean text:</strong> filler removal, spoken punctuation, snippets and an optional on-device cleanup model.</li>
+            </ul>
+          </div>
+        <figure class="shot">
+          <a href="images/app/settings-engine.webp" class="zoom"><img src="images/app/settings-engine.webp" srcset="images/app/settings-engine-800.webp 800w, images/app/settings-engine.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings, Engine tab: Parakeet selected, with GPU and speed test options" loading="lazy" decoding="async"></a>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commands">
+      <div class="wrap">
+        <div class="feature flip">
+          <div class="feature-text">
+            <h2>Say where it goes</h2>
+            <p>Every place your words can go is a named Output Command. Say “Hey Vox”, then the name, then what you want to send.</p>
+            <div class="say">“Hey Vox, <span>notes</span>, remember to call the plumber.”</div>
+            <p>No name, no change: the text goes wherever your hotkey points. Twelve kinds of destination are built in:</p>
+            <ul class="chips" aria-label="Delivery types">
+              <li>inject</li><li>clipboard</li><li>file</li><li>exec</li><li>pipe</li><li>socket</li><li>dbus</li><li>http</li><li>webhook</li><li>mcp</li><li>speak</li><li>chat</li>
+            </ul>
+            <p style="margin-top:16px">Add them in Settings or in <code>targets.toml</code>; changes apply without a restart. <a href="docs/routing.html">Routing guide</a></p>
+          </div>
+        <figure class="shot">
+          <a href="images/app/settings-output-commands.webp" class="zoom"><img src="images/app/settings-output-commands.webp" srcset="images/app/settings-output-commands-800.webp 800w, images/app/settings-output-commands.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" width="1600" height="1025" alt="Settings, Output Commands tab, listing Default, Clipboard, Journal, Notes, Terminal and Chat with Carl" loading="lazy" decoding="async"></a>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agent">
+      <div class="wrap">
+        <div class="feature">
+          <div class="feature-text">
+            <h2>An agent that answers to its name</h2>
+            <p>Give your agent a name and talk to it the way you would to a person at the desk.</p>
+            <ul>
+              <li><strong>“Hey Carl, what's on tomorrow?”</strong> It answers out loud, and can type, paste or copy the answer.</li>
+              <li><strong>Hands-free:</strong> say “send” and keep talking. Ask, hear the reply, answer back, and say “we're done” to stop.</li>
+              <li><strong>Yours to shape:</strong> a soul.md for its personality, a memory file and skills you can edit in Settings.</li>
+              <li><strong>Your choice of brain:</strong> your own Hermes agent, the one behind your VoxCtrl server, any OpenAI-compatible server, or <a href="vox-ai.html">Vox AI</a>.</li>
+            </ul>
+          </div>
+        <figure class="shot">
+          <a href="images/app/settings-vox-ai-agent.webp" class="zoom"><img src="images/app/settings-vox-ai-agent.webp" srcset="images/app/settings-vox-ai-agent-800.webp 800w, images/app/settings-vox-ai-agent.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" width="1600" height="1025" alt="Settings, Vox AI Agent tab: agent name Carl, voice and personality options" loading="lazy" decoding="async"></a>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overlays">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ten overlays</h2>
+          <p>A small window shows that the microphone is on and the words you are saying. Each style is an HTML and CSS file you can edit.</p>
+        </div>
+        <div class="overlays">
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/overlays/blue_wave.webp" data-src="assets/overlays/blue_wave.webm" aria-label="Ocean Wave overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Ocean Wave</strong>The default. Waves rise with your voice.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/overlays/dark_pill.webp" data-src="assets/overlays/dark_pill.webm" aria-label="Dark Pill overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Dark Pill</strong>Black glass with a blue glow and live words.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/overlays/future.webp" data-src="assets/overlays/future.webm" aria-label="Future overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Future</strong>A wide yellow HUD with a live text stream.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/voice_card.png" data-src="assets/Voice%20Card.webm" aria-label="Voice Card overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Voice Card</strong>A card with a 20 × 6 LED level meter.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/waveform.png" data-src="assets/Waveform.webm" aria-label="Waveform overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Waveform</strong>A green oscilloscope trace.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/overlays/pulse.webp" data-src="assets/overlays/pulse.webm" aria-label="Pulse Ring overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Pulse Ring</strong>A sonar sweep that brightens as you talk.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/overlays/spectrum.webp" data-src="assets/overlays/spectrum.webm" aria-label="Neon Spectrum overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Neon Spectrum</strong>Sixteen frequency bands.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/overlays/mono_bars.webp" data-src="assets/overlays/mono_bars.webm" aria-label="Mono Bars overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Mono Bars</strong>Five black-and-white bars.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/overlays/terminal.webp" data-src="assets/overlays/terminal.webm" aria-label="Retro Terminal overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Retro Terminal</strong>A blue DOS window with an ASCII meter.</figcaption>
+          </figure>
+          <figure class="ov">
+            <div class="ov-media"><video muted loop playsinline preload="none" poster="assets/overlays/analog_vu.webp" data-src="assets/Analog%20VU.webm" aria-label="Analog VU overlay, recorded while dictating"></video></div>
+            <figcaption><strong>Analog VU</strong>A needle meter that overshoots and settles.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="voices">
+      <div class="wrap">
+        <div class="feature flip">
+          <div class="feature-text">
+            <h2>Replies read aloud, on your computer</h2>
+            <p>Your agent's answers are spoken by a voice engine that runs locally.</p>
+            <ul>
+              <li><strong>Phonon:</strong> 65 MB, 24 English voices, starts speaking in about a tenth of a second on the CPU.</li>
+              <li><strong>Qwen3-TTS:</strong> ten languages, and clones a voice from a short clip.</li>
+              <li><strong>Add a voice:</strong> give any cloning engine a clip of your own voice.</li>
+              <li>Also Reverb-TTS, Kitten TTS 2, Pocket TTS, Breeze-TTS-2, VoxCPM2, Piper, Inflect Micro and eSpeak-NG.</li>
+            </ul>
+          </div>
+        <figure class="shot">
+          <a href="images/app/settings-text-to-speech.webp" class="zoom"><img src="images/app/settings-text-to-speech.webp" srcset="images/app/settings-text-to-speech-800.webp 800w, images/app/settings-text-to-speech.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" width="1600" height="1025" alt="Settings, Text to Speech tab with Phonon selected" loading="lazy" decoding="async"></a>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Set up in seven steps</h2>
+          <p>The first time you run VoxCtrl, a short setup downloads a model, records your hotkey, picks an overlay and lets you test it. Run it again any time with <code>voxctrl --setup</code>.</p>
+        </div>
+      <div class="viewer" data-viewer>
+        <ul class="viewer-tabs" role="tablist" aria-label="setup">
+          <li role="presentation"><button type="button" role="tab" id="wiz-t0" aria-controls="wiz-p0" aria-selected="true">Welcome</button></li>
+          <li role="presentation"><button type="button" role="tab" id="wiz-t1" aria-controls="wiz-p1" aria-selected="false" tabindex="-1">Engine</button></li>
+          <li role="presentation"><button type="button" role="tab" id="wiz-t2" aria-controls="wiz-p2" aria-selected="false" tabindex="-1">Hotkey</button></li>
+          <li role="presentation"><button type="button" role="tab" id="wiz-t3" aria-controls="wiz-p3" aria-selected="false" tabindex="-1">Overlay</button></li>
+          <li role="presentation"><button type="button" role="tab" id="wiz-t4" aria-controls="wiz-p4" aria-selected="false" tabindex="-1">Test</button></li>
+          <li role="presentation"><button type="button" role="tab" id="wiz-t5" aria-controls="wiz-p5" aria-selected="false" tabindex="-1">Voice</button></li>
+          <li role="presentation"><button type="button" role="tab" id="wiz-t6" aria-controls="wiz-p6" aria-selected="false" tabindex="-1">Done</button></li>
+        </ul>
+        <figure class="viewer-panel shot" role="tabpanel" id="wiz-p0" aria-labelledby="wiz-t0">
+          <a href="images/app/wizard-1-welcome.webp" class="zoom"><img src="images/app/wizard-1-welcome.webp" srcset="images/app/wizard-1-welcome-800.webp 800w, images/app/wizard-1-welcome.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1075" alt="VoxCtrl setup: Welcome" loading="lazy" decoding="async"></a>
+          <figcaption>Setup step 1 of 7: Welcome.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="wiz-p1" aria-labelledby="wiz-t1" hidden>
+          <a href="images/app/wizard-2-engine.webp" class="zoom"><img src="images/app/wizard-2-engine.webp" srcset="images/app/wizard-2-engine-800.webp 800w, images/app/wizard-2-engine.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1075" alt="VoxCtrl setup: Engine" loading="lazy" decoding="async"></a>
+          <figcaption>Setup step 2 of 7: Engine.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="wiz-p2" aria-labelledby="wiz-t2" hidden>
+          <a href="images/app/wizard-3-hotkey.webp" class="zoom"><img src="images/app/wizard-3-hotkey.webp" srcset="images/app/wizard-3-hotkey-800.webp 800w, images/app/wizard-3-hotkey.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1075" alt="VoxCtrl setup: Hotkey" loading="lazy" decoding="async"></a>
+          <figcaption>Setup step 3 of 7: Hotkey.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="wiz-p3" aria-labelledby="wiz-t3" hidden>
+          <a href="images/app/wizard-4-overlay.webp" class="zoom"><img src="images/app/wizard-4-overlay.webp" srcset="images/app/wizard-4-overlay-800.webp 800w, images/app/wizard-4-overlay.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1075" alt="VoxCtrl setup: Overlay" loading="lazy" decoding="async"></a>
+          <figcaption>Setup step 4 of 7: Overlay.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="wiz-p4" aria-labelledby="wiz-t4" hidden>
+          <a href="images/app/wizard-5-test.webp" class="zoom"><img src="images/app/wizard-5-test.webp" srcset="images/app/wizard-5-test-800.webp 800w, images/app/wizard-5-test.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1075" alt="VoxCtrl setup: Test" loading="lazy" decoding="async"></a>
+          <figcaption>Setup step 5 of 7: Test.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="wiz-p5" aria-labelledby="wiz-t5" hidden>
+          <a href="images/app/wizard-6-voice.webp" class="zoom"><img src="images/app/wizard-6-voice.webp" srcset="images/app/wizard-6-voice-800.webp 800w, images/app/wizard-6-voice.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1075" alt="VoxCtrl setup: Voice" loading="lazy" decoding="async"></a>
+          <figcaption>Setup step 6 of 7: Voice.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="wiz-p6" aria-labelledby="wiz-t6" hidden>
+          <a href="images/app/wizard-7-done.webp" class="zoom"><img src="images/app/wizard-7-done.webp" srcset="images/app/wizard-7-done-800.webp 800w, images/app/wizard-7-done.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1075" alt="VoxCtrl setup: Done" loading="lazy" decoding="async"></a>
+          <figcaption>Setup step 7 of 7: Done.</figcaption>
+        </figure>
+      </div>
+        <div class="section-head" style="margin-top:56px">
+          <h3>Every Settings tab</h3>
+          <p>Screenshots from 1.0.57 with sample data.</p>
+        </div>
+      <div class="viewer" data-viewer>
+        <ul class="viewer-tabs" role="tablist" aria-label="Settings">
+          <li role="presentation"><button type="button" role="tab" id="set-t0" aria-controls="set-p0" aria-selected="true">General</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t1" aria-controls="set-p1" aria-selected="false" tabindex="-1">Engine</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t2" aria-controls="set-p2" aria-selected="false" tabindex="-1">Audio</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t3" aria-controls="set-p3" aria-selected="false" tabindex="-1">Hotkeys</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t4" aria-controls="set-p4" aria-selected="false" tabindex="-1">Commands</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t5" aria-controls="set-p5" aria-selected="false" tabindex="-1">Cleanup</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t6" aria-controls="set-p6" aria-selected="false" tabindex="-1">Voices</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t7" aria-controls="set-p7" aria-selected="false" tabindex="-1">Overlay</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t8" aria-controls="set-p8" aria-selected="false" tabindex="-1">Agent</button></li>
+          <li role="presentation"><button type="button" role="tab" id="set-t9" aria-controls="set-p9" aria-selected="false" tabindex="-1">Account</button></li>
+        </ul>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p0" aria-labelledby="set-t0">
+          <a href="images/app/settings-general.webp" class="zoom"><img src="images/app/settings-general.webp" srcset="images/app/settings-general-800.webp 800w, images/app/settings-general.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: General" loading="lazy" decoding="async"></a>
+          <figcaption>Start with the computer, update checks, and history.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p1" aria-labelledby="set-t1" hidden>
+          <a href="images/app/settings-engine.webp" class="zoom"><img src="images/app/settings-engine.webp" srcset="images/app/settings-engine-800.webp 800w, images/app/settings-engine.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Engine" loading="lazy" decoding="async"></a>
+          <figcaption>Pick an engine and model, turn on the GPU, run a speed test.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p2" aria-labelledby="set-t2" hidden>
+          <a href="images/app/settings-audio-input.webp" class="zoom"><img src="images/app/settings-audio-input.webp" srcset="images/app/settings-audio-input-800.webp 800w, images/app/settings-audio-input.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Audio" loading="lazy" decoding="async"></a>
+          <figcaption>Microphone, voice isolation and noise suppression.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p3" aria-labelledby="set-t3" hidden>
+          <a href="images/app/settings-hotkeys.webp" class="zoom"><img src="images/app/settings-hotkeys.webp" srcset="images/app/settings-hotkeys-800.webp 800w, images/app/settings-hotkeys.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Hotkeys" loading="lazy" decoding="async"></a>
+          <figcaption>Hold, toggle or double-tap, each sent to a command of its choice.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p4" aria-labelledby="set-t4" hidden>
+          <a href="images/app/settings-output-commands.webp" class="zoom"><img src="images/app/settings-output-commands.webp" srcset="images/app/settings-output-commands-800.webp 800w, images/app/settings-output-commands.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Commands" loading="lazy" decoding="async"></a>
+          <figcaption>The named places your words can go.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p5" aria-labelledby="set-t5" hidden>
+          <a href="images/app/settings-post-processing.webp" class="zoom"><img src="images/app/settings-post-processing.webp" srcset="images/app/settings-post-processing-800.webp 800w, images/app/settings-post-processing.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Cleanup" loading="lazy" decoding="async"></a>
+          <figcaption>Filler removal, spoken punctuation, snippets and AI cleanup.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p6" aria-labelledby="set-t6" hidden>
+          <a href="images/app/settings-text-to-speech.webp" class="zoom"><img src="images/app/settings-text-to-speech.webp" srcset="images/app/settings-text-to-speech-800.webp 800w, images/app/settings-text-to-speech.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Voices" loading="lazy" decoding="async"></a>
+          <figcaption>The voice engine that reads replies aloud.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p7" aria-labelledby="set-t7" hidden>
+          <a href="images/app/settings-visual-feedback.webp" class="zoom"><img src="images/app/settings-visual-feedback.webp" srcset="images/app/settings-visual-feedback-800.webp 800w, images/app/settings-visual-feedback.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Overlay" loading="lazy" decoding="async"></a>
+          <figcaption>Overlay style, position and live text.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p8" aria-labelledby="set-t8" hidden>
+          <a href="images/app/settings-vox-ai-agent.webp" class="zoom"><img src="images/app/settings-vox-ai-agent.webp" srcset="images/app/settings-vox-ai-agent-800.webp 800w, images/app/settings-vox-ai-agent.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Agent" loading="lazy" decoding="async"></a>
+          <figcaption>Your agent's name, personality, memory and skills.</figcaption>
+        </figure>
+        <figure class="viewer-panel shot" role="tabpanel" id="set-p9" aria-labelledby="set-t9" hidden>
+          <a href="images/app/settings-account.webp" class="zoom"><img src="images/app/settings-account.webp" srcset="images/app/settings-account-800.webp 800w, images/app/settings-account.webp 1600w" sizes="(min-width: 1160px) 1120px, 100vw" width="1600" height="1025" alt="VoxCtrl Settings: Account" loading="lazy" decoding="async"></a>
+          <figcaption>Optional sign-in for Vox AI (shown with a sample account).</figcaption>
+        </figure>
+      </div>
+      </div>
+    </section>
+
+    <section class="section" id="tinker">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>For tinkerers</h2>
+        </div>
+        <div class="grid grid-3 facts">
+          <div class="item"><h3>MCP server</h3><p>Claude Desktop, Cursor and other AI clients can use dictation and speech as tools over a local socket. <a href="docs/mcp.html">MCP guide</a></p></div>
+          <div class="item"><h3>D-Bus and scripts</h3><p>Start and stop dictation, or pipe text to your own programs. <a href="docs/dbus.html">D-Bus guide</a></p></div>
+          <div class="item"><h3>Updates you approve</h3><p>VoxCtrl checks GitHub only when you ask, or daily if you turn that on. It verifies each download's signature before installing.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30" loading="lazy"><span>VoxCtrl</span></a>
+          <p>Free, open-source voice dictation for Linux and Windows, and a voice keyboard for Android. MIT licensed.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="keys.html">VoxCtrl Keys</a></li>
+            <li><a href="vox-ai.html">Vox AI beta</a></li>
+            <li><a href="server.html">Server</a></li>
+            <li><a href="download.html">Download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="docs/quickstart.html">Quickstart</a></li>
+            <li><a href="docs/index.html">Documentation</a></li>
+            <li><a href="releases.html">Releases</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/JRufer/VoxCtrl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/JRufer/VoxCtrl/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/JRufer/VoxCtrl/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+            <li><a href="llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>VoxCtrl 1.0.57 · VoxCtrl Keys 0.39.2</span>
+        <span>Made by <a href="https://jrufer.com/" target="_blank" rel="noopener noreferrer">Josh Rufer</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>

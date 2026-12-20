@@ -119,6 +119,16 @@ gesture   = "hold"
 target_id = "default"
 ```
 
+## Site pages
+
+- [Features](https://voxctrl.com/features.html): dictation engines, spoken Output Commands, the agent, overlays, voices, setup and Settings screenshots
+- [VoxCtrl Keys](https://voxctrl.com/keys.html): the Android voice keyboard
+- [Vox AI (beta)](https://voxctrl.com/vox-ai.html): the optional hosted agent, what is protected today and what is not finished yet
+- [VoxCtrl Server](https://voxctrl.com/server.html): sharing one machine's speech models
+- [Download](https://voxctrl.com/download.html): Linux, Arch, Windows beta, Android and server
+- [Releases](https://voxctrl.com/releases.html): what changed in each version
+- [Privacy](https://voxctrl.com/privacy.html): what stays on your computer and what can leave it
+
 ## Documentation
 
 - [Quickstart](https://voxctrl.com/docs/quickstart.html): first dictation in under five minutes

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vox AI beta: a private hosted assistant · VoxCtrl</title>
+  <meta name="description" content="Vox AI is VoxCtrl's optional hosted AI agent, in beta. It runs in an Intel TDX confidential machine that your app checks first. What is protected today and what is not finished yet.">
+  <meta name="author" content="Josh Rufer">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://voxctrl.com/vox-ai.html">
+  <meta name="theme-color" content="#0a0c0f">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoxCtrl">
+  <meta property="og:url" content="https://voxctrl.com/vox-ai.html">
+  <meta property="og:title" content="Vox AI beta: a private hosted assistant · VoxCtrl">
+  <meta property="og:description" content="Vox AI is VoxCtrl's optional hosted AI agent, in beta. It runs in an Intel TDX confidential machine that your app checks first. What is protected today and what is not finished yet.">
+  <meta property="og:image" content="https://voxctrl.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vox AI beta: a private hosted assistant · VoxCtrl">
+  <meta name="twitter:description" content="Vox AI is VoxCtrl's optional hosted AI agent, in beta. It runs in an Intel TDX confidential machine that your app checks first. What is protected today and what is not finished yet.">
+  <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="vox-ai">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30"><span>VoxCtrl</span><span class="brand-version">v1.0.57</span></a>
+      <a class="btn btn-primary btn-small header-cta" href="download.html">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon-open" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="keys.html">Keys</a></li>
+        <li><a href="vox-ai.html" aria-current="page">Vox AI <span class="nav-note">beta</span></a></li>
+        <li><a href="server.html">Server</a></li>
+        <li><a href="releases.html">Releases</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="docs/quickstart.html">Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap page-intro">
+      <p><span class="tag tag-beta">Beta · invite only</span></p>
+      <h1>Vox AI</h1>
+      <p class="lead">A hosted assistant you talk to by name, from the desktop app or your phone. It runs in a confidential machine, and your app checks that machine before it sends a word.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://cloud.voxctrl.com/account" target="_blank" rel="noopener noreferrer">Ask to join the beta</a>
+        <a class="btn btn-ghost" href="#protection">How your data is protected</a>
+      </div>
+      <p class="hero-meta">Optional. Dictation, commands, voices and your own agent all work without an account.</p>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="feature">
+          <div class="feature-text">
+            <h2>What it does</h2>
+            <ul>
+              <li><strong>Talks and writes:</strong> “Hey Carl, what's the weather tomorrow?” is answered out loud. “Write Sam a reply saying I'm running late” lands at your cursor.</li>
+              <li><strong>Remembers:</strong> “Remember our home is Huntsville” goes into a memory file you can read and edit. A soul.md sets its tone; skills teach it new jobs.</li>
+              <li><strong>Gets things done:</strong> reminders and timers on your desktop and phone, web search, weather, exact sums and unit conversions.</li>
+              <li><strong>Hands-free:</strong> ask, hear the answer, answer back, all in one recording, until you say “we're done”.</li>
+            </ul>
+          </div>
+        <figure class="shot">
+          <a href="images/app/settings-account.webp" class="zoom"><img src="images/app/settings-account.webp" srcset="images/app/settings-account-800.webp 800w, images/app/settings-account.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" width="1600" height="1025" alt="Settings, Account tab, signed in with a sample account and Use the VoxCtrl service turned on" loading="lazy" decoding="async"></a>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="protection">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How your data is protected</h2>
+          <p>This is a beta. Here is what is built today, and what is not finished yet.</p>
+        </div>
+        <div class="split">
+          <div class="split-col is-yes">
+            <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Built in today</h3>
+            <ul>
+              <li>The service runs in an Intel TDX confidential machine on Phala Cloud, whose memory the host cannot read.</li>
+              <li>Before anything is sent, your app checks the machine's hardware proof up to Intel's root and compares it with a published list of server images.</li>
+              <li>Requests and replies are sealed between your device and the inside of that machine. HTTPS for cloud.voxctrl.com ends inside it too.</li>
+              <li>Your history, memory and skills are stored encrypted with a key only your devices hold. A new device gets it from a recovery code or your approval on another device.</li>
+              <li>Reply audio is made on your device. No analytics, and the admin tools see usage counts, not what you said.</li>
+            </ul>
+          </div>
+          <div class="split-col is-not">
+            <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Not yet, during the beta</h3>
+            <ul>
+              <li>The language model (Gemma 4 26B) runs at Chutes on a TEE-hosted endpoint. Vox AI does not yet verify that enclave before each prompt.</li>
+              <li>Dictation in hosted mode goes to a VoxCtrl speech server outside the confidential machine. On-device engines are always available instead.</li>
+              <li>Web searches go to Brave or Perplexity, without your account details.</li>
+              <li>The server image is not yet bit-for-bit reproducible, and the service's own keys are not yet released only to verified code.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow">
+        <div class="section-head"><h2>Join the beta</h2></div>
+        <ol class="steps">
+          <li><strong>Ask for access</strong>at <a href="https://cloud.voxctrl.com/account" target="_blank" rel="noopener noreferrer">cloud.voxctrl.com/account</a>.</li>
+          <li><strong>Create your account</strong>Open the link you are sent and pick a username and password.</li>
+          <li><strong>Sign in</strong>under Settings → Account in VoxCtrl 1.0.57 or VoxCtrl Keys 0.39.2. Your password is sent once over HTTPS and never stored on your device.</li>
+          <li><strong>Name your agent</strong>Turn on Use the VoxCtrl service and give your agent a name.</li>
+        </ol>
+        <p style="margin-top:20px"><a href="https://github.com/JRufer/VoxCtrl/blob/master/docs/account.md" target="_blank" rel="noopener noreferrer">How accounts and Vox AI work</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30" loading="lazy"><span>VoxCtrl</span></a>
+          <p>Free, open-source voice dictation for Linux and Windows, and a voice keyboard for Android. MIT licensed.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="keys.html">VoxCtrl Keys</a></li>
+            <li><a href="vox-ai.html">Vox AI beta</a></li>
+            <li><a href="server.html">Server</a></li>
+            <li><a href="download.html">Download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="docs/quickstart.html">Quickstart</a></li>
+            <li><a href="docs/index.html">Documentation</a></li>
+            <li><a href="releases.html">Releases</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/JRufer/VoxCtrl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/JRufer/VoxCtrl/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/JRufer/VoxCtrl/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+            <li><a href="llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>VoxCtrl 1.0.57 · VoxCtrl Keys 0.39.2</span>
+        <span>Made by <a href="https://jrufer.com/" target="_blank" rel="noopener noreferrer">Josh Rufer</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
