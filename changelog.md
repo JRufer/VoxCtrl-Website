@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.52] - 2026-12-22
+
+Merge pull request #336 from JRufer/develop
+Release 1.0.61: trust the production Vox AI build
+
+---
+
 ## [v1.0.61] - 2026-12-22
 
 Merge pull request #336 from JRufer/develop
