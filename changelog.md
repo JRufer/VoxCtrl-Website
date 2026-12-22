@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.63] - 2026-12-22
+
+Merge pull request #341 from JRufer/develop
+Release 1.0.63: ready for the next Vox AI server
+
+---
+
 ## [v1.0.52] - 2026-12-22
 
 Merge pull request #336 from JRufer/develop
