@@ -9,7 +9,7 @@
 
 ## Quick Facts
 
-- Version: 1.0.64 (23 Dec 2026)
+- Version: 1.0.65 (23 Dec 2026)
 - License: MIT
 - Platform: Linux (Wayland and X11); Windows 10 21H2+ / Windows 11 in beta
 - Built with: Rust, Tauri, Svelte
@@ -41,9 +41,9 @@
    pairing codes, and a local fallback engine when it can't be reached
 10. **Voice isolation** — after a 20-second voice sample, removes every other voice before transcribing,
    in the app or on a VoxCtrl server; off by default
-11. **VoxCtrl Keys** — an Android voice keyboard (Android 10+, current release 0.46.2) that transcribes on
-   the phone (Moonshine Streaming or Cohere Transcribe 2 Nano), through a VoxCtrl server (0.9.0+), or with a
-   VoxCtrl account: dictation at the cursor, a full keyboard with swipe typing, hold the mic to ask your agent,
+11. **VoxCtrl Keys** — an Android voice keyboard (Android 10+, current release 0.46.3) that transcribes on
+   the phone (Moonshine Streaming or Cohere Transcribe 2 Nano), or through your own VoxCtrl server (0.9.0+):
+   dictation at the cursor, a full keyboard with swipe typing, hold the mic to ask your agent,
    the phone-assistant sheet, replies spoken on the phone, and hands-free conversations;
    https://github.com/JRufer/voxctrl-keys
 12. **AI agent** — wake your agent by its own name ("Hey Carl"), hands-free "send" and back-and-forth
@@ -52,7 +52,7 @@
 13. **Vox AI (invite-only beta; needs up-to-date apps, which only talk to server builds they know)** — an optional hosted agent at https://cloud.voxctrl.com that runs in an
    Intel TDX confidential machine; the apps verify its quote against published server images before sending
    keys, sessions are sealed end to end, and stored data is encrypted with keys only the user's devices hold.
-   Not yet: verifying the model provider's enclave per prompt, hosted dictation inside the enclave,
+   Not yet: verifying the model provider's enclave per prompt, dictation through an account (speech is transcribed on the device or the user's own server),
    reproducible images. Everything else in VoxCtrl needs no account
 
 ## MCP Integration
