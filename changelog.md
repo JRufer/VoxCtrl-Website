@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.67] - 2026-12-23
+
+Merge pull request #351 from JRufer/develop
+Release 1.0.67: ready for the next Vox AI server update, daily briefing, synced words
+
+---
+
 ## [v1.0.65] - 2026-12-23
 
 Merge pull request #346 from JRufer/develop
