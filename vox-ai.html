@@ -37,7 +37,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30"><span>VoxCtrl</span><span class="brand-version">v1.0.65</span></a>
+      <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30"><span>VoxCtrl</span><span class="brand-version">v1.0.68</span></a>
       <a class="btn btn-primary btn-small header-cta" href="download.html">Download</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon-open" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -100,13 +100,14 @@
               <li>Before anything is sent, your app checks the machine's hardware proof up to Intel's root and compares it with a published list of server images.</li>
               <li>Requests and replies are sealed between your device and the inside of that machine. HTTPS for cloud.voxctrl.com ends inside it too.</li>
               <li>Your history, memory and skills are stored encrypted with a key only your devices hold. A new device gets it from a recovery code or your approval on another device.</li>
+              <li>The language model (Gemma 4 26B, at Chutes) runs on verified secure hardware. The server checks each model server's secure hardware before a prompt goes to it, and encrypts the prompt so that only a server that passed can read it.</li>
               <li>Reply audio is made on your device. No analytics, and the admin tools see usage counts, not what you said.</li>
             </ul>
           </div>
           <div class="split-col is-not">
             <h3><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Not yet, during the beta</h3>
             <ul>
-              <li>The language model (Gemma 4 26B) runs at Chutes on a TEE-hosted endpoint. Vox AI does not yet verify that enclave before each prompt.</li>
+              <li>The check on the language model's server covers its secure hardware, not the model's own start-up code. Chutes can also see when a request arrives and how large it is.</li>
               <li>Dictation through your account is not available yet. Your speech is turned into text on your own device or your own server, and only the text you say to the agent goes to Vox AI.</li>
               <li>Web searches go to Brave or Perplexity, without your account details.</li>
               <li>The server image is not yet bit-for-bit reproducible, and the service's own keys are not yet released only to verified code.</li>
@@ -118,7 +119,7 @@
 
     <section class="section">
       <div class="wrap narrow">
-        <div class="section-head"><h2>Join the beta</h2><p>Keep both apps up to date. They only talk to server builds they know, so an older version refuses Vox AI after the server is updated. <a href="download.html">Updating</a> fixes it, and your account and data stay as they are.</p></div>
+        <div class="section-head"><h2>Join the beta</h2><p>Use VoxCtrl 1.0.68 and VoxCtrl Keys 0.49.0, or newer. Older versions refuse the server as it runs today; <a href="download.html">updating</a> fixes it, and your account and data stay as they are. From these versions on, a server update no longer needs an app update: new server builds are approved on a public list that only counts when signed with a key built into the apps.</p></div>
         <ol class="steps">
           <li><strong>Ask for access</strong>at <a href="https://cloud.voxctrl.com/account" target="_blank" rel="noopener noreferrer">cloud.voxctrl.com/account</a>.</li>
           <li><strong>Create your account</strong>Once you are approved, you get a link to pick a username and password.</li>
@@ -166,7 +167,7 @@
         </div>
       </div>
       <div class="footer-base">
-        <span>VoxCtrl 1.0.65 · VoxCtrl Keys 0.46.3</span>
+        <span>VoxCtrl 1.0.68 · VoxCtrl Keys 0.49.0</span>
         <span>Made by <a href="https://jrufer.com/" target="_blank" rel="noopener noreferrer">Josh Rufer</a></span>
         <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
       </div>
