@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.68] - 2026-12-24
+
+Merge pull request #353 from JRufer/develop
+Release 1.0.68: server updates no longer need an app update
+
+---
+
 ## [v1.0.67] - 2026-12-23
 
 Merge pull request #351 from JRufer/develop
