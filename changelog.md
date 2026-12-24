@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.69] - 2026-12-24
+
+Merge pull request #358 from JRufer/develop
+Release 1.0.69: the setup wizard fits any window
+
+---
+
 ## [v1.0.68] - 2026-12-24
 
 Merge pull request #353 from JRufer/develop
