@@ -1,156 +1,216 @@
-/* VoxCtrl Keys demo (#keys): renders the phone from the audio clock so play, pause,
-   seeking and the chapter buttons all stay in sync. Timings are in seconds. */
+/* VoxCtrl Keys demo (keys.html): renders the phone from the audio clock, so play, pause,
+   seeking and the chapter buttons all stay in sync. Timings are in seconds.
+   What it shows follows VoxCtrl Keys 0.49.0: tap the mic to dictate, hold it (0.4 s) to talk
+   to the agent, lift to send. See docs/ui.md and docs/agent.md in JRufer/voxctrl-keys. */
 (function(){
 if(!document.getElementById('vkAudio'))return;
 
-const ENV=[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.02,0.34,0.81,0.88,0.43,0.31,0.44,0.73,0.67,0.68,0.62,0.64,0.49,0.67,0.32,0.3,0.62,0.99,0.84,0.31,0.74,0.85,0.8,0.46,0.26,0.57,0.61,0.27,0.19,0.57,0.44,0.36,0.44,0.48,0.43,0.33,0.26,0.21,0.17,0.12,0.07,0.27,0.57,0.38,0.43,0.69,0.76,0.49,0.22,0.03,0.06,0.47,0.1,0.25,0.16,0.04,0.51,0.46,0.06,0.18,0.17,0.24,0.46,0.51,0.33,0.28,0.44,0.36,0.19,0.29,0.18,0.11,0.22,0.19,0.04,0.13,0.38,0.44,0.26,0.16,0.02,0.12,0.13,0.03,0.02,0.18,0.34,0.14,0.34,0.5,0.52,0.4,0.33,0.21,0.16,0.1,0.09,0.12,0.05,0.02,0.02,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.01,0.52,0.77,0.73,0.91,0.81,0.75,0.65,0.31,0.23,0.08,0.72,0.15,0.31,0.26,0.03,0.77,0.44,0.24,0.73,0.67,0.63,0.37,0.31,0.53,0.39,0.36,0.28,0.2,0.05,0.33,0.58,0.41,0.14,0.58,0.91,1,0.47,0.03,0.21,0.12,0.07,0.46,0.2,0.12,0.34,0.54,0.54,0.47,0.23,0.34,0.45,0.39,0.21,0.14,0.11,0.04,0.01,0.01,0.01,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.33,1,1,0.65,0.07,0.19,0.2,0.16,0.47,0.44,0.22,0.4,0.91,0.74,0.56,0.36,0.41,0.85,0.46,0.4,0.32,0.14,0.08,0.42,0.44,0.23,0.2,0.33,0.33,0.12,0.44,0.47,0.39,0.34,0.23,0.38,0.26,0.23,0.19,0.16,0.2,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.54,0.63,0.38,0.03,0.49,0.66,0.17,0.76,0.91,0.71,0.4,0.07,0.3,0.29,0.45,0.25,0.05,0.21,0.45,0.37,0.08,0.05,0.22,0.58,0.47,0.35,0.25,0.26,0.44,0.5,0.51,0.33,0.45,0.25,0.42,0.41,0.32,0.27,0.2,0.35,0.27,0.07,0.25,0.66,0.76,0.47,0.09,0.1,0.33,0.06,0.12,0.15,0.35,0.25,0.1,0.34,0.21,0.09,0.2,0.36,0.42,0.25,0.12,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.11,0.74,0.96,0.57,0.48,1,0.77,0.86,0.46,0.51,0.74,0.8,0.68,0.67,0.64,0.62,0.4,0.35,0.28,0.34,0.16,0.05,0.1,0.08,0.02,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.36,0.22,0.14,0.09,0.05,0.03,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.16,0.76,0.44,0.91,1,0.91,1,1,1,0.78,0.67,0.32,0.22,0.67,0.62,0.56,0.39,0.43,0.66,0.69,0.44,0.16,0.06,0.25,0.1,0.02,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.12,0.71,0.32,0.04,0.96,0.95,0.85,0.57,1,1,0.8,0.89,0.74,0.42,0.42,0.52,0.23,0.2,0.15,0.54,0.55,0.4,0.08,0.07,0.33,0.57,0.45,0.36,0.27,0.22,0.19,0.09,0.01,0.01,0.01,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.46,0.8,0.97,0.94,0.73,0.31,0.35,0.34,0.69,0.64,0.55,0.41,0.35,0.25,0.25,0.35,0.28,0.74,0.83,0.64,0.1,0.49,0.68,0.43,0.29,0.75,0.26,0.01,0.06,0.32,0.33,0.28,0.65,0.44,0.33,0.24,0.2,0.14,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.12,0.5,0.66,0.85,0.75,0.28,0.25,0.1,0.1,0.38,0.16,0.4,0.31,0.02,0.41,0.3,0.05,0.39,0.1,0.52,0.56,0.59,0.38,0.3,0.35,0.32,0.23,0.43,0.12,0.24,0.23,0.18,0.04,0.18,0.46,0.51,0.27,0.03,0.05,0.19,0.18,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.54,0.3,0.16,0.8,0.75,0.59,0.51,0.22,0.26,0.7,0.26,0.19,0.03,0.54,0.28,0.16,0.72,0.64,0.54,0.27,0.05,0.23,0.29,0.32,0.31,0.02,0.06,0.3,0.33,0.2,0.0,0.07,0.34,0.39,0.3,0.26,0.28,0.44,0.52,0.58,0.55,0.34,0.46,0.21,0.33,0.34,0.29,0.27,0.26,0.29,0.06,0.13,0.32,0.58,0.57,0.16,0.1,0.23,0.11,0.08,0.17,0.31,0.27,0.09,0.24,0.33,0.21,0.06,0.2,0.12,0.35,0.3,0.2,0.1,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.2,0.74,0.65,0.54,0.3,0.29,0.75,0.4,0.18,0.42,0.5,0.52,0.49,0.49,0.33,0.38,0.15,0.25,0.16,0.47,0.39,0.34,0.3,0.26,0.34,0.0,0.13,0.16,0.08,0.29,0.48,0.37,0.26,0.16,0.06,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.21,0.34,1,0.95,0.76,0.52,0.88,0.9,0.26,0.37,0.14,0.41,0.46,0.52,0.66,0.64,0.34,0.43,0.68,0.34,0.05,0.16,0.03,0.3,0.59,0.68,0.73,0.84,0.77,0.46,0.25,0.29,0.1,0.28,0.39,0.05,0.29,0.39,0.21,0.25,0.61,0.45,0.17,0.0,0.11,0.2,0.08,0.16,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.07,0.78,1,1,0.81,0.56,0.1,0.08,0.05,0.02,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.36,0.22,0.14,0.09,0.05,0.03,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.05,0.07,0.09,0.11,0.13,0.12,0.1,0.09,0.07,0.05,0.03,0.01,0.0,0.0,0.09,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.03,0.06,0.09,0.1,0.11,0.13,0.11,0.08,0.06,0.03,0.01,0.0,0.0,0.09,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.13,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0];
 const $=id=>document.getElementById(id);
-const A=$('vkAudio'), DUR=63.5, DTXT='1:03';
+const A=$('vkAudio'), DUR=62.7, DTXT='1:02', AGENT='Hermes';
+
+/* ---- The script ---------------------------------------------------------- */
+// The recordings: [start, end, loudness in % every 0.05 s], as heard in the soundtrack.
+const LEVELS=[[1.0,[0,0,0,0,0,0,2,34,81,88,43,31,44,73,67,68,62,64,49,67,32,30,62,99,84,31,74,85,80,46,26,57,61,27,19,57,44,36,44,48,43,33,26,21,17,12,7,27,57,38,43,69,76,49,22,3,6,47,10,25,16,4,51,46,6,18,17,24,46,51,33,28,44,36,19,29,18,11,22,19,4,13,38,44,26,16,2,12,13,3,2,18,34,14,34,50,52,40,33,21,16,10,9,12,5,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0]],[9.4,[0,0,0,0,0,0,1,52,77,73,91,81,75,65,31,23,8,72,15,31,26,3,77,44,24,73,67,63,37,31,53,39,36,28,20,5,33,58,41,14,58,91,100,47,3,21,12,7,46,20,12,34,54,54,47,23,34,45,39,21,14,11,4,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0]],[22.2,[0,0,0,0,0,0,11,74,96,57,48,100,77,86,46,51,74,80,68,67,64,62,40,35,28,34,16,5,10,8,2,1,1,0,0,0,0,0,0,0,0,0,0,0]],[29.6,[0,0,0,0,0,0,16,76,44,91,100,91,100,100,100,78,67,32,22,67,62,56,39,43,66,69,44,16,6,25,10,2,2,1,0,0,0,0,0,0,0,0,0,0]],[34.0,[0,0,0,0,0,0,12,71,32,4,96,95,85,57,100,100,80,89,74,42,42,52,23,20,15,54,55,40,8,7,33,57,45,36,27,22,19,9,1,1,1,1,0,0,0,0,0,0,0,0,0,0]],[53.2,[0,0,0,0,0,0,7,78,100,100,81,56,10,8,5,2,1,0,0,0,0,0,0,0]]];
+// A tap starts and ends a dictation. A hold records for the agent from 0.4 s after the finger
+// lands until it lifts. "yes" answers the rewrite with a tap, as the button says.
+const HOLD=0.4, SETTLE=0.3;
+const REC=[{s:1.0,e:7.2},{s:9.4,e:13.3,to:'agent',held:true},{s:22.2,e:24.4,to:'agent',held:true},
+  {s:29.6,e:31.8},{s:34.0,e:36.6,to:'agent',held:true},{s:53.2,e:54.4,to:'agent'}]
+  .map((r,i)=>({...r,levels:LEVELS[i][1]}));
+// Where the finger goes: [down, up, target].
+const FINGER=[...REC.flatMap(r=>r.held?[[r.s-HOLD,r.e,'pill',true]]:[[r.s,r.s+.16,'pill'],[r.e,r.e+.16,'pill']]),
+  [56.3,56.46,'close'],[57.0,57.16,'kb'],[60.3,60.46,'dot']].sort((a,b)=>a[0]-b[0]);
+
 const N1=[[1.3,'Hi'],[1.48,'Sam,'],[1.98,'the'],[2.04,'server'],[2.28,'is'],[2.54,'up'],[2.7,'and'],[2.88,'running.'],[3.38,'You'],[3.46,'asked'],[3.74,'which'],[3.96,'speech'],[4.2,'engines'],[4.62,'it'],[4.86,'supports.'],[5.58,'It'],[5.66,'runs']];
-const N4=[[30.9,'Let'],[31.04,'me'],[31.14,'know'],[31.3,'which'],[31.48,'one'],[31.62,'you'],[31.74,'want.']];
-const T1=N1.map(w=>w[1]).join(' ');
+const N4=[[29.9,'Let'],[30.04,'me'],[30.14,'know'],[30.3,'which'],[30.48,'one'],[30.62,'you'],[30.74,'want.']];
+const T1=N1.map(w=>w[1]).join(' '), T4=N4.map(w=>w[1]).join(' ');
 const TYPED='whisper.cpp, Moonshine and Parakeet TDT.';
-const T4=N4.map(w=>w[1]).join(' ');
 const FORMAL='Hello Sam, the server is up and running. You asked which speech engines it supports: it runs whisper.cpp, Moonshine and Parakeet TDT. Please let me know which one you would prefer.';
-const G1='VoxCtrl runs three speech engines: whisper.cpp, Moonshine and Parakeet TDT.';
-const SWIPES=[{s:58.6,e:59.4,c:59.45,k:'thank',w:' Thank',sug:['thanks','Thank','thank']},{s:59.9,e:60.6,c:60.65,k:'you',w:' you',sug:['your','you','yo']}];
-// [start, end, agent-styled]
-const REC=[[1.0,7.2,0],[10.4,14.3,1],[23.2,25.4,1],[30.6,32.8,0],[36.0,38.6,1],[55.2,56.4,1]];
-const AGENT=[[9.0,27.6],[34.6,56.4]];
-const SAY=[[10.7,14.0,'You → Hermes','Hermes, which speech engines can VoxCtrl run?'],[23.5,25.1,'You → Hermes','Write that into my message.'],
-  [36.3,38.3,'You → Hermes','Make my whole message more formal.'],[55.5,56.2,'You → Hermes','Yes.']];
-const TAPS=[[1.0,'p'],[7.2,'p'],[9.0,'p'],[9.16,'p2'],[10.4,'p'],[14.3,'p'],[23.2,'p'],[25.4,'p'],[30.6,'p'],[32.8,'p'],[34.6,'p'],[34.76,'p2'],[36.0,'p'],[38.6,'p'],[55.2,'p'],[56.4,'p'],[57.8,'kb'],[61.1,'dot']];
-const CALL=[[7.6,10.4,'Double-tap the mic → agent chat'],[27.8,30.4,'Typed for you. Keep talking'],[33.2,36.0,'Double-tap again to ask for a change'],[51.8,55.0,'Say yes to put it in your text'],[57.0,58.5,'Or open the keyboard and swipe']];
+const ANSWER='VoxCtrl runs three speech engines: whisper.cpp, Moonshine and Parakeet TDT.';
 const TOOL='terminal: grep -ri "engine" voxctrl/README.md';
-const ICON='<img src="assets/app_icon-96.webp" alt="">';
-const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="#0b1a10" stroke-width="2.2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-const BUB='<svg viewBox="0 0 24 24" fill="none" stroke="#0b1a10" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
-const STOPI='<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="#0b1015"/></svg>';
-const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11v12H9l-6-6z"/><path d="m12 10 4 4m0-4-4 4"/></svg>';
-const XI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-const wave=$('vkWave'); wave.innerHTML='<i></i>'.repeat(22);
-const bars=[...wave.children];
-const env=t=>ENV[Math.max(0,Math.min(ENV.length-1,Math.floor(t*20)))]||0;
+const SWIPES=[{s:57.8,e:58.6,c:58.65,k:'thank',w:' Thank',sug:['thanks','Thank','thank']},{s:59.1,e:59.8,c:59.85,k:'you',w:' you',sug:['your','you','yo']}];
+const SAY=[[9.7,13.0,'Hermes, which speech engines can VoxCtrl run?'],[22.5,24.1,'Write that into my message.'],
+  [34.3,36.3,'Make my whole message more formal.'],[53.5,54.2,'Yes.']];
+// Only while no panel is up: the panel says what to do itself.
+const CALL=[[0.2,2.4,'Tap the mic to dictate'],[7.7,9.4,'Hold the mic to ask Hermes'],[9.4,12.7,'Keep holding while you talk'],[12.7,13.6,'Let go to send'],[56.5,57.7,'Or open the keyboard and swipe']];
+const CHAPTERS=[0,7.6,21.3,32.2,56.3];
+const TEXT_IN=26.6, REWRITE_IN=54.7, KB_OPEN=57.0, KB_DOT=60.3;
+
+/** The agent's panel at [t], or null. Same titles, buttons and hints as the app's AgentPanel. */
+function panelAt(t){
+  if(t<13.6||t>=56.4) return null;
+  const sent={title:'Sent to '+AGENT,stops:true}, working={title:AGENT+' is working',stops:true};
+  if(t<13.9) return sent;
+  if(t<15.4) return {...working,detail:t>=14.2?TOOL:''};
+  if(t<21.3) return {title:AGENT,stops:true,text:stream(ANSWER,t,15.4,20.6)};
+  if(t<24.7) return {title:AGENT,style:'good',text:ANSWER,hint:'Hold the mic to reply to '+AGENT,drain:[21.3,22.2]};
+  if(t<24.95) return sent;
+  if(t<TEXT_IN) return {title:AGENT+' is writing',stops:true,text:stream(TYPED,t,24.95,26.3)};
+  if(t<36.9) return {title:'Typed from '+AGENT,style:'good',text:TYPED,hint:'Hold the mic to ask '+AGENT+' to change it',drain:[TEXT_IN,34.0]};
+  if(t<37.1) return sent;
+  if(t<38.4) return working;
+  if(t<49.6) return {title:AGENT,stops:true,text:stream(FORMAL,t,38.4,48.9)};
+  if(t<REWRITE_IN) return {title:'Rewrite from '+AGENT,style:'warn',text:FORMAL,hint:'Say yes to put it in your text, or no to keep yours.'};
+  return {title:'Typed from '+AGENT,style:'good',text:FORMAL,hint:'Hold the mic to ask '+AGENT+' to change it',drain:[REWRITE_IN,99]};
+}
+
+/** What the microphone pill shows at [t]: one of the app's BarStates. */
+function pillAt(t,panel){
+  const rec=REC.find(r=>t>=r.s&&t<r.e);
+  if(rec) return {state:'listening',rec,green:!!rec.to};
+  if(REC.some(r=>t>=r.e&&t<r.e+SETTLE)) return {state:'finishing',label:'Finishing up'};
+  if(panel&&panel.stops) return {state:'busy',label:AGENT+' is replying',green:true};
+  if(panel&&panel.style==='warn') return {state:'confirm',label:'Tap, then say yes or no',green:true};
+  return {state:'idle',label:'Tap to speak'};
+}
+
+/** The message in the text field at [t], as HTML. What is said to the agent never shows here. */
+function fieldAt(t){
+  const words=list=>list.filter(w=>t>=w[0]).map(w=>w[1]).join(' ');
+  const live=w=>w?'<span class="live">'+esc(w)+'</span>':'';
+  const typed=(txt,at)=>'<span'+(t<at+1.8?' class="ins"':'')+'>'+esc(txt)+'</span>';
+  if(t<7.2+SETTLE) return live(words(N1));
+  if(t<REWRITE_IN){
+    let html=esc(T1);
+    if(t>=TEXT_IN) html+=' '+typed(TYPED,TEXT_IN);
+    if(t>=31.8+SETTLE) html+=' '+esc(T4);
+    else if(t>=N4[0][0]) html+=' '+live(words(N4));
+    return html;
+  }
+  let html=typed(FORMAL,REWRITE_IN);
+  SWIPES.forEach(sw=>{if(t>=sw.c)html+=esc(sw.w)});
+  return t>=KB_DOT?html+'.':html;
+}
+
+/* ---- Drawing -------------------------------------------------------------- */
+const svg=(d,w)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+const ICONS={
+  idle:'<img src="assets/app_icon-96.webp" alt="">',
+  listening:'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg>',
+  confirm:svg('M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21',2),
+  finishing:'<i class="vk-spin"></i>'};
+ICONS.busy=ICONS.listening;
+const BACK=$('vkBack').innerHTML, DISCARD=svg('M6 6l12 12M18 6 6 18',1.7);
+const SLOTS=18, wave=$('vkWave');
+wave.innerHTML='<i></i>'.repeat(SLOTS);
+const bars=[...wave.children], keys=[...document.querySelectorAll('#vkKb [data-k]')], keyOf=k=>keys.find(el=>el.dataset.k===k);
+const clamp=x=>Math.max(0,Math.min(1,x));
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const stream=(txt,t,a,b)=>txt.slice(0,Math.ceil(txt.length*Math.max(0,Math.min(1,(t-a)/(b-a)))));
-const fired=new Set(); let lastT=0;
+const stream=(txt,t,a,b)=>txt.slice(0,Math.ceil(txt.length*clamp((t-a)/(b-a))));
+/** Sets markup only when it changed, so a running spinner or fade is not restarted every frame. */
+const put=(el,html)=>{if(el.dataset.was!==html){el.innerHTML=html;el.dataset.was=html}};
 
-function keyPt(k){const kb=$('vkKb').getBoundingClientRect(),r=document.querySelector('#vkKb [data-k="'+k+'"]').getBoundingClientRect();return [r.left-kb.left+r.width/2,r.top-kb.top+r.height/2]}
-function ripple(id){const el=$(id==='p2'?'vkTap2':(id==='p'?'vkTap':'vkTap3'));
-  const ref=id==='kb'?$('vkKbBtn'):id==='dot'?document.querySelector('#vkKb [data-k="."]'):$('vkIc');
-  const box=$('vkScreen').getBoundingClientRect(),r=ref.getBoundingClientRect();
-  el.style.left=(r.left-box.left+r.width/2)+'px';el.style.top=(r.top-box.top+r.height/2)+'px';
-  el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}
+/** Centre of [el] inside [box]; [fx] is how far across it, from 0 to 1. */
+function centre(el,box,fx=.5){const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-b.left+r.width*fx,r.top-b.top+r.height/2]}
 
-/** The panel: [label, button, body, tool, hint, footer, style, drainStart] or null. */
-function panelAt(t){
-  if(t<14.3||t>=57.8) return null;
-  if(t<14.8) return ['SENT TO HERMES','Stop','','','','','',0];
-  if(t<16.4) return ['HERMES IS WORKING','Stop','',t>=15.0?TOOL:'','','','',0];
-  if(t<22.3) return ['HERMES','Stop',stream(G1,t,16.4,21.6),'','','','',0];
-  if(t<25.4) return ['HERMES','Close',G1,'','','Your reply goes to Hermes','green drain',22.3];
-  if(t<25.9) return ['SENT TO HERMES','Stop','','','','','',0];
-  if(t<27.6) return ['HERMES IS WRITING','Stop',stream(TYPED,t,25.9,27.3),'','','','',0];
-  if(t<38.6) return ['TYPED FROM HERMES','Close',TYPED,'','Double-tap the mic to ask Hermes to change it','','green drain',27.6];
-  if(t<39.1) return ['SENT TO HERMES','Stop','','','','','',0];
-  if(t<40.4) return ['HERMES IS WORKING','Stop','','','','','',0];
-  if(t<51.6) return ['HERMES','Stop',stream(FORMAL,t,40.4,50.9),'','','','',0];
-  if(t<56.4) return ['REWRITE FROM HERMES','Close',FORMAL,'','Say yes to put it in your text, or no to keep yours.','','warn',0];
-  return ['TYPED FROM HERMES','Close',FORMAL,'','Double-tap the mic to ask Hermes to change it','','green drain',56.4];
+/** Where a swipe has got to: its points so far, the last one being the finger. */
+function swipeAt(sw,t){
+  const pts=[...sw.k].map(k=>centre(keyOf(k),$('vkKb'))), upto=clamp((t-sw.s)/(sw.e-sw.s))*(pts.length-1), i=Math.floor(upto), u=upto-i;
+  const path=pts.slice(0,i+1);
+  if(u>0) path.push([pts[i][0]+(pts[i+1][0]-pts[i][0])*u,pts[i][1]+(pts[i+1][1]-pts[i][1])*u]);
+  return {path,near:sw.k[Math.round(upto)]};
+}
+
+function drawPill(p,t){
+  $('vkPill').className='vk-pill '+p.state+(p.green?' g':'');
+  put($('vkIc'),ICONS[p.state]);
+  const idle=p.state==='idle', rec=p.rec;
+  $('vkTxt').hidden=!!rec; $('vkHold').hidden=!idle;
+  if(!rec) $('vkLbl').textContent=p.label;
+  wave.hidden=$('vkTime').hidden=!rec;
+  $('vkStopTxt').hidden=p.state!=='busy';
+  $('vkDot').hidden=!(idle||p.state==='confirm');
+  put($('vkBack'),rec?DISCARD:BACK);
+  if(!rec) return;
+  $('vkTime').textContent=fmt(t-rec.s);
+  // Fills from the left, then scrolls, a bar every 0.1 s.
+  const n=Math.floor((t-rec.s)*10), first=Math.max(0,n-SLOTS);
+  bars.forEach((b,i)=>{const k=first+i, v=k<n?Math.max(rec.levels[k*2]||0,rec.levels[k*2+1]||0)/100:0;
+    b.style.height=(3+v*20)+'px'; b.classList.toggle('on',v>.04)});
+}
+
+function drawPanel(p,t){
+  const el=$('vkPanel');
+  el.hidden=!p;
+  if(!p) return;
+  el.className='vk-panel '+(p.style||'');
+  $('vkPLabel').textContent=p.title; $('vkPBtn').textContent=p.stops?'Stop':'Close'; $('vkPX').hidden=!p.stops;
+  $('vkTool').textContent=p.detail||''; $('vkPText').textContent=p.text||''; $('vkHint').textContent=p.hint||'';
+  // The line drains for the 15 s reply window, and waits while a hold is recorded.
+  $('vkDrain').style.transform='scaleX('+(p.drain?clamp(1-(Math.min(t,p.drain[1])-p.drain[0])/15):0)+')';
+  $('vkDrain').parentNode.style.visibility=p.drain?'':'hidden';
+}
+
+function drawKeyboard(t){
+  const on=t>=KB_OPEN, sw=SWIPES.filter(x=>t>=x.s).pop();
+  $('vkKb').classList.toggle('on',on); $('vkKbBtn').classList.toggle('on',on);
+  const done=SWIPES.filter(x=>t>=x.c).pop();
+  [...$('vkSug').children].forEach((el,i)=>{el.textContent=done&&t<KB_DOT?done.sug[i]:''});
+  const path=$('vkPath'), swiping=on&&sw&&t<sw.c+.35, at=swiping&&swipeAt(sw,t);
+  keys.forEach(k=>k.classList.toggle('hit',(swiping&&t<sw.e&&k.dataset.k===at.near)||(k.dataset.k==='.'&&t>=KB_DOT&&t<KB_DOT+.16)));
+  path.setAttribute('d',at?'M'+at.path.map(p=>p.join(' ')).join('L'):'');
+  path.style.opacity=swiping&&t>=sw.e?clamp(1-(t-sw.e)/.4):1;
+}
+
+/** The finger: it lands, a hold fills the ring around it, and it stays down until it lifts. */
+function drawFinger(t){
+  const el=$('vkFinger'), sw=SWIPES.find(x=>t>=x.s-.2&&t<x.e+.2);
+  let press=FINGER.find(f=>t>=f[0]-.3&&t<f[1]+.25), at=null;
+  if(sw){press=[sw.s,sw.e,'swipe'];const p=swipeAt(sw,t).path,k=centre($('vkKb'),$('vkScreen'),0),top=k[1]-$('vkKb').offsetHeight/2,q=p[p.length-1];at=[k[0]+q[0],top+q[1]]}
+  el.style.opacity=press?Math.min(clamp((t-press[0]+.3)/.2),clamp(1-(t-press[1])/.25)):0;
+  if(!press) return;
+  const [down,up,target,held]=press, isDown=t>=down&&t<up;
+  if(!at) at=target==='pill'?centre($('vkPill'),$('vkScreen'),.68):centre(target==='close'?$('vkPBtn'):target==='kb'?$('vkKbBtn'):keyOf('.'),$('vkScreen'));
+  // Closing the panel takes its button away; the finger lifts from where the button was.
+  if(target==='close'&&$('vkPanel').hidden) at=drawFinger.last||at; else drawFinger.last=at;
+  el.style.transform='translate('+at[0]+'px,'+(at[1]+4)+'px) scale('+(isDown?1:1.25)+')';
+  el.classList.toggle('down',isDown);
+  el.classList.toggle('held',!!held&&t>=down+HOLD&&t<up);
+  $('vkRing').style.visibility=held&&isDown?'':'hidden';
+  $('vkRing').style.strokeDashoffset=1-clamp((t-down)/HOLD);
 }
 
 function render(t){
-  const agent=AGENT.some(a=>t>=a[0]&&t<a[1]);
-  const rec=REC.find(r=>t>=r[0]&&t<r[1]);
-  // text field
-  let html='';
-  if(t<56.4){
-    if(t<7.2){const w=N1.filter(x=>t>=x[0]).map(x=>x[1]).join(' ');html=w?'<span class="live">'+esc(w)+'</span>':''}
-    else{
-      html=esc(T1);
-      if(t>=27.6) html+=' <span class="'+(t<29.4?'ins':'')+'">'+esc(TYPED)+'</span>';
-      if(t>=30.9&&t<32.8){const w=N4.filter(x=>t>=x[0]).map(x=>x[1]).join(' ');if(w)html+=' <span class="live">'+esc(w)+'</span>'}
-      else if(t>=32.8) html+=' '+esc(T4);
-    }
-  } else {
-    html='<span class="'+(t<58.2?'ins':'')+'">'+esc(FORMAL)+'</span>';
-    SWIPES.forEach(sw=>{if(t>=sw.c)html+=esc(sw.w)}); if(t>=61.1)html+='.';
-  }
-  $('vkText').innerHTML=html;
-  $('vkCaret').style.display=agent?'none':'';
-  // pill
-  const P=$('vkPill'),ic=$('vkIc'),lbl=$('vkLbl');
-  const busy=(t>=14.3&&t<22.3)||(t>=25.4&&t<27.6)||(t>=38.6&&t<51.6);
-  const confirm=t>=51.6&&t<56.4&&!rec, rwin=t>=22.3&&t<23.2;
-  P.className='vk-pill'+(agent?' g':'')+((rec||busy)?' busy':'');
-  let label,icon,fill=false,showStop=false,dot=true;
-  if(rec){icon=STOPI;fill=true;dot=false}
-  else if(busy){label=(t>=25.4&&t<27.6)?'Hermes is writing':'Hermes is replying';icon=STOPI;fill=true;showStop=true;dot=false}
-  else if(confirm){label='Say yes or no';icon=MIC;fill=true}
-  else if(rwin){label='Reply to Hermes';icon=MIC;fill=true}
-  else if(agent){label='Talk to Hermes';icon=BUB;fill=true}
-  else {label='Tap to speak';icon=ICON}
-  if(ic.dataset.k!==icon){ic.innerHTML=icon;ic.dataset.k=icon}
-  ic.className='vk-ic'+(fill?' fill':'');
-  ic.style.background=fill?(agent?'var(--green)':'var(--cyan)'):'';
-  lbl.hidden=!!rec; if(!rec) lbl.textContent=label;
-  wave.hidden=!rec; $('vkTime').hidden=!rec; $('vkStopTxt').hidden=!showStop; $('vkDot').hidden=!dot;
-  if(rec){$('vkTime').textContent='0:'+String(Math.floor(t-rec[0])).padStart(2,'0');
-    bars.forEach((b,i)=>{const v=env(t-(21-i)*0.05);b.style.height=(3+v*19)+'px';b.style.opacity=i>17?.35:1})}
-  $('vkEnter').classList.toggle('dim',!!rec);
-  const bk=rec?XI:BACK; if($('vkBack').dataset.k!==bk){$('vkBack').innerHTML=bk;$('vkBack').dataset.k=bk}
-  // panel
-  const pn=$('vkPanel'), st=panelAt(t);
-  if(st){
-    const [lab,btn,body,tool,hint,foot,style,drain]=st;
-    pn.className='vk-panel on '+style;
-    $('vkPLabel').textContent=lab;$('vkPBtn').textContent=btn;$('vkPText').textContent=body;$('vkTool').textContent=tool;
-    $('vkHint').textContent=hint;$('vkPfText').textContent=foot;
-    $('vkDrain').style.transform='scaleX('+Math.max(0,1-(t-drain)/15)+')';
-  } else pn.className='vk-panel';
-  // keyboard + swipes
-  const kbOn=t>=57.8; $('vkKb').classList.toggle('on',kbOn);
-  const sug=$('vkSug').children; let sw=null;
-  for(const x of SWIPES) if(t>=x.s) sw=x;
-  [0,1,2].forEach(i=>{sug[i].innerHTML=sw&&t>=sw.c?(i===1?'<b>'+sw.sug[i]+'</b>':sw.sug[i]):''});
-  const path=$('vkPath');
-  document.querySelectorAll('#vkKb .hit').forEach(k=>k.classList.remove('hit'));
-  if(kbOn&&sw&&t<sw.c+.35){
-    const pts=[...sw.k].map(keyPt), segs=pts.length-1, f=Math.min(1,(t-sw.s)/(sw.e-sw.s)), upto=f*segs;
-    let d='M'+pts[0].join(' ');
-    for(let i=1;i<=segs;i++){if(upto>=i)d+=' L'+pts[i].join(' ');else{const a=pts[i-1],b=pts[i],u=upto-(i-1);if(u>0)d+=' L'+(a[0]+(b[0]-a[0])*u)+' '+(a[1]+(b[1]-a[1])*u);break}}
-    path.setAttribute('d',d); path.style.opacity=t<sw.e?1:Math.max(0,1-(t-sw.e)/.4);
-    if(t<sw.e){const cur=sw.k[Math.min(segs,Math.round(upto))];document.querySelector('#vkKb [data-k="'+cur+'"]').classList.add('hit')}
-  } else path.setAttribute('d','');
-  // taps
-  if(t<lastT-.05)fired.clear(); lastT=t;
-  TAPS.forEach(([x,id],i)=>{if(t>=x&&t<x+.15&&!fired.has(i)){fired.add(i);ripple(id)}});
-  // callouts + subtitles
-  const c=CALL.find(x=>t>=x[0]&&t<x[1]),co=$('vkCall');
-  if(c){co.textContent=c[2];co.classList.add('on');co.style.left=c[2].startsWith('Or')?'28%':'50%'}else co.classList.remove('on');
-  const s=SAY.find(x=>t>=x[0]&&t<x[1]+.6);
-  $('vkSub').innerHTML=s?'<span><em>'+s[2]+'</em>'+esc(s[3])+'</span>':'';
+  const panel=panelAt(t);
+  put($('vkText'),fieldAt(t));
+  drawPanel(panel,t);
+  drawPill(pillAt(t,panel),t);
+  drawKeyboard(t);
+  // Android keeps the cursor in view when the keyboard grows.
+  const doc=$('vkDoc'); doc.scrollTop=doc.scrollHeight;
+  drawFinger(t);
+  $('vkPill').classList.toggle('pressed',FINGER.some(f=>f[2]==='pill'&&t>=f[0]&&t<f[1]));
+  const c=CALL.find(x=>t>=x[0]&&t<x[1]), co=$('vkCall');
+  co.hidden=!c; if(c){co.textContent=c[2];co.classList.toggle('left',c[0]>50)}
+  const s=SAY.find(x=>t>=x[0]&&t<x[1]);
+  $('vkSub').hidden=!s; if(s) put($('vkSub'),'<em>You → '+AGENT+'</em>'+esc(s[2]));
   $('vkClock').textContent=t<40?'8:05':'8:06';
-  const ch=t<7.6?0:t<22.8?1:t<33.2?2:t<57.0?3:4;
-  document.querySelectorAll('#vkCh button').forEach((b,i)=>{b.classList.toggle('act',i===ch);b.classList.toggle('g',i===ch&&b.hasAttribute('data-g'))});
+  const ch=CHAPTERS.filter(x=>t>=x).length-1;
+  chapters.forEach((b,i)=>{b.classList.toggle('act',i===ch);if(i===ch)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   $('vkBarFill').style.width=(t/DUR*100)+'%';
   $('vkClockTxt').textContent=fmt(t)+' / '+DTXT;
-  const sec=Math.round(t),pr=$('vkProg');
-  if(pr.getAttribute('aria-valuenow')!=sec){pr.setAttribute('aria-valuenow',sec);pr.setAttribute('aria-valuetext',fmt(t)+' of '+DTXT)}
+  const sec=String(Math.round(t)), pr=$('vkProg');
+  if(pr.getAttribute('aria-valuenow')!==sec){pr.setAttribute('aria-valuenow',sec);pr.setAttribute('aria-valuetext',fmt(t)+' of '+DTXT)}
 }
-function loop(){render(A.currentTime);if(!A.paused)requestAnimationFrame(loop)}
-function play(){A.play().then(()=>{$('vkPlay').hidden=true;loop()}).catch(()=>{})}
+
+/* ---- Playing --------------------------------------------------------------- */
+const chapters=[...document.querySelectorAll('#vkCh button')];
+let frame=0;
+function loop(){render(A.currentTime);frame=A.paused?0:requestAnimationFrame(loop)}
+function play(){A.play().then(()=>{$('vkPlay').hidden=true;if(!frame)loop()}).catch(()=>{})}
 $('vkPlay').addEventListener('click',play);
 $('vkPP').addEventListener('click',()=>A.paused?play():A.pause());
 A.addEventListener('play',()=>{$('vkPPi').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'});
 A.addEventListener('pause',()=>{$('vkPPi').innerHTML='<path d="M8 5v14l11-7z"/>';render(A.currentTime)});
 A.addEventListener('ended',()=>{$('vkPlay').hidden=false});
 A.addEventListener('seeked',()=>render(A.currentTime));
+// Seeking while paused draws one frame; draw again once the typing keyboard has slid open.
+$('vkKb').addEventListener('transitionend',()=>render(A.currentTime));
 const seek=t=>{A.currentTime=Math.max(0,Math.min(DUR-.1,t));render(A.currentTime)};
 $('vkProg').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
 $('vkProg').addEventListener('keydown',e=>{if(e.key==='ArrowRight')seek(A.currentTime+5);if(e.key==='ArrowLeft')seek(A.currentTime-5)});
-document.querySelectorAll('#vkCh button').forEach(b=>b.addEventListener('click',()=>{seek(+b.dataset.t);if(A.paused)play()}));
+chapters.forEach((b,i)=>b.addEventListener('click',()=>{seek(CHAPTERS[i]);if(A.paused)play()}));
 render(4.6);
 
 })();
