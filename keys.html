@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script src="js/transition.js"></script>
-  <link rel="stylesheet" href="css/keys.css?v=85ad9f11">
+  <link rel="stylesheet" href="css/keys.css?v=931d7896">
 </head>
 <body data-page="keys">
   <div class="progress" aria-hidden="true"></div>
@@ -71,67 +71,67 @@
           <div class="vk-stage">
           <div class="vk-phone">
             <div class="vk-screen" id="vkScreen">
-              <div class="vk-sb" aria-hidden="true"><span id="vkClock">8:05</span><span>▴ ◢ 70%</span></div>
-              <div class="vk-app" aria-hidden="true"><span>←</span><span>☰</span><span>ⓘ</span><span>⋮</span></div>
-              <div class="vk-doc"><span id="vkText"></span><span class="vk-caret" id="vkCaret"></span>
-                <div class="vk-panel" id="vkPanel">
-                  <div class="vk-ph"><i></i><span id="vkPLabel">HERMES</span><b id="vkPBtn">Stop</b></div>
+              <div class="vk-top" aria-hidden="true">
+                <div class="vk-sb"><span id="vkClock">8:05</span><span>70%</span></div>
+                <div class="vk-app"><svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><b>Sam</b></div>
+              </div>
+              <div class="vk-doc" id="vkDoc" aria-hidden="true"><span id="vkText"></span><span class="vk-caret"></span></div>
+              <!-- The keyboard's own window: agent panel, voice bar, typing keyboard, as in the app -->
+              <div class="vk-ime" aria-hidden="true">
+                <div class="vk-over"><div class="vk-sub" id="vkSub" hidden></div><div class="vk-callout" id="vkCall" hidden></div></div>
+                <div class="vk-panel" id="vkPanel" hidden>
+                  <div class="vk-ph"><i></i><span id="vkPLabel"></span><b id="vkPBtn">Stop</b><b class="x" id="vkPX"><svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></b></div>
                   <div class="vk-tool" id="vkTool"></div>
                   <div class="vk-pt" id="vkPText"></div>
                   <div class="vk-hint" id="vkHint"></div>
-                  <div class="vk-pf" id="vkPf"><span id="vkPfText">Your reply goes to Hermes</span><div class="vk-drain" id="vkDrain"></div></div>
+                  <div class="vk-count"><i id="vkDrain"></i></div>
                 </div>
-              </div>
-              <div class="vk-tag" aria-hidden="true">Add tag…</div>
-              <div class="vk-bar">
-                <div class="vk-callout" id="vkCall"></div>
-                <div class="vk-key" id="vkKbBtn"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h1M11 10h1M15 10h1M8 14h8"/></svg></div>
-                <div class="vk-pill" id="vkPill">
-                  <div class="vk-ic" id="vkIc"></div>
-                  <span class="vk-lbl" id="vkLbl">Tap to speak</span>
-                  <div class="vk-wave" id="vkWave" hidden></div>
-                  <span class="vk-time" id="vkTime" hidden></span>
-                  <span class="vk-stop" id="vkStopTxt" hidden>Stop</span>
-                  <span class="vk-dot" id="vkDot"></span>
+                <div class="vk-bar">
+                  <div class="vk-key" id="vkKbBtn"><svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg></div>
+                  <div class="vk-pill" id="vkPill">
+                    <div class="vk-ic" id="vkIc"></div>
+                    <div class="vk-txt" id="vkTxt"><span class="vk-lbl" id="vkLbl">Tap to speak</span><span class="vk-hold" id="vkHold">Hold for Hermes</span></div>
+                    <div class="vk-wave" id="vkWave" hidden></div>
+                    <span class="vk-time" id="vkTime" hidden></span>
+                    <span class="vk-stop" id="vkStopTxt" hidden>Stop</span>
+                    <span class="vk-dot" id="vkDot"></span>
+                  </div>
+                  <div class="vk-key" id="vkBack"><svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5h10.5A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5H9L3 12zM12 9.5l5 5M17 9.5l-5 5"/></svg></div>
                 </div>
-                <div class="vk-key vk-enter" id="vkEnter"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 6v6H6m0 0 4-4m-4 4 4 4"/></svg></div>
-                <div class="vk-key" id="vkBack"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11v12H9l-6-6z"/><path d="m12 10 4 4m0-4-4 4"/></svg></div>
+                <div class="vk-kb" id="vkKb">
+                  <div class="vk-sug" id="vkSug"><span></span><span></span><span></span></div>
+                  <div class="vk-row"><span data-k="q">q</span><span data-k="w">w</span><span data-k="e">e</span><span data-k="r">r</span><span data-k="t">t</span><span data-k="y">y</span><span data-k="u">u</span><span data-k="i">i</span><span data-k="o">o</span><span data-k="p">p</span></div>
+                  <div class="vk-row mid"><span data-k="a">a</span><span data-k="s">s</span><span data-k="d">d</span><span data-k="f">f</span><span data-k="g">g</span><span data-k="h">h</span><span data-k="j">j</span><span data-k="k">k</span><span data-k="l">l</span></div>
+                  <div class="vk-row"><span class="w"><svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8 8h-4.5v7h-7v-7H4z"/></svg></span><span data-k="z">z</span><span data-k="x">x</span><span data-k="c">c</span><span data-k="v">v</span><span data-k="b">b</span><span data-k="n">n</span><span data-k="m">m</span><span class="w"><svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5h10.5A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5H9L3 12zM12 9.5l5 5M17 9.5l-5 5"/></svg></span></div>
+                  <div class="vk-row"><span class="w">?123</span><span>,</span><span class="sp">English</span><span data-k=".">.</span><span class="w en"><svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6v6H6m0 0 4-4m-4 4 4 4"/></svg></span></div>
+                  <svg focusable="false" class="vk-trail"><defs><linearGradient id="vkg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="0"><stop offset="0" stop-color="#0d8ea3" stop-opacity=".6"/><stop offset="1" stop-color="#7ae8f8"/></linearGradient></defs><path id="vkPath" fill="none" stroke="url(#vkg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="vk-home"></div>
               </div>
-              <div class="vk-kb" id="vkKb" aria-hidden="true">
-                <div class="vk-sug" id="vkSug"><span></span><span></span><span></span></div>
-                <div class="vk-row"><span data-k="q">q</span><span data-k="w">w</span><span data-k="e">e</span><span data-k="r">r</span><span data-k="t">t</span><span data-k="y">y</span><span data-k="u">u</span><span data-k="i">i</span><span data-k="o">o</span><span data-k="p">p</span></div>
-                <div class="vk-row" style="padding-inline:18px"><span data-k="a">a</span><span data-k="s">s</span><span data-k="d">d</span><span data-k="f">f</span><span data-k="g">g</span><span data-k="h">h</span><span data-k="j">j</span><span data-k="k">k</span><span data-k="l">l</span></div>
-                <div class="vk-row"><span class="w">⇧</span><span data-k="z">z</span><span data-k="x">x</span><span data-k="c">c</span><span data-k="v">v</span><span data-k="b">b</span><span data-k="n">n</span><span data-k="m">m</span><span class="w">⌫</span></div>
-                <div class="vk-row"><span class="w">?123</span><span>,</span><span class="sp">English</span><span data-k=".">.</span><span class="w en">↵</span></div>
-                <svg aria-hidden="true" focusable="false" class="vk-trail" id="vkTrail"><defs><linearGradient id="vkg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="0"><stop offset="0" stop-color="#0f766e" stop-opacity=".3"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><path id="vkPath" fill="none" stroke="url(#vkg)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="vk-nav" aria-hidden="true"><span>⌨</span><span>⌄</span></div>
-              <div class="vk-home"></div>
-              <div class="vk-sub" id="vkSub"></div>
-              <div class="vk-tap" id="vkTap"></div><div class="vk-tap" id="vkTap2"></div><div class="vk-tap" id="vkTap3"></div>
-              <button class="vk-play" id="vkPlay" type="button" aria-label="Play the demo with sound"><span><b><svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="#05070a"><path d="M8 5v14l11-7z"/></svg></b>Play with sound · 1:03</span></button>
+              <div class="vk-finger" id="vkFinger" aria-hidden="true"><svg focusable="false" viewBox="0 0 60 60"><circle class="pad" cx="30" cy="30" r="21"/><circle class="ring" id="vkRing" cx="30" cy="30" r="26" pathLength="1"/></svg></div>
+              <button class="vk-play" id="vkPlay" type="button" aria-label="Play the demo with sound"><span><b><svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="#05070a"><path d="M8 5v14l11-7z"/></svg></b>Play with sound · 1:02</span></button>
             </div>
           </div>
 
           <div class="vk-side">
             <ol class="vk-ch" id="vkCh">
-              <li><button data-t="0"><span class="n">1</span><h3>Dictate into any app</h3><p>Tap the mic and talk. Words appear at the cursor as you say them, transcribed by your own VoxCtrl server.</p></button></li>
-              <li><button data-t="7.6" data-g><span class="n">2</span><h3>Double-tap and ask your agent</h3><p>Double-tapping the mic switches from <strong>typing</strong> to <strong>agent chat</strong>. Your agent looks it up with its own tools and answers out loud.</p></button></li>
-              <li><button data-t="22.8" data-g><span class="n">3</span><h3>"Write that into my message"</h3><p>Ask in your own words and the agent writes it into your message at the cursor. The mic switches back to typing on its own, so you just keep talking.</p></button></li>
-              <li><button data-t="33.2" data-g><span class="n">4</span><h3>"Make my whole message more formal"</h3><p>Double-tap back and ask for a rewrite of your text. The agent reads it out, and it only replaces your text when you say <strong>yes</strong>.</p></button></li>
-              <li><button data-t="57.0"><span class="n">5</span><h3>Or swipe-type</h3><p>The keyboard button opens a full QWERTY keyboard under the bar, with swipe typing and next-word suggestions.</p></button></li>
+              <li><button type="button"><span class="n">1</span><h3>Tap to dictate</h3><p>Tap the mic and talk. Words appear at the cursor as you say them. Tap again when you are done.</p></button></li>
+              <li><button type="button" class="g"><span class="n">2</span><h3>Hold to ask your agent</h3><p>Press and hold until the mic turns green. Keep holding while you talk, then <strong>let go to send</strong>. Your agent looks it up with its own tools and answers out loud.</p></button></li>
+              <li><button type="button" class="g"><span class="n">3</span><h3>“Write that into my message”</h3><p>Hold again and ask in your own words. The agent types it at the cursor, and your next tap is ordinary dictation.</p></button></li>
+              <li><button type="button" class="g"><span class="n">4</span><h3>“Make my whole message more formal”</h3><p>Hold and ask for a rewrite. The agent reads it out, and it only replaces your text when you say <strong>yes</strong>.</p></button></li>
+              <li><button type="button"><span class="n">5</span><h3>Or swipe-type</h3><p>The keyboard button opens a full QWERTY keyboard under the bar, with swipe typing and word suggestions.</p></button></li>
             </ol>
             <div class="vk-ctl">
               <button id="vkPP" type="button" aria-label="Play or pause the demo"><svg aria-hidden="true" focusable="false" id="vkPPi" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-              <div class="vk-prog" id="vkProg" role="slider" aria-label="Seek the demo" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0" aria-valuetext="0:00 of 1:03" tabindex="0"><i id="vkBarFill"></i></div>
-              <span id="vkClockTxt">0:00 / 1:03</span>
+              <div class="vk-prog" id="vkProg" role="slider" aria-label="Seek the demo" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0" aria-valuetext="0:00 of 1:02" tabindex="0"><i id="vkBarFill"></i></div>
+              <span id="vkClockTxt">0:00 / 1:02</span>
             </div>
           </div>
         </div>
           <!-- The ?v= values are the first 8 characters of each file's md5sum: change them whenever the
                demo's audio, script or styles change, or a cached copy will play the old soundtrack. -->
-          <audio id="vkAudio" src="assets/keys/keys-demo.mp3?v=8c5a2589" preload="metadata"></audio>
-          <p class="vk-note">Re-enacted from a real session on a Galaxy Z Fold, with generated voices, on an earlier version where a double-tap switched to agent chat. In Keys today you hold the mic, or start with “Hey” and your agent's name.</p>
+          <audio id="vkAudio" src="assets/keys/keys-demo.mp3?v=b115191b" preload="metadata"></audio>
+          <p class="vk-note">Re-enacted from a real session, with generated voices and an agent named Hermes. You can also start a dictation with “Hey” and your agent's name instead of holding.</p>
       </div>
     </section>
 
@@ -207,6 +207,6 @@
     </div>
   </footer>
   <script src="js/site.js" defer></script>
-  <script src="js/keys-demo.js?v=37c09b1c"></script>
+  <script src="js/keys-demo.js?v=0e3049f8"></script>
 </body>
 </html>
