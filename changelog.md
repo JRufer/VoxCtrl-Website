@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.70] - 2026-12-27
+
+Merge pull request #363 from JRufer/develop
+Release 1.0.70: hold shortcuts work on Windows, NeuTTS voices
+
+---
+
 ## [v1.0.69] - 2026-12-24
 
 Merge pull request #358 from JRufer/develop
