@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.71] - 2026-12-28
+
+Merge pull request #366 from JRufer/develop
+Release 1.0.71: a clearer Update Available window
+
+---
+
 ## [v1.0.70] - 2026-12-27
 
 Merge pull request #363 from JRufer/develop
