@@ -9,7 +9,7 @@
 
 ## Quick Facts
 
-- Version: 1.0.68 (24 Dec 2026)
+- Version: 1.0.71 (28 Dec 2026)
 - License: MIT
 - Platform: Linux (Wayland and X11); Windows 10 21H2+ / Windows 11 in beta
 - Built with: Rust, Tauri, Svelte
@@ -32,7 +32,7 @@
 4. **Dictation history** — kept in memory only by default; optional encrypted persistence via the desktop keyring
 5. **MCP server** — transcribe_voice, speak_text, get_status, set_target, get_recent_transcripts (opt-in)
 6. **Global hotkeys** — through the XDG GlobalShortcuts portal, so VoxCtrl never reads your keyboard
-7. **Local text-to-speech** — Phonon (Gradium), Qwen3-TTS, Reverb-TTS, Kitten TTS 2, Breeze-TTS-2, VoxCPM2, Pocket-TTS, Piper, Inflect and eSpeak-NG
+7. **Local text-to-speech** — Phonon (Gradium), NeuTTS (experimental, Linux only, seven languages), Qwen3-TTS, Reverb-TTS, Kitten TTS 2, Breeze-TTS-2, VoxCPM2, Pocket-TTS, Piper, Inflect and eSpeak-NG
 8. **Overlays** — ten built-in styles that show live text while you speak; each is an editable
    index.html + style.css pair
 9. **VoxCtrl Server** — voxctrl-server runs speech recognition, and optionally S1-mini cleanup and
@@ -41,7 +41,7 @@
    pairing codes, and a local fallback engine when it can't be reached
 10. **Voice isolation** — after a 20-second voice sample, removes every other voice before transcribing,
    in the app or on a VoxCtrl server; off by default
-11. **VoxCtrl Keys** — an Android voice keyboard (Android 10+, current release 0.49.0) that transcribes on
+11. **VoxCtrl Keys** — an Android voice keyboard (Android 10+, current release 0.50.1) that transcribes on
    the phone (Moonshine Streaming or Cohere Transcribe 2 Nano), or through your own VoxCtrl server (0.9.0+):
    dictation at the cursor, a full keyboard with swipe typing, hold the mic to ask your agent,
    the phone-assistant sheet, replies spoken on the phone, and hands-free conversations;
