@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Releases · VoxCtrl 1.0.68</title>
-  <meta name="description" content="What changed up to VoxCtrl 1.0.68: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
+  <title>Releases · VoxCtrl 1.0.71</title>
+  <meta name="description" content="What changed up to VoxCtrl 1.0.71: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
   <meta name="author" content="Josh Rufer">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://voxctrl.com/releases.html">
@@ -18,14 +18,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VoxCtrl">
   <meta property="og:url" content="https://voxctrl.com/releases.html">
-  <meta property="og:title" content="Releases · VoxCtrl 1.0.68">
-  <meta property="og:description" content="What changed up to VoxCtrl 1.0.68: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
+  <meta property="og:title" content="Releases · VoxCtrl 1.0.71">
+  <meta property="og:description" content="What changed up to VoxCtrl 1.0.71: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
   <meta property="og:image" content="https://voxctrl.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Releases · VoxCtrl 1.0.68">
-  <meta name="twitter:description" content="What changed up to VoxCtrl 1.0.68: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
+  <meta name="twitter:title" content="Releases · VoxCtrl 1.0.71">
+  <meta name="twitter:description" content="What changed up to VoxCtrl 1.0.71: major features, minor features and bug fixes since 1.0.9, and the full release timeline.">
   <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30"><span>VoxCtrl</span><span class="brand-version">v1.0.68</span></a>
+      <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30"><span>VoxCtrl</span><span class="brand-version">v1.0.71</span></a>
       <a class="btn btn-primary btn-small header-cta" href="download.html">Download</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon-open" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -56,7 +56,7 @@
   <main id="main" tabindex="-1">
     <div class="wrap page-intro">
       <h1 class="words"><span style="--i:0">Releases</span></h1>
-      <p class="lead">The Vox AI beta is open, and VoxCtrl 1.0.68 adds recording notes. It follows 1.0.57, which brought together 48 versions made between 9 and 20 December 2026.</p>
+      <p class="lead">VoxCtrl 1.0.71 is out, with a setup wizard that fits any window, hold shortcuts that work again on Windows and a new voice engine to try. Since 1.0.57 the Vox AI beta has also opened, and recording notes arrived. Version 1.0.57 brought together 48 versions made between 9 and 20 December 2026.</p>
     </div>
 
     <section class="section-tight">
@@ -82,6 +82,9 @@
             <h3>Minor features</h3>
             <ul>
               <li><strong>Add a voice</strong> for every cloning engine, and send your voices to your server</li>
+              <li>NeuTTS, an experimental voice engine for Linux and Android, in seven languages</li>
+              <li><strong>Fill in by dictation</strong> writes down what your voice clip says</li>
+              <li>Update window opens large enough to read, with formatted release notes</li>
               <li>Overlay says when your microphone sends only silence</li>
               <li>Speed test covers Cohere Transcribe</li>
               <li>Cleanup styling explains itself; Semi-formal is the default</li>
@@ -95,6 +98,9 @@
           <div class="rel-col rel-col-fix">
             <h3>Bug fixes</h3>
             <ul>
+              <li>Windows: the first press of a hold shortcut stopped every shortcut</li>
+              <li>Setup wizard cards overlapped in a small or scaled window</li>
+              <li>Keys: the phone assistant needed a speech server even with dictation on the phone</li>
               <li>Cohere Transcribe crashed on CPUs without AVX-512</li>
               <li>Live text lagged behind a remote speech server</li>
               <li>The warning log could grow until the disk was full</li>
@@ -113,6 +119,13 @@
       <div class="wrap narrow">
         <div class="section-head"><h2>Timeline</h2></div>
         <ol class="rel-timeline">
+        <li class="rel-item">
+          <span class="rel-dot"></span>
+          <div class="rel-body">
+            <div class="rel-head"><b>v1.0.69 – v1.0.71</b><span class="rel-date">24–28 Dec 2026</span><span class="rel-tag">Setup fits any window · NeuTTS · Keys 0.50.1</span></div>
+            <p>The <strong>setup wizard fits any window</strong>, and VoxCtrl's windows open at a size that suits your screen and its scaling. On <strong>Windows, hold shortcuts work again</strong>: the first press of a <em>Hold</em> or <em>Double-tap &amp; hold</em> shortcut, including the default Windows key + Space, stopped every VoxCtrl shortcut until a restart. <strong>NeuTTS</strong> is a new, experimental voice engine on Linux and in <a href="keys.html">VoxCtrl Keys</a>: seven languages on the processor, 17 built-in voices or your own, and a 128 MB download. It is free except for commercial use by organizations with a yearly revenue of US$1 million or more. When you add a voice, <strong>Fill in by dictation</strong> writes down what the recording says. The update window shows its text and buttons at once, with formatted release notes. In Keys, the phone's assistant now works with dictation on this phone, with no speech server.</p>
+          </div>
+        </li>
         <li class="rel-item rel-item-major">
           <span class="rel-dot"></span>
           <div class="rel-body">
@@ -488,7 +501,7 @@
         </div>
       </div>
       <div class="footer-base">
-        <span>VoxCtrl 1.0.68 · VoxCtrl Keys 0.49.0</span>
+        <span>VoxCtrl 1.0.71 · VoxCtrl Keys 0.50.1</span>
         <span>Made by <a href="https://jrufer.com/" target="_blank" rel="noopener noreferrer">Josh Rufer</a></span>
         <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
       </div>

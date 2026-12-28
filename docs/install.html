@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="Install VoxCtrl on Linux &amp; Windows — VoxCtrl Docs" />
   <meta name="twitter:description" content="VoxCtrl runs on Linux and Windows. Recommended: AppImage on Linux. Built with Rust + Tauri." />
   <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://voxctrl.com/docs/install.html#article","headline":"VoxCtrl Installation","description":"VoxCtrl runs on Linux and Windows. Recommended: AppImage on Linux. Built with Rust + Tauri.","url":"https://voxctrl.com/docs/install.html","inLanguage":"en","dateModified":"2026-12-03","image":"https://voxctrl.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://voxctrl.com/#website","name":"VoxCtrl","url":"https://voxctrl.com/"},"about":{"@type":"SoftwareApplication","@id":"https://voxctrl.com/#software","name":"VoxCtrl"},"author":{"@type":"Person","@id":"https://jrufer.com/#person","name":"Josh Rufer","url":"https://jrufer.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VoxCtrl","item":"https://voxctrl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://voxctrl.com/docs/quickstart.html"},{"@type":"ListItem","position":3,"name":"Installation","item":"https://voxctrl.com/docs/install.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://voxctrl.com/docs/install.html#article","headline":"VoxCtrl Installation","description":"VoxCtrl runs on Linux and Windows. Recommended: AppImage on Linux. Built with Rust + Tauri.","url":"https://voxctrl.com/docs/install.html","inLanguage":"en","dateModified":"2026-12-28","image":"https://voxctrl.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://voxctrl.com/#website","name":"VoxCtrl","url":"https://voxctrl.com/"},"about":{"@type":"SoftwareApplication","@id":"https://voxctrl.com/#software","name":"VoxCtrl"},"author":{"@type":"Person","@id":"https://jrufer.com/#person","name":"Josh Rufer","url":"https://jrufer.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VoxCtrl","item":"https://voxctrl.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://voxctrl.com/docs/quickstart.html"},{"@type":"ListItem","position":3,"name":"Installation","item":"https://voxctrl.com/docs/install.html"}]}]}</script>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
@@ -55,7 +55,7 @@
     <a class="nav-brand" href="/">
       <img src="/assets/voxctrl.gif" alt="" width="32" height="32" />
       <span>vox<span class="v">ctr</span></span>
-      <span class="nav-version">v1.0.68</span>
+      <span class="nav-version">v1.0.71</span>
     </a>
     <div class="nav-links">
       <a class="nav-link" href="/">Overview</a>
@@ -158,10 +158,7 @@
           </tr>
         </tbody>
       </table>
-      <p>For <strong>Pocket-TTS</strong> voice cloning, you'll also need a free HuggingFace account with the
-        <code>kyutai/pocket-tts</code> model license accepted, and an access token — see
-        <a href="tts.html">Voice output</a>.
-      </p>
+      <p>The voice engines need no HuggingFace account; see <a href="tts.html">Voice output</a>.</p>
 
       <h3>Windows</h3>
       <p>Windows 10 (1903+) or Windows 11. WebView2 runtime is pre-installed on Windows 11; on Windows 10 it downloads
@@ -274,12 +271,10 @@ npm run tauri build</pre>
       </ol>
 
       <h2>Optional Setup</h2>
-      <h3>TTS (Piper / Pocket-TTS voices)</h3>
-      <p>Go to Settings → TTS, enable TTS, select a voice, click Download. Piper voices are stored at
-        <code>~/.local/share/voxctrl/piper-voices/</code>. Pocket-TTS is a pure-Rust voice-cloning engine — its model
-        weights are downloaded once to the HuggingFace cache (<code>~/.cache/huggingface/hub/</code>) and require a
-        HuggingFace account with the <code>kyutai/pocket-tts</code> license accepted plus an access token, set via
-        Settings → TTS → Pocket-TTS or the <code>HF_TOKEN</code> environment variable. Espeak-ng is always available
+      <h3>TTS (voices)</h3>
+      <p>Go to Settings → TTS, enable TTS, pick an engine and a voice, click Download. Piper voices are stored at
+        <code>~/.local/share/voxctrl/piper-voices/</code>, the models of the other engines in
+        <code>~/.local/share/voxctrl/models/</code>. No HuggingFace account is needed. Espeak-ng is always available
         as a lightweight fallback.
       </p>
 
@@ -406,7 +401,7 @@ sudo pacman -S xdotool</pre>
       <div class="foot-bottom">
         <div class="left">
           <img src="/assets/favicon-48.png" alt="" width="18" height="18" loading="lazy" />
-          <span>voxctrl &middot; v1.0.68 &middot; linux &amp; windows</span>
+          <span>voxctrl &middot; v1.0.71 &middot; linux &amp; windows</span>
         </div>
         <div>&#x2C6C; wayland-native &nbsp;&middot;&nbsp; &#x25EF; x11-compat &nbsp;&middot;&nbsp; &lowast; on-device
           only</div>
