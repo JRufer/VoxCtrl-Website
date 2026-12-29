@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.75] - 2026-12-29
+
+Merge pull request #372 from JRufer/develop
+Release 1.0.75: fixes for shortcuts, selected-text edits and snippets
+
+---
+
 ## [v1.0.71] - 2026-12-28
 
 Merge pull request #366 from JRufer/develop
