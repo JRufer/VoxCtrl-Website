@@ -1,5 +1,12 @@
 # Changelog
 
+## [v1.0.76] - 2026-12-30
+
+Merge pull request #376 from JRufer/develop
+Release 1.0.76: voices install themselves on Windows, eSpeak install buttons, Reverb
+
+---
+
 ## [v1.0.74] - 2026-12-30
 
 Merge pull request #372 from JRufer/develop
