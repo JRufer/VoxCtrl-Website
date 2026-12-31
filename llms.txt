@@ -123,6 +123,7 @@ target_id = "default"
 
 ## Site pages
 
+- [Voice command library](https://voxctrl.com/commands.html): the ready-made voice commands that come with VoxCtrl, with what to say for each
 - [Features](https://voxctrl.com/features.html): dictation engines, spoken Output Commands, the agent, overlays, voices, setup and Settings screenshots
 - [VoxCtrl Keys](https://voxctrl.com/keys.html): the Android voice keyboard
 - [Vox AI (beta)](https://voxctrl.com/vox-ai.html): the optional hosted agent, what is protected today and what is not finished yet
