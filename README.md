@@ -25,6 +25,7 @@ keys.html              # VoxCtrl Keys for Android (keeps the phone demo: css/key
 vox-ai.html            # Vox AI beta: what it does, what is protected today and what is not yet
 server.html            # voxctrl-server
 download.html          # Per-platform install, Windows beta notes, requirements
+commands.html          # Voice command library. Generated: python3 scripts/build-commands.py ../VoxCtrl (search: js/commands.js)
 releases.html          # Release summary and timeline
 privacy.html           # Privacy model
 docs/                  # Documentation pages (own stylesheets: base, components, docs, responsive)
@@ -36,7 +37,7 @@ assets/                # Icons, overlay clips and posters, Keys demo audio
 sitemap.xml, llms.txt, robots.txt, site.webmanifest
 ```
 
-The pages share a header and footer that are repeated in each file: change all eight together.
+The pages share a header and footer that are repeated in each file: change all eight together, then rebuild `commands.html`.
 The site used to be one long page; `js/site.js` sends old links such as `/#keys` or `/#install`
 to the page that now holds that section.
 

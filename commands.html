@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice command library · VoxCtrl</title>
+  <meta name="description" content="274 ready-made voice commands for Linux and Windows: open apps, search the web, take notes, control sound and windows, run routines.">
+  <meta name="author" content="Josh Rufer">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://voxctrl.com/commands.html">
+  <meta name="theme-color" content="#0a0c0f">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoxCtrl">
+  <meta property="og:url" content="https://voxctrl.com/commands.html">
+  <meta property="og:title" content="Voice command library · VoxCtrl">
+  <meta property="og:description" content="274 ready-made voice commands for Linux and Windows: open apps, search the web, take notes, control sound and windows, run routines.">
+  <meta property="og:image" content="https://voxctrl.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Voice command library · VoxCtrl">
+  <meta name="twitter:description" content="274 ready-made voice commands for Linux and Windows: open apps, search the web, take notes, control sound and windows, run routines.">
+  <meta name="twitter:image" content="https://voxctrl.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/transition.js"></script>
+</head>
+<body data-page="commands">
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30"><span>VoxCtrl</span><span class="brand-version">v1.0.71</span></a>
+      <a class="btn btn-primary btn-small header-cta" href="download.html">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon-open" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+        <li style="--i:0"><a href="features.html">Features</a></li>
+        <li style="--i:1"><a href="keys.html">Keys</a></li>
+        <li style="--i:2"><a href="vox-ai.html">Vox AI <span class="nav-note">beta</span></a></li>
+        <li style="--i:3"><a href="server.html">Server</a></li>
+        <li style="--i:4"><a href="releases.html">Releases</a></li>
+        <li style="--i:5"><a href="privacy.html">Privacy</a></li>
+        <li style="--i:6"><a href="docs/quickstart.html">Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap page-intro">
+      <h1>Voice command library</h1>
+      <p class="lead">VoxCtrl comes with 274 ready-made voice commands for Linux and Windows. Find one here, add it in Settings → Output Commands → Browse the Library, and change what you say to anything you like.</p>
+    </div>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <form class="cmd-search" role="search" hidden>
+          <label for="cmd-q">Search the commands</label>
+          <input id="cmd-q" type="search" placeholder="music, email, screenshot…" autocomplete="off">
+          <label class="cmd-os">For <select id="cmd-os"><option value="">Linux and Windows</option><option value="linux">Linux</option><option value="windows">Windows</option></select></label>
+          <p id="cmd-count" role="status">274 commands</p>
+        </form>
+        <ul class="chips cmd-jump" aria-label="Kinds of command"><li><a href="#search">Look things up</a></li><li><a href="#open">Open things</a></li><li><a href="#write">Notes and lists</a></li><li><a href="#sound">Sound and music</a></li><li><a href="#screen">Screen and windows</a></li><li><a href="#keys">Tabs and editing</a></li><li><a href="#answer">Ask your computer</a></li><li><a href="#routine">Routines</a></li><li><a href="#ai">AI helpers</a></li><li><a href="#connect">Phone, home and services</a></li><li><a href="#dev">Developer tools</a></li></ul>
+        <section class="cmd-group" id="search" aria-labelledby="search-title">
+          <h2 id="search-title">Look things up</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="calculate work out ask wolfram math convert units calculator">
+            <h3>Ask a math or science question</h3>
+            <p class="cmd-say">“Hey Vox, calculate <span>15 percent of 84</span>”</p>
+            <p>Asks Wolfram Alpha to work something out.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="ask chatgpt ask chat gpt ai assistant">
+            <h3>Ask ChatGPT</h3>
+            <p class="cmd-say">“Hey Vox, ask ChatGPT <span>explain compound interest simply</span>”</p>
+            <p>Opens ChatGPT with your question.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="ask claude ai assistant">
+            <h3>Ask Claude</h3>
+            <p class="cmd-say">“Hey Vox, ask Claude <span>explain compound interest simply</span>”</p>
+            <p>Opens Claude with your question ready to send.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="ask perplexity ai assistant sources">
+            <h3>Ask Perplexity</h3>
+            <p class="cmd-say">“Hey Vox, ask Perplexity <span>is oat milk good for you</span>”</p>
+            <p>Asks Perplexity, which answers with sources.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="weather in weather for what&#x27;s the weather in what is the weather in forecast rain temperature">
+            <h3>Check the weather</h3>
+            <p class="cmd-say">“Hey Vox, weather in <span>Seattle</span>”</p>
+            <p>Shows the forecast for a place.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="find a recipe for recipe for how do i cook food cooking dinner">
+            <h3>Find a recipe</h3>
+            <p class="cmd-say">“Hey Vox, find a recipe for <span>banana bread</span>”</p>
+            <p>Searches Google for a recipe.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="another word for synonyms for thesaurus synonym writing">
+            <h3>Find another word</h3>
+            <p class="cmd-say">“Hey Vox, another word for <span>happy</span>”</p>
+            <p>Opens a word in a thesaurus.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search maps for find on the map where is place maps location">
+            <h3>Find on the map</h3>
+            <p class="cmd-say">“Hey Vox, search maps for <span>coffee near me</span>”</p>
+            <p>Finds a place, or a kind of place near you, on Google Maps.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="find pictures of show me pictures of search images for find images of show me images of find photos of show me photos of find a picture of show me a picture of find an image of images photos">
+            <h3>Find pictures</h3>
+            <p class="cmd-say">“Hey Vox, find pictures of <span>red pandas</span>”</p>
+            <p>Searches Google Images.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="directions to navigate to how do i get to maps route drive travel">
+            <h3>Get directions</h3>
+            <p class="cmd-say">“Hey Vox, directions to <span>the airport</span>”</p>
+            <p>Opens Google Maps with a route to where you name.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="find a hotel in find hotels in travel trip stay">
+            <h3>Look for a hotel</h3>
+            <p class="cmd-say">“Hey Vox, find a hotel in <span>Santa Fe</span>”</p>
+            <p>Searches Google for places to stay.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="find flights search flights look for flights travel plane trip">
+            <h3>Look for flights</h3>
+            <p class="cmd-say">“Hey Vox, find flights <span>from Chicago to Denver on March 3</span>”</p>
+            <p>Searches Google Flights.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="look up the book search goodreads for goodreads author read">
+            <h3>Look up a book</h3>
+            <p class="cmd-say">“Hey Vox, look up the book <span>The Hobbit</span>”</p>
+            <p>Finds books on Goodreads.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="look up the movie look up the actor search imdb for film imdb show cast">
+            <h3>Look up a movie</h3>
+            <p class="cmd-say">“Hey Vox, look up the movie <span>Spirited Away</span>”</p>
+            <p>Finds films, shows and actors on IMDb.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="define what does this word mean look up the word dictionary meaning spelling">
+            <h3>Look up a word</h3>
+            <p class="cmd-say">“Hey Vox, define <span>serendipity</span>”</p>
+            <p>Opens a word in Wiktionary: meaning, origin and how it is said.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="look up search wikipedia for wikipedia article facts encyclopedia">
+            <h3>Look up on Wikipedia</h3>
+            <p class="cmd-say">“Hey Vox, look up <span>the Library of Alexandria</span>”</p>
+            <p>Opens the Wikipedia article, or a search when there is none by that name.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search amazon for search amazon shop for shopping buy store">
+            <h3>Search Amazon</h3>
+            <p class="cmd-say">“Hey Vox, search Amazon for <span>USB-C cable</span>”</p>
+            <p>Finds products on Amazon.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search duckduckgo for search duckduckgo search the web for web private look up">
+            <h3>Search DuckDuckGo</h3>
+            <p class="cmd-say">“Hey Vox, search DuckDuckGo for <span>best way to clean a keyboard</span>”</p>
+            <p>Opens DuckDuckGo with what you said.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search ebay for search ebay shopping buy used">
+            <h3>Search eBay</h3>
+            <p class="cmd-say">“Hey Vox, search eBay for <span>vintage camera</span>”</p>
+            <p>Finds things for sale on eBay.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search etsy for search etsy shopping buy gift handmade">
+            <h3>Search Etsy</h3>
+            <p class="cmd-say">“Hey Vox, search Etsy for <span>wooden phone stand</span>”</p>
+            <p>Finds handmade things on Etsy.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search github for search github code developer repository">
+            <h3>Search GitHub</h3>
+            <p class="cmd-say">“Hey Vox, search GitHub for <span>speech recognition</span>”</p>
+            <p>Finds projects on GitHub.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search google for search google google web look up">
+            <h3>Search Google</h3>
+            <p class="cmd-say">“Hey Vox, search Google for <span>how tall is Mount Rainier</span>”</p>
+            <p>Opens Google with what you said.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search hugging face for find a model for ai model developer">
+            <h3>Search Hugging Face</h3>
+            <p class="cmd-say">“Hey Vox, search Hugging Face for <span>whisper</span>”</p>
+            <p>Finds AI models on Hugging Face.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search mdn for search mdn code developer css javascript html">
+            <h3>Search MDN</h3>
+            <p class="cmd-say">“Hey Vox, search MDN for <span>flexbox</span>”</p>
+            <p>Finds web development docs.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search my email for find the email about search my mail for gmail inbox message">
+            <h3>Search my email</h3>
+            <p class="cmd-say">“Hey Vox, search my email for <span>dentist</span>”</p>
+            <p>Finds messages in Gmail.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search my drive for find the document about files docs google">
+            <h3>Search my Google Drive</h3>
+            <p class="cmd-say">“Hey Vox, search my drive for <span>tax return</span>”</p>
+            <p>Finds files in Google Drive.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search netflix for search netflix movie show watch tv">
+            <h3>Search Netflix</h3>
+            <p class="cmd-say">“Hey Vox, search Netflix for <span>space documentaries</span>”</p>
+            <p>Finds something to watch on Netflix.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search npm for search npm code developer javascript package">
+            <h3>Search npm</h3>
+            <p class="cmd-say">“Hey Vox, search NPM for <span>date picker</span>”</p>
+            <p>Finds JavaScript packages.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search python packages for search pypi for code developer pip package">
+            <h3>Search Python packages</h3>
+            <p class="cmd-say">“Hey Vox, search Python packages for <span>pdf reader</span>”</p>
+            <p>Finds packages on PyPI.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search reddit for search reddit forum posts">
+            <h3>Search Reddit</h3>
+            <p class="cmd-say">“Hey Vox, search Reddit for <span>best budget headphones</span>”</p>
+            <p>Finds posts on Reddit.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="find papers about search google scholar for science study academic school">
+            <h3>Search research papers</h3>
+            <p class="cmd-say">“Hey Vox, find papers about <span>sleep and memory</span>”</p>
+            <p>Finds papers on Google Scholar.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search crates for find a crate for code developer rust package">
+            <h3>Search Rust crates</h3>
+            <p class="cmd-say">“Hey Vox, search crates for <span>audio resampling</span>”</p>
+            <p>Finds packages on crates.io.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search spotify for search spotify find the song music song podcast artist">
+            <h3>Search Spotify</h3>
+            <p class="cmd-say">“Hey Vox, search Spotify for <span>Miles Davis</span>”</p>
+            <p>Finds music and podcasts in the Spotify web player.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search stack overflow for search stack overflow code developer programming">
+            <h3>Search Stack Overflow</h3>
+            <p class="cmd-say">“Hey Vox, search Stack Overflow for <span>reverse a string in Rust</span>”</p>
+            <p>Finds programming answers.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search steam for find the game games gaming play">
+            <h3>Search Steam</h3>
+            <p class="cmd-say">“Hey Vox, search Steam for <span>Stardew Valley</span>”</p>
+            <p>Finds games in the Steam store.</p>
+          </li>
+          <li class="cmd" data-os="linux" data-words="search the arch wiki for arch wiki linux help manual">
+            <h3>Search the Arch Wiki</h3>
+            <p class="cmd-say">“Hey Vox, search the Arch wiki for <span>bluetooth headset</span>”</p>
+            <p>Finds Linux help that is useful on any distribution.</p><p class="cmd-only">Linux only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="news about search the news for what&#x27;s the news on headlines stories">
+            <h3>Search the news</h3>
+            <p class="cmd-say">“Hey Vox, news about <span>electric cars</span>”</p>
+            <p>Finds recent stories on Google News.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search youtube for search youtube find a video about video music watch">
+            <h3>Search YouTube</h3>
+            <p class="cmd-say">“Hey Vox, search YouTube for <span>lo-fi beats</span>”</p>
+            <p>Finds videos on YouTube.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search youtube music for search youtube music song artist">
+            <h3>Search YouTube Music</h3>
+            <p class="cmd-say">“Hey Vox, search YouTube Music for <span>rainy day jazz</span>”</p>
+            <p>Finds music on YouTube Music.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="how do you say say in another language what is the translation of translate language">
+            <h3>Translate a phrase</h3>
+            <p class="cmd-say">“Hey Vox, how do you say <span>where is the train station</span>”</p>
+            <p>Opens Google Translate with what you said, in the language you choose here.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="open" aria-labelledby="open-title">
+          <h2 id="open-title">Open things</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="windows" data-words="check for updates windows update upgrade settings">
+            <h3>Check for Windows updates</h3>
+            <p class="cmd-say">“Hey Vox, check for updates”</p>
+            <p>Opens the Windows Update page.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="default apps change my default apps browser open with">
+            <h3>Choose my default apps</h3>
+            <p class="cmd-say">“Hey Vox, default apps”</p>
+            <p>Sets which app opens links, mail and files.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my website open my favorite site web bookmark page">
+            <h3>Open a favorite website</h3>
+            <p class="cmd-say">“Hey Vox, open my website”</p>
+            <p>Opens one website of your choice. Add it again for each site you want.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my project open my folder files directory project">
+            <h3>Open a folder</h3>
+            <p class="cmd-say">“Hey Vox, open my project”</p>
+            <p>Opens one folder of your choice, such as a project. Add it again for each folder you want.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="battery settings open battery settings power laptop energy">
+            <h3>Open battery settings</h3>
+            <p class="cmd-say">“Hey Vox, battery settings”</p>
+            <p>Shows battery use and power saving.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="bluetooth settings open bluetooth settings headphones pair devices">
+            <h3>Open Bluetooth settings</h3>
+            <p class="cmd-say">“Hey Vox, Bluetooth settings”</p>
+            <p>Shows your Bluetooth devices.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="display settings open display settings monitor brightness resolution">
+            <h3>Open display settings</h3>
+            <p class="cmd-say">“Hey Vox, display settings”</p>
+            <p>Shows brightness, scale and monitor settings.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my drive open google drive files docs">
+            <h3>Open Google Drive</h3>
+            <p class="cmd-say">“Hey Vox, open my drive”</p>
+            <p>Opens your files in Google Drive.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open google photos pictures album">
+            <h3>Open Google Photos</h3>
+            <p class="cmd-say">“Hey Vox, open Google Photos”</p>
+            <p>Opens your pictures in Google Photos.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="show my installed apps installed apps uninstall remove programs">
+            <h3>Open installed apps</h3>
+            <p class="cmd-say">“Hey Vox, show my installed apps”</p>
+            <p>Shows installed apps, where you can remove one.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my calendar show my calendar what&#x27;s on my calendar schedule agenda meetings">
+            <h3>Open my calendar</h3>
+            <p class="cmd-say">“Hey Vox, open my calendar”</p>
+            <p>Opens your calendar in the browser.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my documents show my documents folder files">
+            <h3>Open my documents</h3>
+            <p class="cmd-say">“Hey Vox, open my documents”</p>
+            <p>Opens your Documents folder.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my downloads show my downloads folder files">
+            <h3>Open my downloads</h3>
+            <p class="cmd-say">“Hey Vox, open my downloads”</p>
+            <p>Opens your Downloads folder.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my email check my email check my mail mail gmail outlook inbox">
+            <h3>Open my email</h3>
+            <p class="cmd-say">“Hey Vox, open my email”</p>
+            <p>Opens your mail in the browser.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my music folder songs files">
+            <h3>Open my music folder</h3>
+            <p class="cmd-say">“Hey Vox, open my music folder”</p>
+            <p>Opens your Music folder.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my pictures show my photos open my photos folder photos images">
+            <h3>Open my pictures</h3>
+            <p class="cmd-say">“Hey Vox, open my pictures”</p>
+            <p>Opens your Pictures folder.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my text messages show my texts sms android phone">
+            <h3>Open my text messages</h3>
+            <p class="cmd-say">“Hey Vox, open my text messages”</p>
+            <p>Opens the texts of your Android phone in the browser.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my videos folder movies files">
+            <h3>Open my videos folder</h3>
+            <p class="cmd-say">“Hey Vox, open my videos folder”</p>
+            <p>Opens your Videos folder.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open netflix watch movie show">
+            <h3>Open Netflix</h3>
+            <p class="cmd-say">“Hey Vox, open Netflix”</p>
+            <p>Opens Netflix.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="night light settings open night light settings blue light evening screen">
+            <h3>Open night light settings</h3>
+            <p class="cmd-say">“Hey Vox, night light settings”</p>
+            <p>Sets the warmer screen colors for the evening.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="open notepad text app">
+            <h3>Open Notepad</h3>
+            <p class="cmd-say">“Hey Vox, open Notepad”</p>
+            <p>Starts Notepad.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="notification settings open notification settings do not disturb quiet">
+            <h3>Open notification settings</h3>
+            <p class="cmd-say">“Hey Vox, notification settings”</p>
+            <p>Chooses which apps may notify you.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="open paint draw app image">
+            <h3>Open Paint</h3>
+            <p class="cmd-say">“Hey Vox, open Paint”</p>
+            <p>Starts Paint.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="printer settings open printer settings scan print">
+            <h3>Open printer settings</h3>
+            <p class="cmd-say">“Hey Vox, printer settings”</p>
+            <p>Shows your printers and scanners.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="sound settings open sound settings speaker microphone audio">
+            <h3>Open sound settings</h3>
+            <p class="cmd-say">“Hey Vox, sound settings”</p>
+            <p>Shows your speakers and microphones.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open spotify music listen">
+            <h3>Open Spotify</h3>
+            <p class="cmd-say">“Hey Vox, open Spotify”</p>
+            <p>Opens Spotify in the browser.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="open task manager task manager what&#x27;s slowing my computer down process memory slow">
+            <h3>Open Task Manager</h3>
+            <p class="cmd-say">“Hey Vox, open task manager”</p>
+            <p>Shows what is running and what is slowing the computer down.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="open the calculator open calculator calculator math app">
+            <h3>Open the calculator</h3>
+            <p class="cmd-say">“Hey Vox, open the calculator”</p>
+            <p>Starts the Windows calculator.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open the map open google maps location directions">
+            <h3>Open the map</h3>
+            <p class="cmd-say">“Hey Vox, open the map”</p>
+            <p>Opens Google Maps.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open today&#x27;s wordle open wordle game puzzle fun">
+            <h3>Open today&#x27;s Wordle</h3>
+            <p class="cmd-say">“Hey Vox, open today&#x27;s Wordle”</p>
+            <p>Opens the daily word puzzle.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open whatsapp chat messages">
+            <h3>Open WhatsApp</h3>
+            <p class="cmd-say">“Hey Vox, open WhatsApp”</p>
+            <p>Opens your WhatsApp chats in the browser.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="wi-fi settings open wi-fi settings wifi settings internet network">
+            <h3>Open Wi-Fi settings</h3>
+            <p class="cmd-say">“Hey Vox, Wi-Fi settings”</p>
+            <p>Shows your wireless networks.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="open windows settings windows settings preferences control panel">
+            <h3>Open Windows Settings</h3>
+            <p class="cmd-say">“Hey Vox, open Windows settings”</p>
+            <p>Opens the Settings app.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open youtube video watch">
+            <h3>Open YouTube</h3>
+            <p class="cmd-say">“Hey Vox, open YouTube”</p>
+            <p>Opens YouTube.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="what&#x27;s filling my disk storage settings how much space is left space drive full">
+            <h3>See what fills the disk</h3>
+            <p class="cmd-say">“Hey Vox, what&#x27;s filling my disk”</p>
+            <p>Shows what is using disk space.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start a drawing open a whiteboard sketch diagram">
+            <h3>Start a drawing</h3>
+            <p class="cmd-say">“Hey Vox, start a drawing”</p>
+            <p>Opens a blank whiteboard in Excalidraw.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new document start a new document new google doc write docs">
+            <h3>Start a Google Doc</h3>
+            <p class="cmd-say">“Hey Vox, new document”</p>
+            <p>Opens a blank Google Doc.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new spreadsheet start a new spreadsheet new google sheet excel table">
+            <h3>Start a Google Sheet</h3>
+            <p class="cmd-say">“Hey Vox, new spreadsheet”</p>
+            <p>Opens a blank Google Sheet.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new presentation start a new presentation new slide deck powerpoint deck">
+            <h3>Start a slide deck</h3>
+            <p class="cmd-say">“Hey Vox, new presentation”</p>
+            <p>Opens a blank Google Slides presentation.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start a video call start a new meeting google meet conference">
+            <h3>Start a video call</h3>
+            <p class="cmd-say">“Hey Vox, start a video call”</p>
+            <p>Starts a new Google Meet call.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="test my internet speed run a speed test network wifi slow">
+            <h3>Test my internet speed</h3>
+            <p class="cmd-say">“Hey Vox, test my internet speed”</p>
+            <p>Opens fast.com, which starts measuring right away.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="write" aria-labelledby="write-title">
+          <h2 id="write-title">Notes and lists</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="new calendar event add a calendar event schedule meeting appointment google calendar">
+            <h3>Add a calendar event</h3>
+            <p class="cmd-say">“Hey Vox, new calendar event <span>dentist appointment</span>”</p>
+            <p>Opens a new Google Calendar event with your words as the title. You pick the time and save it.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new todoist task todoist todo task">
+            <h3>Add a Todoist task</h3>
+            <p class="cmd-say">“Hey Vox, new Todoist task <span>renew the car insurance</span>”</p>
+            <p>Opens Todoist with a new task ready to save.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="add to my packing list packing list travel trip luggage">
+            <h3>Add to my packing list</h3>
+            <p class="cmd-say">“Hey Vox, add to my packing list <span>phone charger</span>”</p>
+            <p>Adds a line to a packing list.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="reading list i want to read book article read">
+            <h3>Add to my reading list</h3>
+            <p class="cmd-say">“Hey Vox, reading list <span>The Left Hand of Darkness</span>”</p>
+            <p>Adds a line to a list of things to read.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="shopping list grocery list we need to buy groceries food buy">
+            <h3>Add to my shopping list</h3>
+            <p class="cmd-say">“Hey Vox, shopping list <span>eggs and oat milk</span>”</p>
+            <p>Adds a line to a shopping list file.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="to-do list add to my to-do list todo list remind me to task todo checklist obsidian">
+            <h3>Add to my to-do list</h3>
+            <p class="cmd-say">“Hey Vox, to-do list <span>call the plumber</span>”</p>
+            <p>Adds a checkbox line to a to-do file. Works with Obsidian and other Markdown apps.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="watch list i want to watch movie show film">
+            <h3>Add to my watch list</h3>
+            <p class="cmd-say">“Hey Vox, watch list <span>the new nature documentary</span>”</p>
+            <p>Adds a line to a list of things to watch.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="clipboard copy to clipboard put on the clipboard copy paste">
+            <h3>Copy my words</h3>
+            <p class="cmd-say">“Hey Vox, clipboard <span>my order number is 48213</span>”</p>
+            <p>Puts what you said on the clipboard, ready to paste.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="draft an email start an email compose an email gmail mail compose">
+            <h3>Draft an email</h3>
+            <p class="cmd-say">“Hey Vox, draft an email <span>Hi Sam, are we still on for Friday?</span>”</p>
+            <p>Opens a new Gmail message with your words in it. Nothing is sent until you send it.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new issue file an issue file a bug bug developer code">
+            <h3>File a GitHub issue</h3>
+            <p class="cmd-say">“Hey Vox, new issue <span>the export button does nothing</span>”</p>
+            <p>Opens a new issue with your words as the title. You press Create.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="i finished reading i just finished the book reading log">
+            <h3>Log a book I finished</h3>
+            <p class="cmd-say">“Hey Vox, I finished reading <span>Project Hail Mary</span>”</p>
+            <p>Adds a line to the list of books you have read.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="log a habit habit done routine streak practice">
+            <h3>Log a habit</h3>
+            <p class="cmd-say">“Hey Vox, log a habit <span>practiced piano for twenty minutes</span>”</p>
+            <p>Adds a dated line for each time you did it.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="workout log log a workout exercise fitness gym run">
+            <h3>Log a workout</h3>
+            <p class="cmd-say">“Hey Vox, workout log <span>ran three miles in 28 minutes</span>”</p>
+            <p>Adds a dated line to a workout file.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="i spent log an expense expense log money budget receipt">
+            <h3>Log an expense</h3>
+            <p class="cmd-say">“Hey Vox, I spent <span>14 dollars on lunch</span>”</p>
+            <p>Adds a dated line to an expenses file.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="i&#x27;m feeling log my mood health feelings diary">
+            <h3>Log how I feel</h3>
+            <p class="cmd-say">“Hey Vox, I&#x27;m feeling <span>rested and ready for the week</span>”</p>
+            <p>Adds the date, the time and how you feel to a file.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="work log log my work timesheet standup done">
+            <h3>Log my work</h3>
+            <p class="cmd-say">“Hey Vox, work log <span>finished the invoice template</span>”</p>
+            <p>Adds a line with the time to a work log, handy for timesheets and stand-ups.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="car log log for the car maintenance fuel vehicle">
+            <h3>Log something about the car</h3>
+            <p class="cmd-say">“Hey Vox, car log <span>oil change at 42000 miles</span>”</p>
+            <p>Keeps fill-ups, services and repairs in one place.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="house log log a repair maintenance home repair">
+            <h3>Log something about the house</h3>
+            <p class="cmd-say">“Hey Vox, house log <span>changed the furnace filter</span>”</p>
+            <p>Keeps repairs and maintenance in one place.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="gift idea gift ideas present birthday holiday">
+            <h3>Save a gift idea</h3>
+            <p class="cmd-say">“Hey Vox, gift idea <span>a good umbrella for Dad</span>”</p>
+            <p>Adds a line to a list of gift ideas.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="question to ask save a question appointment remember">
+            <h3>Save a question</h3>
+            <p class="cmd-say">“Hey Vox, question to ask <span>can I freeze the leftovers</span>”</p>
+            <p>Keeps questions to ask later, for a doctor, a teacher or a colleague.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="save this quote quote of the day saying inspiration">
+            <h3>Save a quote</h3>
+            <p class="cmd-say">“Hey Vox, save this quote <span>done is better than perfect</span>”</p>
+            <p>Adds a line you liked to a file of quotes.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="i have an idea new idea idea list brainstorm inspiration">
+            <h3>Save an idea</h3>
+            <p class="cmd-say">“Hey Vox, I have an idea <span>a lamp that dims when I yawn</span>”</p>
+            <p>Adds a dated line to an ideas file.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="meeting note meeting notes work minutes">
+            <h3>Take a meeting note</h3>
+            <p class="cmd-say">“Hey Vox, meeting note <span>Priya will send the budget by Friday</span>”</p>
+            <p>Adds a line with the time to a meeting notes file.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="take a note make a note note to self notes remember jot">
+            <h3>Take a note</h3>
+            <p class="cmd-say">“Hey Vox, take a note <span>the spare key is with Sam</span>”</p>
+            <p>Adds a line to a notes file.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new post on bluesky new bluesky post social">
+            <h3>Write a post on Bluesky</h3>
+            <p class="cmd-say">“Hey Vox, new post on Bluesky <span>Good morning from the mountains</span>”</p>
+            <p>Opens a new Bluesky post with your words in it. You press Post.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new post on x new tweet twitter social">
+            <h3>Write a post on X</h3>
+            <p class="cmd-say">“Hey Vox, new post on X <span>Good morning from the mountains</span>”</p>
+            <p>Opens a new X post with your words in it. You press Post.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new whatsapp message send on whatsapp chat text message">
+            <h3>Write a WhatsApp message</h3>
+            <p class="cmd-say">“Hey Vox, new WhatsApp message <span>running ten minutes late</span>”</p>
+            <p>Opens WhatsApp with your words. You choose who gets it and send it.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="i&#x27;m grateful for i am grateful for something good happened journal diary thankful wellbeing">
+            <h3>Write down something good</h3>
+            <p class="cmd-say">“Hey Vox, I&#x27;m grateful for <span>the walk by the lake</span>”</p>
+            <p>Adds a dated line to a gratitude journal.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="journal dear diary diary log day">
+            <h3>Write in my journal</h3>
+            <p class="cmd-say">“Hey Vox, journal <span>today was a good day</span>”</p>
+            <p>Adds a dated entry to a journal file.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="sound" aria-labelledby="sound-title">
+          <h2 id="sound-title">Sound and music</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="mute the sound mute unmute unmute the sound quiet silence volume">
+            <h3>Mute the sound</h3>
+            <p class="cmd-say">“Hey Vox, mute the sound”</p>
+            <p>Mutes the speakers. Say it again to turn the sound back on.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="next song skip this song next track music media skip">
+            <h3>Next song</h3>
+            <p class="cmd-say">“Hey Vox, next song”</p>
+            <p>Skips to the next song.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="pause the music play the music pause resume the music media song video stop">
+            <h3>Play or pause</h3>
+            <p class="cmd-say">“Hey Vox, pause the music”</p>
+            <p>Pauses what is playing, or starts it again.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="previous song last song previous track music media back">
+            <h3>Previous song</h3>
+            <p class="cmd-say">“Hey Vox, previous song”</p>
+            <p>Goes back a song.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="set the volume to set volume to volume sound loud quiet">
+            <h3>Set the volume</h3>
+            <p class="cmd-say">“Hey Vox, set the volume to <span>40 percent</span>”</p>
+            <p>Sets the volume to the number you say, from 0 to 100.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="turn it down volume down quieter sound quiet">
+            <h3>Turn it down</h3>
+            <p class="cmd-say">“Hey Vox, turn it down”</p>
+            <p>Lowers the volume a little.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="turn it up volume up louder sound loud">
+            <h3>Turn it up</h3>
+            <p class="cmd-say">“Hey Vox, turn it up”</p>
+            <p>Raises the volume a little.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="screen" aria-labelledby="screen-title">
+          <h2 id="screen-title">Screen and windows</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="close this window close the window quit exit">
+            <h3>Close this window</h3>
+            <p class="cmd-say">“Hey Vox, close this window”</p>
+            <p>Closes the window in front. Programs ask first if something is unsaved.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="lock my screen lock the screen lock my computer security away leave">
+            <h3>Lock my screen</h3>
+            <p class="cmd-say">“Hey Vox, lock my screen”</p>
+            <p>Locks the computer. Your programs keep running.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="maximize this window maximize the window bigger full">
+            <h3>Maximize this window</h3>
+            <p class="cmd-say">“Hey Vox, maximize this window”</p>
+            <p>Makes the window fill the screen.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="other screen move this window to the other screen next monitor monitor display">
+            <h3>Move this window to the other screen</h3>
+            <p class="cmd-say">“Hey Vox, other screen”</p>
+            <p>Sends the window to the next monitor.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="new desktop add a desktop workspace">
+            <h3>New virtual desktop</h3>
+            <p class="cmd-say">“Hey Vox, new desktop”</p>
+            <p>Adds an empty desktop and goes to it.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="next desktop workspace switch">
+            <h3>Next desktop</h3>
+            <p class="cmd-say">“Hey Vox, next desktop”</p>
+            <p>Goes to the desktop on the right.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="quick settings wifi bluetooth brightness">
+            <h3>Open quick settings</h3>
+            <p class="cmd-say">“Hey Vox, quick settings”</p>
+            <p>Shows the Wi-Fi, Bluetooth and brightness panel.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="pick an emoji emoji picker insert an emoji smiley symbol">
+            <h3>Pick an emoji</h3>
+            <p class="cmd-say">“Hey Vox, pick an emoji”</p>
+            <p>Opens the emoji picker of Windows or KDE Plasma.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="previous desktop workspace switch">
+            <h3>Previous desktop</h3>
+            <p class="cmd-say">“Hey Vox, previous desktop”</p>
+            <p>Goes to the desktop on the left.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="window left put this window on the left snap tile split">
+            <h3>Put this window on the left</h3>
+            <p class="cmd-say">“Hey Vox, window left”</p>
+            <p>Fits the window to the left half of the screen.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="window right put this window on the right snap tile split">
+            <h3>Put this window on the right</h3>
+            <p class="cmd-say">“Hey Vox, window right”</p>
+            <p>Fits the window to the right half of the screen.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="show all my windows task view overview switch">
+            <h3>Show all my windows</h3>
+            <p class="cmd-say">“Hey Vox, show all my windows”</p>
+            <p>Shows every open window side by side.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="clipboard history show my clipboard history copy paste">
+            <h3>Show my clipboard history</h3>
+            <p class="cmd-say">“Hey Vox, clipboard history”</p>
+            <p>Opens the clipboard history of Windows or KDE Plasma.</p>
+          </li>
+          <li class="cmd" data-os="windows" data-words="show my notifications notification center alerts calendar">
+            <h3>Show my notifications</h3>
+            <p class="cmd-say">“Hey Vox, show my notifications”</p>
+            <p>Opens the notification panel.</p><p class="cmd-only">Windows only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="show the desktop show my desktop hide everything minimize windows boss">
+            <h3>Show the desktop</h3>
+            <p class="cmd-say">“Hey Vox, show the desktop”</p>
+            <p>Hides every window. Say it again to bring them back.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="switch windows switch back last window alt tab program">
+            <h3>Switch windows</h3>
+            <p class="cmd-say">“Hey Vox, switch windows”</p>
+            <p>Goes to the window you used before this one.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="take a screenshot screenshot capture picture snip">
+            <h3>Take a screenshot</h3>
+            <p class="cmd-say">“Hey Vox, take a screenshot”</p>
+            <p>Starts your screenshot tool so you can pick what to capture.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="keys" aria-labelledby="keys-title">
+          <h2 id="keys-title">Tabs and editing</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="add a link here link the selection format url document">
+            <h3>Add a link</h3>
+            <p class="cmd-say">“Hey Vox, add a link here”</p>
+            <p>Opens the link box in most editors and mail programs.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="add these up auto sum spreadsheet excel total">
+            <h3>Add these up</h3>
+            <p class="cmd-say">“Hey Vox, add these up”</p>
+            <p>Puts a sum in the cell in Excel and LibreOffice.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="normal size reset the zoom zoom text size">
+            <h3>Back to normal size</h3>
+            <p class="cmd-say">“Hey Vox, normal size”</p>
+            <p>Returns the page to its normal size.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="bold bold text format document">
+            <h3>Bold</h3>
+            <p class="cmd-say">“Hey Vox, bold”</p>
+            <p>Makes the selected text bold, or turns bold on.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="bookmark this page bookmark this browser favorite save">
+            <h3>Bookmark this page</h3>
+            <p class="cmd-say">“Hey Vox, bookmark this page”</p>
+            <p>Opens the bookmark box for the page.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="bring back that tab reopen tab reopen the last tab browser undo restore">
+            <h3>Bring back a closed tab</h3>
+            <p class="cmd-say">“Hey Vox, bring back that tab”</p>
+            <p>Reopens the browser tab you closed last.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="center this center this line format align google docs">
+            <h3>Center this</h3>
+            <p class="cmd-say">“Hey Vox, center this”</p>
+            <p>Centers the line in Google Docs.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="close this tab close tab close the tab browser">
+            <h3>Close this tab</h3>
+            <p class="cmd-say">“Hey Vox, close this tab”</p>
+            <p>Closes the tab you are looking at.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="comment on this add a comment here review google docs word">
+            <h3>Comment on this</h3>
+            <p class="cmd-say">“Hey Vox, comment on this”</p>
+            <p>Starts a comment on the selected text in Google Docs and Word.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="comment this line toggle comment vs code developer code">
+            <h3>Comment this line</h3>
+            <p class="cmd-say">“Hey Vox, comment this line”</p>
+            <p>Comments the line out in most code editors, or brings it back.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="copy the selection copy selected text clipboard edit">
+            <h3>Copy the selection</h3>
+            <p class="cmd-say">“Hey Vox, copy the selection”</p>
+            <p>Copies what is selected.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="cut the selection cut selected text clipboard edit">
+            <h3>Cut the selection</h3>
+            <p class="cmd-say">“Hey Vox, cut the selection”</p>
+            <p>Cuts what is selected.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="fill down fill this down spreadsheet excel google sheets">
+            <h3>Fill down</h3>
+            <p class="cmd-say">“Hey Vox, fill down”</p>
+            <p>Copies the top cell into the selected cells below it.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="find and replace replace text edit word google docs">
+            <h3>Find and replace</h3>
+            <p class="cmd-say">“Hey Vox, find and replace”</p>
+            <p>Opens find and replace in Google Docs, Word and most editors.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="find on this page search this page browser document search">
+            <h3>Find on this page</h3>
+            <p class="cmd-say">“Hey Vox, find on this page”</p>
+            <p>Opens the search box of the page or document.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="full screen go full screen exit full screen browser video">
+            <h3>Full screen</h3>
+            <p class="cmd-say">“Hey Vox, full screen”</p>
+            <p>Fills the screen with the browser. Say it again to leave.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="go back a page go back previous page browser history">
+            <h3>Go back a page</h3>
+            <p class="cmd-say">“Hey Vox, go back a page”</p>
+            <p>Goes back in the browser or file manager.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="rewind jump back youtube watch replay">
+            <h3>Go back in the video</h3>
+            <p class="cmd-say">“Hey Vox, rewind”</p>
+            <p>Jumps back ten seconds on YouTube.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="go forward a page go forward browser history">
+            <h3>Go forward a page</h3>
+            <p class="cmd-say">“Hey Vox, go forward a page”</p>
+            <p>Goes forward again after going back.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="address bar go to the address bar browser url">
+            <h3>Go to the address bar</h3>
+            <p class="cmd-say">“Hey Vox, address bar”</p>
+            <p>Puts the cursor in the browser address bar.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="go to the bottom scroll to the bottom scroll page">
+            <h3>Go to the bottom</h3>
+            <p class="cmd-say">“Hey Vox, go to the bottom”</p>
+            <p>Jumps to the end of the page or document.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="go to the top scroll to the top scroll page">
+            <h3>Go to the top</h3>
+            <p class="cmd-say">“Hey Vox, go to the top”</p>
+            <p>Jumps to the start of the page or document.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="italic italics format document">
+            <h3>Italic</h3>
+            <p class="cmd-say">“Hey Vox, italic”</p>
+            <p>Makes the selected text italic, or turns italic on.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="jump to a chat quick switcher slack discord conversation">
+            <h3>Jump to a chat</h3>
+            <p class="cmd-say">“Hey Vox, jump to a chat”</p>
+            <p>Opens the quick switcher in Slack, Discord and many other apps.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="make a new folder new folder files explorer directory">
+            <h3>Make a new folder</h3>
+            <p class="cmd-say">“Hey Vox, make a new folder”</p>
+            <p>Creates a folder in your file manager.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="make this a heading heading one format title google docs word">
+            <h3>Make it a heading</h3>
+            <p class="cmd-say">“Hey Vox, make this a heading”</p>
+            <p>Turns the line into a large heading in Google Docs and Word.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="make this a subheading heading two format title google docs word">
+            <h3>Make it a smaller heading</h3>
+            <p class="cmd-say">“Hey Vox, make this a subheading”</p>
+            <p>Turns the line into a second-level heading in Google Docs and Word.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="make it bigger zoom in text size larger accessibility">
+            <h3>Make it bigger</h3>
+            <p class="cmd-say">“Hey Vox, make it bigger”</p>
+            <p>Zooms in on the page.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="make it smaller zoom out text size accessibility">
+            <h3>Make it smaller</h3>
+            <p class="cmd-say">“Hey Vox, make it smaller”</p>
+            <p>Zooms out of the page.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="mute me in the meeting mute my microphone unmute my microphone zoom teams google meet mic call">
+            <h3>Mute me in the meeting</h3>
+            <p class="cmd-say">“Hey Vox, mute me in the meeting”</p>
+            <p>Turns your microphone off in the call, or on again. The meeting window has to be in front.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="private window incognito window new private window browser incognito privacy">
+            <h3>New private window</h3>
+            <p class="cmd-say">“Hey Vox, private window”</p>
+            <p>Opens a private browser window.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new tab open a new tab browser">
+            <h3>New tab</h3>
+            <p class="cmd-say">“Hey Vox, new tab”</p>
+            <p>Opens a tab in your browser.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new window open a new window browser">
+            <h3>New window</h3>
+            <p class="cmd-say">“Hey Vox, new window”</p>
+            <p>Opens another window of the program you are using.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="next slide next slide please presentation powerpoint google slides">
+            <h3>Next slide</h3>
+            <p class="cmd-say">“Hey Vox, next slide”</p>
+            <p>Goes to the next slide or page.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="next tab browser switch">
+            <h3>Next tab</h3>
+            <p class="cmd-say">“Hey Vox, next tab”</p>
+            <p>Goes to the next browser tab.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="command palette open the command palette vs code developer code">
+            <h3>Open the command palette</h3>
+            <p class="cmd-say">“Hey Vox, command palette”</p>
+            <p>Opens the command palette in VS Code and similar editors.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="paste from the clipboard clipboard paste clipboard edit">
+            <h3>Paste from the clipboard</h3>
+            <p class="cmd-say">“Hey Vox, paste from the clipboard”</p>
+            <p>Pastes what you copied.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="paste as plain text paste without formatting clipboard unformatted">
+            <h3>Paste without the formatting</h3>
+            <p class="cmd-say">“Hey Vox, paste as plain text”</p>
+            <p>Pastes just the text, in most apps.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="press enter hit enter return submit hands free">
+            <h3>Press Enter</h3>
+            <p class="cmd-say">“Hey Vox, press enter”</p>
+            <p>Presses the Enter key.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="press escape hit escape cancel close hands free">
+            <h3>Press Escape</h3>
+            <p class="cmd-say">“Hey Vox, press escape”</p>
+            <p>Presses the Escape key.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="previous slide go back a slide presentation powerpoint google slides">
+            <h3>Previous slide</h3>
+            <p class="cmd-say">“Hey Vox, previous slide”</p>
+            <p>Goes back a slide or page.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="previous tab browser switch">
+            <h3>Previous tab</h3>
+            <p class="cmd-say">“Hey Vox, previous tab”</p>
+            <p>Goes to the browser tab before this one.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="print this print the page printer document pdf">
+            <h3>Print this</h3>
+            <p class="cmd-say">“Hey Vox, print this”</p>
+            <p>Opens the print window.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="put in today&#x27;s date date in this cell spreadsheet excel google sheets">
+            <h3>Put in today&#x27;s date</h3>
+            <p class="cmd-say">“Hey Vox, put in today&#x27;s date”</p>
+            <p>Types today&#x27;s date into the cell in Google Sheets, Excel and LibreOffice.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="raise my hand lower my hand zoom teams google meet call">
+            <h3>Raise my hand</h3>
+            <p class="cmd-say">“Hey Vox, raise my hand”</p>
+            <p>Raises or lowers your hand in the call. The meeting window has to be in front.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="redo redo that change edit undo">
+            <h3>Redo</h3>
+            <p class="cmd-say">“Hey Vox, redo”</p>
+            <p>Brings back the change you just undid.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="refresh the page refresh reload the page browser reload">
+            <h3>Refresh the page</h3>
+            <p class="cmd-say">“Hey Vox, refresh the page”</p>
+            <p>Loads the page again.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="rename this file rename the file folder explorer files">
+            <h3>Rename this file</h3>
+            <p class="cmd-say">“Hey Vox, rename this file”</p>
+            <p>Starts renaming the selected file in your file manager.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="save my work save this file save the file document file">
+            <h3>Save my work</h3>
+            <p class="cmd-say">“Hey Vox, save my work”</p>
+            <p>Saves the document in front of you.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="scroll down page down read page hands free">
+            <h3>Scroll down</h3>
+            <p class="cmd-say">“Hey Vox, scroll down”</p>
+            <p>Moves down one screen.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="scroll up page up read page hands free">
+            <h3>Scroll up</h3>
+            <p class="cmd-say">“Hey Vox, scroll up”</p>
+            <p>Moves up one screen.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="select everything select all text edit">
+            <h3>Select everything</h3>
+            <p class="cmd-say">“Hey Vox, select everything”</p>
+            <p>Selects all the text in the window you are using.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="send this message send this email email gmail submit">
+            <h3>Send this message</h3>
+            <p class="cmd-say">“Hey Vox, send this message”</p>
+            <p>Sends the email or message you are writing, in Gmail, Outlook on the web and many others.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="show my browsing history browsing history browser visited">
+            <h3>Show my browsing history</h3>
+            <p class="cmd-say">“Hey Vox, show my browsing history”</p>
+            <p>Opens the history in your browser.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="show my browser downloads recent downloads browser files">
+            <h3>Show the browser&#x27;s downloads</h3>
+            <p class="cmd-say">“Hey Vox, show my browser downloads”</p>
+            <p>Opens the list of downloaded files in your browser.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="skip ahead jump ahead youtube watch fast forward">
+            <h3>Skip ahead in the video</h3>
+            <p class="cmd-say">“Hey Vox, skip ahead”</p>
+            <p>Jumps ahead ten seconds on YouTube.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start a bullet list make this a bullet list format google docs gmail">
+            <h3>Start a bullet list</h3>
+            <p class="cmd-say">“Hey Vox, start a bullet list”</p>
+            <p>Turns the lines into a bullet list in Google Docs and Gmail.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start a numbered list make this a numbered list format google docs gmail">
+            <h3>Start a numbered list</h3>
+            <p class="cmd-say">“Hey Vox, start a numbered list”</p>
+            <p>Turns the lines into a numbered list in Google Docs and Gmail.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start the slide show start the slideshow presentation powerpoint google slides impress">
+            <h3>Start the slide show</h3>
+            <p class="cmd-say">“Hey Vox, start the slide show”</p>
+            <p>Starts presenting from the first slide.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="strike this through cross this out format text strikethrough">
+            <h3>Strike it through</h3>
+            <p class="cmd-say">“Hey Vox, strike this through”</p>
+            <p>Crosses out the selected text in Google Docs and Gmail.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="toggle the captions captions on captions off youtube subtitles watch">
+            <h3>Turn captions on or off</h3>
+            <p class="cmd-say">“Hey Vox, toggle the captions”</p>
+            <p>Shows or hides the captions on YouTube.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="turn off my camera turn on my camera camera off zoom teams google meet video call">
+            <h3>Turn my camera on or off</h3>
+            <p class="cmd-say">“Hey Vox, turn off my camera”</p>
+            <p>Turns your camera off in the call, or on again. The meeting window has to be in front.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="underline this underline that format text">
+            <h3>Underline</h3>
+            <p class="cmd-say">“Hey Vox, underline this”</p>
+            <p>Underlines the selected text.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="undo that undo mistake edit revert">
+            <h3>Undo</h3>
+            <p class="cmd-say">“Hey Vox, undo that”</p>
+            <p>Takes back the last change in the window you are using.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="answer" aria-labelledby="answer-title">
+          <h2 id="answer-title">Ask your computer</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="how&#x27;s my battery how much battery is left battery level laptop charge power">
+            <h3>How full is the battery?</h3>
+            <p class="cmd-say">“Hey Vox, how&#x27;s my battery”</p>
+            <p>Says how full the battery is and whether it is charging.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="how long have you been on when did i last restart uptime restart reboot">
+            <h3>How long has this computer been on?</h3>
+            <p class="cmd-say">“Hey Vox, how long have you been on”</p>
+            <p>Says how long it has been since the last restart.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="how much disk space is left how full is my disk disk space storage drive full">
+            <h3>How much disk space is left?</h3>
+            <p class="cmd-say">“Hey Vox, how much disk space is left”</p>
+            <p>Says how much room is left on the disk your home folder is on.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="how much memory is in use memory usage ram slow">
+            <h3>How much memory is in use?</h3>
+            <p class="cmd-say">“Hey Vox, how much memory is in use”</p>
+            <p>Says how much of this computer&#x27;s memory is in use.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="read this to me read the selection read this aloud speak listen proofread accessibility">
+            <h3>Read the selected text aloud</h3>
+            <p class="cmd-say">“Hey Vox, read this to me”</p>
+            <p>Reads out the text you have selected, in most windows. Terminals are the exception.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="what&#x27;s the date what day is it what&#x27;s today&#x27;s date today calendar weekday">
+            <h3>Tell me the date</h3>
+            <p class="cmd-say">“Hey Vox, what&#x27;s the date”</p>
+            <p>Says the day and the date.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="what time is it what&#x27;s the time tell me the time clock hour">
+            <h3>Tell me the time</h3>
+            <p class="cmd-say">“Hey Vox, what time is it”</p>
+            <p>Says what time it is.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="what week is it which week is it week number calendar planning">
+            <h3>Tell me the week number</h3>
+            <p class="cmd-say">“Hey Vox, what week is it”</p>
+            <p>Says which week of the year it is.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="what can i say show my commands list my commands help commands cheat sheet">
+            <h3>What can I say?</h3>
+            <p class="cmd-say">“Hey Vox, what can I say”</p>
+            <p>Opens a list of every command you have, with what to say for each.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="what&#x27;s my ip address show my ip address network ip lan">
+            <h3>What is this computer&#x27;s address?</h3>
+            <p class="cmd-say">“Hey Vox, what&#x27;s my IP address”</p>
+            <p>Shows the address other devices on your network can reach this computer at.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="routine" aria-labelledby="routine-title">
+          <h2 id="routine-title">Routines</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="catch me up morning briefing page news weather morning">
+            <h3>Catch me up</h3>
+            <p class="cmd-say">“Hey Vox, catch me up”</p>
+            <p>Opens the top news and the weather.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="copy everything copy the whole thing clipboard all">
+            <h3>Copy everything here</h3>
+            <p class="cmd-say">“Hey Vox, copy everything”</p>
+            <p>Selects all the text in the window and copies it.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="get ready to present presentation mode slides meeting share">
+            <h3>Get ready to present</h3>
+            <p class="cmd-say">“Hey Vox, get ready to present”</p>
+            <p>Mutes the sound and makes the window you are using fill the screen.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="look up what i selected search for the selection browser search highlight">
+            <h3>Look up what I selected</h3>
+            <p class="cmd-say">“Hey Vox, look up what I selected”</p>
+            <p>Copies the selected text, opens a new browser tab and searches for it. Use it in a browser.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="movie mode start movie mode film watch tv">
+            <h3>Movie mode</h3>
+            <p class="cmd-say">“Hey Vox, movie mode”</p>
+            <p>Sets the volume to 60 percent and makes the window fill the screen.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="save and close save and close this done finish">
+            <h3>Save and close</h3>
+            <p class="cmd-say">“Hey Vox, save and close”</p>
+            <p>Saves your work, then closes the window.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start my workday start my day morning work open">
+            <h3>Start my workday</h3>
+            <p class="cmd-say">“Hey Vox, start my workday”</p>
+            <p>Opens your email and your calendar, and tells you the date.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="i&#x27;m stepping away i am stepping away break lunch leave lock">
+            <h3>Step away from the computer</h3>
+            <p class="cmd-say">“Hey Vox, I&#x27;m stepping away”</p>
+            <p>Mutes the sound and locks the screen.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="ai" aria-labelledby="ai-title">
+          <h2 id="ai-title">AI helpers</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="ask my model ask the model ollama local question private">
+            <h3>Ask my own AI</h3>
+            <p class="cmd-say">“Hey Vox, ask my model <span>why is the sky blue</span>”</p>
+            <p>Asks the AI model you run and reads the answer aloud. It remembers the last few questions.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="brainstorm brainstorm ideas for ideas creative">
+            <h3>Brainstorm with me</h3>
+            <p class="cmd-say">“Hey Vox, brainstorm <span>a retirement party for someone who loves trains</span>”</p>
+            <p>Copies ten ideas to the clipboard, ready to paste.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="clean this up fix my grammar proofread edit rewrite">
+            <h3>Clean up my wording</h3>
+            <p class="cmd-say">“Hey Vox, clean this up <span>me and him was going to the store but it were closed</span>”</p>
+            <p>Types what you say with the grammar and flow fixed.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="draft an agenda for agenda for meeting plan">
+            <h3>Draft an agenda</h3>
+            <p class="cmd-say">“Hey Vox, draft an agenda for <span>a thirty minute kickoff with the design team</span>”</p>
+            <p>Copies a meeting agenda to the clipboard.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="explain simply explain in simple words learn eli5 understand">
+            <h3>Explain it simply</h3>
+            <p class="cmd-say">“Hey Vox, explain simply <span>how a heat pump works</span>”</p>
+            <p>Explains something in plain words, out loud.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="shell command to terminal command to terminal bash linux developer">
+            <h3>Look up a shell command</h3>
+            <p class="cmd-say">“Hey Vox, shell command to <span>find files bigger than one gigabyte</span>”</p>
+            <p>Copies a command to the clipboard. It is never run: read it, then paste it yourself.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="emoji for find an emoji for smiley reaction">
+            <h3>Pick an emoji for me</h3>
+            <p class="cmd-say">“Hey Vox, emoji for <span>getting over a cold</span>”</p>
+            <p>Types an emoji that fits what you say.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="pros and cons of list the pros and cons of decide compare">
+            <h3>Pros and cons</h3>
+            <p class="cmd-say">“Hey Vox, pros and cons of <span>buying an electric car</span>”</p>
+            <p>Copies the arguments for and against to the clipboard.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="action items from find the action items in tasks meeting checklist">
+            <h3>Pull out the action items</h3>
+            <p class="cmd-say">“Hey Vox, action items from <span>Sam will call the bank and I have to print the forms before noon</span>”</p>
+            <p>Types a checklist of what has to be done.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="quiz me on my answer is study learn school practice">
+            <h3>Quiz me</h3>
+            <p class="cmd-say">“Hey Vox, quiz me on <span>the capitals of South America</span>”</p>
+            <p>Asks you questions about a subject. Say the command again with your answer.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="say it casually casually say tone chat friendly">
+            <h3>Say it casually</h3>
+            <p class="cmd-say">“Hey Vox, say it casually <span>I would like to inquire whether you are available this evening</span>”</p>
+            <p>Types a relaxed, friendly version of what you say.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="translate and type type in spanish translate foreign spanish french">
+            <h3>Say it in another language</h3>
+            <p class="cmd-say">“Hey Vox, translate and type <span>I will be there in ten minutes</span>”</p>
+            <p>Translates what you say and types the translation.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="in short the short version of concise summary brief">
+            <h3>Say it in fewer words</h3>
+            <p class="cmd-say">“Hey Vox, in short <span>the meeting that was planned for Tuesday has now been moved to Thursday at the same time</span>”</p>
+            <p>Types a shorter version of what you say.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="say it politely politely say tone professional work email">
+            <h3>Say it politely</h3>
+            <p class="cmd-say">“Hey Vox, say it politely <span>stop sending me these reports every day</span>”</p>
+            <p>Types a courteous version of what you say.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="suggest a title for title ideas for headline name writing">
+            <h3>Suggest a title</h3>
+            <p class="cmd-say">“Hey Vox, suggest a title for <span>a blog post about growing tomatoes on a balcony</span>”</p>
+            <p>Reads out three possible titles.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="bullet points for make bullet points from list outline notes">
+            <h3>Turn it into bullet points</h3>
+            <p class="cmd-say">“Hey Vox, bullet points for <span>we need a venue and a caterer and someone has to send the invitations</span>”</p>
+            <p>Types what you say as a tidy bullet list.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="what can i cook with what can i make with recipe food dinner ingredients">
+            <h3>What can I cook?</h3>
+            <p class="cmd-say">“Hey Vox, what can I cook with <span>eggs, spinach and a bit of feta</span>”</p>
+            <p>Suggests a dish for the ingredients you name.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="commit message for git code developer">
+            <h3>Write a commit message</h3>
+            <p class="cmd-say">“Hey Vox, commit message for <span>the login page now remembers your email</span>”</p>
+            <p>Types a Git commit message for the change you describe.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="regex for regular expression for code developer pattern">
+            <h3>Write a regular expression</h3>
+            <p class="cmd-say">“Hey Vox, regex for <span>dates like 2026-12-31</span>”</p>
+            <p>Copies a regular expression to the clipboard. Check it before you use it.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="formula to spreadsheet formula to excel sheets cell">
+            <h3>Write a spreadsheet formula</h3>
+            <p class="cmd-say">“Hey Vox, formula to <span>add up column B where column A says paid</span>”</p>
+            <p>Types a formula for Excel, Google Sheets or LibreOffice.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="subject line for email headline">
+            <h3>Write a subject line</h3>
+            <p class="cmd-say">“Hey Vox, subject line for <span>an email asking the team to fill in the survey by Friday</span>”</p>
+            <p>Types a subject line for an email about what you say.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="email saying compose a full email saying mail reply draft">
+            <h3>Write an email for me</h3>
+            <p class="cmd-say">“Hey Vox, email saying <span>I can&#x27;t make Friday, ask if Monday works</span>”</p>
+            <p>Turns a few spoken points into a complete email and types it.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="connect" aria-labelledby="connect-title">
+          <h2 id="connect-title">Phone, home and services</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="post in discord discord message chat channel gaming">
+            <h3>Post in Discord</h3>
+            <p class="cmd-say">“Hey Vox, post in Discord <span>game night starts at eight</span>”</p>
+            <p>Posts what you say in one Discord channel.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="post in google chat google chat message chat space work">
+            <h3>Post in Google Chat</h3>
+            <p class="cmd-say">“Hey Vox, post in Google Chat <span>lunch is here</span>”</p>
+            <p>Posts what you say in one Google Chat space.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="post in mattermost mattermost message chat channel self-hosted">
+            <h3>Post in Mattermost</h3>
+            <p class="cmd-say">“Hey Vox, post in Mattermost <span>the build is green again</span>”</p>
+            <p>Posts what you say in one Mattermost channel.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="post in teams teams message chat channel work">
+            <h3>Post in Microsoft Teams</h3>
+            <p class="cmd-say">“Hey Vox, post in Teams <span>the demo went well</span>”</p>
+            <p>Posts what you say in one Teams channel.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="post in slack tell the team slack message chat channel work">
+            <h3>Post in Slack</h3>
+            <p class="cmd-say">“Hey Vox, post in Slack <span>standup is moving to ten</span>”</p>
+            <p>Posts what you say in one Slack channel.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="movie time goodnight good night smart home lights scene webhook">
+            <h3>Run a Home Assistant automation</h3>
+            <p class="cmd-say">“Hey Vox, movie time”</p>
+            <p>Triggers an automation in Home Assistant through its webhook. Add it again for each automation.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="run my applet send to ifttt automation smart home">
+            <h3>Run an IFTTT applet</h3>
+            <p class="cmd-say">“Hey Vox, run my applet <span>water the plants</span>”</p>
+            <p>Runs an applet that waits for a web request, with what you say as its first value.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="send to gotify gotify message notification phone self-hosted">
+            <h3>Send to Gotify</h3>
+            <p class="cmd-say">“Hey Vox, send to Gotify <span>the laundry is done</span>”</p>
+            <p>Sends what you say as a notification through your Gotify server.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="send to my scenario start my scenario automation integromat workflow">
+            <h3>Send to Make</h3>
+            <p class="cmd-say">“Hey Vox, send to my scenario <span>invoice 214 is paid</span>”</p>
+            <p>Starts a Make scenario with what you say.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="send to my phone text my phone ntfy notification mobile push">
+            <h3>Send to my phone</h3>
+            <p class="cmd-say">“Hey Vox, send to my phone <span>the parking spot is B14</span>”</p>
+            <p>Sends what you said to your phone as a notification, through the free ntfy app. Anyone who knows the topic name can read it, so pick one that is hard to guess.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="send to pushover pushover message notification phone">
+            <h3>Send to Pushover</h3>
+            <p class="cmd-say">“Hey Vox, send to Pushover <span>pick up the dry cleaning</span>”</p>
+            <p>Sends what you say to your devices through Pushover.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="send to zapier start my zap automation apps workflow">
+            <h3>Send to Zapier</h3>
+            <p class="cmd-say">“Hey Vox, send to Zapier <span>new lead, call Dana on Monday</span>”</p>
+            <p>Starts a Zap with what you say, for any app Zapier knows.</p>
+          </li>
+          <li class="cmd" data-os="linux" data-words="pin a reminder show a reminder notification note sticky">
+            <h3>Show me a reminder</h3>
+            <p class="cmd-say">“Hey Vox, pin a reminder <span>take the bread out</span>”</p>
+            <p>Puts what you said in a desktop notification that stays until you close it.</p><p class="cmd-only">Linux only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start my flow send to node-red automation smart home self-hosted">
+            <h3>Start a Node-RED flow</h3>
+            <p class="cmd-say">“Hey Vox, start my flow <span>close the garage</span>”</p>
+            <p>Sends what you say to a flow in Node-RED.</p>
+          </li>
+          <li class="cmd" data-os="linux" data-words="start the tea timer start my timer start the timer alarm minutes countdown cooking">
+            <h3>Start a timer</h3>
+            <p class="cmd-say">“Hey Vox, start the tea timer”</p>
+            <p>Shows a notification when the time is up.</p><p class="cmd-only">Linux only</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start my workflow send to my workflow automation self-hosted">
+            <h3>Start an n8n workflow</h3>
+            <p class="cmd-say">“Hey Vox, start my workflow <span>add Dana to the newsletter</span>”</p>
+            <p>Starts one of your n8n workflows with what you say.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="announce announce in the house smart home speaker broadcast">
+            <h3>Tell Home Assistant something</h3>
+            <p class="cmd-say">“Hey Vox, announce <span>dinner is ready</span>”</p>
+            <p>Sends what you say to an automation, for example to announce it on a speaker.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="turn the led strip off leds off smart home wled lamp">
+            <h3>Turn the LED strip off</h3>
+            <p class="cmd-say">“Hey Vox, turn the LED strip off”</p>
+            <p>Turns lights that run WLED off, directly over your network.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="turn the led strip on leds on smart home wled lamp">
+            <h3>Turn the LED strip on</h3>
+            <p class="cmd-say">“Hey Vox, turn the LED strip on”</p>
+            <p>Turns lights that run WLED on, directly over your network.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="turn the lights off lights off turn off the lights smart home home assistant lamp">
+            <h3>Turn the lights off</h3>
+            <p class="cmd-say">“Hey Vox, turn the lights off”</p>
+            <p>Runs the Home Assistant automation that turns your lights off.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="turn the lights on lights on turn on the lights smart home home assistant lamp">
+            <h3>Turn the lights on</h3>
+            <p class="cmd-say">“Hey Vox, turn the lights on”</p>
+            <p>Runs the Home Assistant automation that turns your lights on.</p>
+          </li>
+          </ul>
+        </section>
+        <section class="cmd-group" id="dev" aria-labelledby="dev-title">
+          <h2 id="dev-title">Developer tools</h2>
+          <ul class="cmd-grid">
+          <li class="cmd" data-os="linux windows" data-words="go to a file quick open vs code editor">
+            <h3>Go to a file</h3>
+            <p class="cmd-say">“Hey Vox, go to a file”</p>
+            <p>Opens the file picker in VS Code and similar editors.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="go to the definition go to definition vs code code">
+            <h3>Go to the definition</h3>
+            <p class="cmd-say">“Hey Vox, go to the definition”</p>
+            <p>Jumps to where the code under the cursor is defined.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my github notifications github notifications code inbox">
+            <h3>Open my GitHub notifications</h3>
+            <p class="cmd-say">“Hey Vox, open my GitHub notifications”</p>
+            <p>Opens your GitHub inbox.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my local site open localhost code developer web">
+            <h3>Open my local site</h3>
+            <p class="cmd-say">“Hey Vox, open my local site”</p>
+            <p>Opens the site you are building, on this computer.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open my pull requests show my pull requests code review pr">
+            <h3>Open my pull requests</h3>
+            <p class="cmd-say">“Hey Vox, open my pull requests”</p>
+            <p>Opens the pull requests you opened on GitHub.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="open the developer tools open dev tools browser inspect web">
+            <h3>Open the developer tools</h3>
+            <p class="cmd-say">“Hey Vox, open the developer tools”</p>
+            <p>Shows the developer tools in your browser.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="rename this symbol rename symbol vs code code refactor">
+            <h3>Rename this symbol</h3>
+            <p class="cmd-say">“Hey Vox, rename this symbol”</p>
+            <p>Starts renaming the code under the cursor everywhere.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search dev docs for code developer reference api">
+            <h3>Search DevDocs</h3>
+            <p class="cmd-say">“Hey Vox, search dev docs for <span>array map</span>”</p>
+            <p>Finds a function or a page across many languages.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search docker hub for find a container for code developer image">
+            <h3>Search Docker Hub</h3>
+            <p class="cmd-say">“Hey Vox, search Docker Hub for <span>postgres</span>”</p>
+            <p>Finds container images.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search docs dot rs for rust docs for code developer crate">
+            <h3>Search Rust docs</h3>
+            <p class="cmd-say">“Hey Vox, search docs dot RS for <span>tokio</span>”</p>
+            <p>Finds the documentation of a crate on docs.rs.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="search the whole project search all files vs code code find">
+            <h3>Search the whole project</h3>
+            <p class="cmd-say">“Hey Vox, search the whole project”</p>
+            <p>Opens the search across all files.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="toggle the terminal show the terminal vs code console">
+            <h3>Show the editor&#x27;s terminal</h3>
+            <p class="cmd-say">“Hey Vox, toggle the terminal”</p>
+            <p>Shows or hides the terminal in VS Code.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="new gist start a new gist code snippet share">
+            <h3>Start a gist</h3>
+            <p class="cmd-say">“Hey Vox, new gist”</p>
+            <p>Opens a blank GitHub gist.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="start debugging run the debugger vs code code run">
+            <h3>Start debugging</h3>
+            <p class="cmd-say">“Hey Vox, start debugging”</p>
+            <p>Runs your program in the debugger.</p>
+          </li>
+          <li class="cmd" data-os="linux windows" data-words="which browsers support browser support for code developer css web">
+            <h3>Which browsers support it?</h3>
+            <p class="cmd-say">“Hey Vox, which browsers support <span>container queries</span>”</p>
+            <p>Looks up a web feature on Can I use.</p>
+          </li>
+          </ul>
+        </section>
+        <p class="cmd-none" hidden>No command matches that. You can also make your own in Settings → Output Commands.</p>
+        <h2>What a command can and can't do</h2>
+        <p>The words you say after a command's name are only ever used as text: in a search, a note or a message. They never choose which program runs. AI helpers use a model you run or choose yourself, and their reply is only spoken, typed or copied. Some commands need a program or an account of your own, which the app tells you about before you add them.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="download.html">Download VoxCtrl</a><a class="btn btn-ghost" href="docs/routing.html">How output commands work</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="assets/app_icon-96.webp" alt="" width="30" height="30" loading="lazy"><span>VoxCtrl</span></a>
+          <p>Free, open-source voice dictation for Linux and Windows, and a voice keyboard for Android. MIT licensed.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="commands.html">Command library</a></li>
+            <li><a href="keys.html">VoxCtrl Keys</a></li>
+            <li><a href="vox-ai.html">Vox AI beta</a></li>
+            <li><a href="server.html">Server</a></li>
+            <li><a href="download.html">Download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="docs/quickstart.html">Quickstart</a></li>
+            <li><a href="docs/index.html">Documentation</a></li>
+            <li><a href="releases.html">Releases</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/JRufer/VoxCtrl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/JRufer/VoxCtrl/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/JRufer/VoxCtrl/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+            <li><a href="llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>VoxCtrl 1.0.71 · VoxCtrl Keys 0.50.1</span>
+        <span>Made by <a href="https://jrufer.com/" target="_blank" rel="noopener noreferrer">Josh Rufer</a></span>
+        <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+      </div>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+  <script src="js/commands.js" defer></script>
+</body>
+</html>

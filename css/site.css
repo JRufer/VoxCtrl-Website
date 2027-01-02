@@ -594,3 +594,25 @@ details.more > .more-body > p:first-child { margin-top: 0; }
 .motion-toggle:hover { color: var(--ink); }
 .motion-off .hero::before, .motion-off .hero::after, .motion-off .wave i, .motion-off .caret { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .motion-toggle { display: none; } }
+
+/* --------------------------------------------------------------------------
+   Voice command library (commands.html, written by scripts/build-commands.py)
+   -------------------------------------------------------------------------- */
+.cmd-search { display: grid; gap: 8px 14px; }
+.cmd-search[hidden], .cmd-jump[hidden], .cmd[hidden], .cmd-group[hidden] { display: none; }
+.cmd-search label { font-weight: 600; }
+.cmd-search input, .cmd-search select { min-height: 46px; padding: 0 14px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+.cmd-search input { width: 100%; }
+.cmd-search .cmd-os { font-weight: 400; color: var(--ink-2); }
+.cmd-search p { margin: 0; color: var(--ink-2); }
+.cmd-jump a { color: inherit; text-decoration: none; }
+.cmd-jump li:hover { border-color: var(--accent); }
+.cmd-group { margin-block: 40px; }
+.cmd-group h2 { font-size: 1.4rem; }
+.cmd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.cmd { padding: 16px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.cmd h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.cmd p { margin: 0 0 4px; font-size: 0.92rem; color: var(--ink-2); }
+.cmd .cmd-say { font: 500 0.85rem/1.5 var(--font-mono); color: var(--accent); }
+.cmd-say span { color: var(--ink-2); }
+.cmd .cmd-only { font-size: 0.82rem; color: var(--ink-3); }
